@@ -364,7 +364,7 @@ p{margin:0}
 .faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px)}
 .faq h2{font-size:clamp(52px,6.4vw,104px)}
 .faq-side{position:sticky;top:110px;align-self:start;display:grid;gap:28px}
-.faq-side img{width:100%;max-width:440px;aspect-ratio:4/5;object-fit:cover;border-radius:var(--dome) var(--dome) 28px 28px}
+.faq-side img{width:100%;max-width:440px;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--dome) var(--dome) 28px 28px}
 .qa{border-radius:22px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);margin-bottom:10px;overflow:hidden}
 .qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.02em}
 .qa summary::-webkit-details-marker{display:none}
@@ -495,7 +495,7 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
   .offer-line{font-size:13.5px;order:3}
   .vials figure{aspect-ratio:4/3}
   .faq-side{position:static}
-  .faq-side img{max-height:380px;width:100%;max-width:none;aspect-ratio:auto}
+  .faq-side img{height:380px;max-height:380px;width:100%;max-width:none;aspect-ratio:auto}
   .nf{justify-self:start;margin-top:28px}
   .stat.wide{grid-column:1/-1}
   .studies{grid-template-columns:minmax(0,1fr)}
@@ -606,6 +606,32 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
   .sku-t b{font-size:18px}
   .sku-t small{font-size:13px}
   .step button{width:36px;height:36px}
+}
+
+/* ---------- looks: the studio set, one rail for all four flavors (added 2 Dec 2026) ---------- */
+.looks{--edge:max(var(--gut-l),calc((100vw - 1360px) / 2 + var(--gut-l)));position:relative;z-index:10;margin-top:calc(var(--dome) * -1);border-radius:50% 50% 0 0 / var(--dome) var(--dome) 0 0;background:var(--paper);overflow:hidden;padding-block:clamp(120px,13vw,190px) calc(var(--dome) + clamp(64px,7vw,110px))}
+.looks-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 32px;flex-wrap:wrap}
+.looks h2{font-size:clamp(46px,6.6vw,108px)}
+.looks-ctl{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap}
+.looks .chips{margin-top:0}
+.looks-nav{display:flex;gap:8px}
+.looks-nav button{width:46px;height:46px;border-radius:50%;border:0;background:transparent;box-shadow:inset 0 0 0 2px var(--ink);display:grid;place-items:center;font-size:20px;transition:background .2s,opacity .2s}
+.looks-nav button:hover{background:rgba(0,79,81,.07)}
+.looks-nav button:disabled{opacity:.3;cursor:default}
+.looks-nav button[data-dir="-1"] .ico{transform:rotate(180deg)}
+.rail{position:relative;margin-top:clamp(28px,3.6vw,52px);display:flex;gap:clamp(12px,1.3vw,20px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-left:var(--edge);padding:0 var(--edge) 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}
+.rail:focus-visible{outline-offset:-3px}
+.shot{position:relative;flex:none;margin:0;height:clamp(400px,44vw,600px);aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:var(--paper-2);scroll-snap-align:start}
+.shot.film{aspect-ratio:9/16}
+.shot img,.shot video{width:100%;height:100%;object-fit:cover}
+.shot figcaption{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;padding:7px 13px 7px 8px;border-radius:999px;background:var(--glass);-webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%);font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;line-height:1;color:var(--ink)}
+.shot figcaption i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--a),var(--b));flex:none}
+@media (max-width:900px){
+  .looks-nav{display:none}
+  .shot{height:auto;width:74vw;max-width:420px}
+  .shot.film{width:60vw;max-width:340px}
+  .shot figcaption{font-size:10.5px}
 }
 </style>
 <script type="application/ld+json">
@@ -1125,7 +1151,7 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
 
 <!-- ================= COLD ================= -->
 <section class="cold" aria-labelledby="ch">
-  <img id="coldImg" src="/assets/v3/life-ice.webp" alt="Cans of Spry Mango Passionfruit, Blood Orange and Yuzu Lime in an ice bucket at the gym" loading="lazy" width="2000" height="1131">
+  <img id="coldImg" src="/assets/v3/life-ice-2.webp" alt="Cans of Spry Mango Passionfruit, Blood Orange and Yuzu Lime in an ice bucket at the gym" loading="lazy" width="2000" height="1131">
   <div class="wrap"><h2 id="ch">Best served cold.</h2><p>Keep a few in the fridge. Flip one, roll it, crack it after training.</p></div>
 </section>
 
@@ -1273,6 +1299,31 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
   <nav class="dots" id="dots" aria-label="Jump to a flavor">
     <a href="#room-mango" aria-label="Mango Passionfruit"></a><a href="#room-blood" aria-label="Blood Orange"></a><a href="#room-yuzu" aria-label="Yuzu Lime"></a><a href="#room-berry" aria-label="Mixed Berry"></a>
   </nav>
+</section>
+
+<!-- ================= LOOKS (studio set, added 2 Dec 2026) ================= -->
+<section class="looks" id="looks" aria-labelledby="lkh">
+  <div class="wrap looks-head">
+    <h2 id="lkh">Looks good, too.</h2>
+    <div class="looks-ctl">
+      <div class="chips" id="looksChips" role="group" aria-label="Jump to a flavor"><button class="chip" type="button" data-go="mango" aria-pressed="true" style="--a:#F9B25C;--b:#F68512"><i></i>Mango Passionfruit</button><button class="chip" type="button" data-go="blood" aria-pressed="false" style="--a:#FF8A6E;--b:#F03E21"><i></i>Blood Orange</button><button class="chip" type="button" data-go="yuzu" aria-pressed="false" style="--a:#D6E870;--b:#ACC913"><i></i>Yuzu Lime</button><button class="chip" type="button" data-go="berry" aria-pressed="false" style="--a:#F27BB0;--b:#E4066E"><i></i>Mixed Berry</button></div>
+      <div class="looks-nav"><button type="button" data-dir="-1" aria-label="Previous photos"><svg class="ico"><use href="#i-arrow-right"/></svg></button><button type="button" data-dir="1" aria-label="More photos"><svg class="ico"><use href="#i-arrow-right"/></svg></button></div>
+    </div>
+  </div>
+  <div class="rail" id="looksRail" tabindex="0" role="group" aria-label="Photos of each flavor, scroll sideways">
+    <figure class="shot" data-f="mango"><img src="/assets/v3/set/mango-color.webp" alt="A can of Spry Mango Passionfruit on a stone plinth against an orange wall, with cut mango and passionfruit" loading="lazy" width="960" height="1200"><figcaption style="--a:#F9B25C;--b:#F68512"><i></i>Mango Passionfruit</figcaption></figure>
+    <figure class="shot" data-f="mango"><img src="/assets/v3/set/mango-bed.webp" alt="A can of Spry Mango Passionfruit standing in a bed of mangoes and passionfruit" loading="lazy" width="960" height="1200"><figcaption style="--a:#F9B25C;--b:#F68512"><i></i>Mango Passionfruit</figcaption></figure>
+    <figure class="shot film" data-f="mango"><video muted loop playsinline preload="none" poster="/assets/v3/set/mango-film.webp" data-src="/assets/v3/set/mango-film.mp4" aria-label="Short film: a hand lifts a can of Spry Mango Passionfruit out of a bed of mangoes" width="540" height="960"></video><figcaption style="--a:#F9B25C;--b:#F68512"><i></i>Mango Passionfruit</figcaption></figure>
+    <figure class="shot" data-f="mango"><img src="/assets/v3/set/mango-pocket.webp" alt="A can of Spry Mango Passionfruit in the back pocket of a pair of jeans" loading="lazy" width="960" height="1200"><figcaption style="--a:#F9B25C;--b:#F68512"><i></i>Mango Passionfruit</figcaption></figure>
+    <figure class="shot" data-f="blood"><img src="/assets/v3/set/blood-color.webp" alt="A can of Spry Blood Orange on a stone slab against a red wall, with a halved blood orange" loading="lazy" width="960" height="1200"><figcaption style="--a:#FF8A6E;--b:#F03E21"><i></i>Blood Orange</figcaption></figure>
+    <figure class="shot" data-f="blood"><img src="/assets/v3/set/blood-bed.webp" alt="A can of Spry Blood Orange lying on a bed of blood oranges" loading="lazy" width="960" height="1200"><figcaption style="--a:#FF8A6E;--b:#F03E21"><i></i>Blood Orange</figcaption></figure>
+    <figure class="shot" data-f="yuzu"><img src="/assets/v3/set/yuzu-color.webp" alt="A can of Spry Yuzu Lime on a plinth against a green wall, with yuzu and lime" loading="lazy" width="960" height="1200"><figcaption style="--a:#D6E870;--b:#ACC913"><i></i>Yuzu Lime</figcaption></figure>
+    <figure class="shot" data-f="yuzu"><img src="/assets/v3/set/yuzu-bed.webp" alt="A can of Spry Yuzu Lime lying on a bed of limes and yuzu" loading="lazy" width="960" height="1200"><figcaption style="--a:#D6E870;--b:#ACC913"><i></i>Yuzu Lime</figcaption></figure>
+    <figure class="shot" data-f="berry"><img src="/assets/v3/set/berry-color.webp" alt="A can of Spry Mixed Berry on a clear block against a pink wall, with raspberries, blackberries and blueberries" loading="lazy" width="960" height="1200"><figcaption style="--a:#F27BB0;--b:#E4066E"><i></i>Mixed Berry</figcaption></figure>
+    <figure class="shot" data-f="berry"><img src="/assets/v3/set/berry-bed.webp" alt="A can of Spry Mixed Berry in a bed of mixed berries" loading="lazy" width="960" height="1200"><figcaption style="--a:#F27BB0;--b:#E4066E"><i></i>Mixed Berry</figcaption></figure>
+    <figure class="shot film" data-f="berry"><video muted loop playsinline preload="none" poster="/assets/v3/set/berry-film.webp" data-src="/assets/v3/set/berry-film.mp4" aria-label="Short film: a can of Spry Mixed Berry drops into clear water with a splash" width="540" height="960"></video><figcaption style="--a:#F27BB0;--b:#E4066E"><i></i>Mixed Berry</figcaption></figure>
+    <figure class="shot" data-f="berry"><img src="/assets/v3/set/berry-ice.webp" alt="A can of Spry Mixed Berry lying in crushed ice with blackberries and raspberries" loading="lazy" width="960" height="1200"><figcaption style="--a:#F27BB0;--b:#E4066E"><i></i>Mixed Berry</figcaption></figure>
+  </div>
 </section>
 
 <!-- ================= SCIENCE ================= -->
@@ -1467,7 +1518,7 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
 <!-- ================= FAQ ================= -->
 <section class="faq" id="faq" aria-labelledby="qh">
   <div class="wrap faq-grid">
-    <div class="faq-side"><h2 id="qh">Questions.</h2><img src="/assets/v3/life-bench.webp" alt="A cold can of Spry Mango Passionfruit on a gym bench next to a towel and a kettlebell" loading="lazy" width="1000" height="1250"></div>
+    <div class="faq-side"><h2 id="qh">Questions.</h2><img src="/assets/v3/life-track.webp" alt="A cold can of Spry Mixed Berry on a running track, next to a runner tying a shoe" loading="lazy" width="1000" height="1250"></div>
     <div>
       <details class="qa"><summary>When does it ship?<svg class="ico"><use href="#i-plus"/></svg></summary><p class="a">Our first production run ships from December 3, 2026. That is a good-faith estimate, not a guaranteed date. We email you when your order ships, and sooner if the date moves.</p></details>
       <details class="qa"><summary>When is my card charged?<svg class="ico"><use href="#i-plus"/></svg></summary><p class="a">When you order. Until the first run ships, every order is a pre-order, and you can cancel for a full refund any time before yours ships.</p></details>
@@ -2168,6 +2219,51 @@ function initChrome(){
 fitNames(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ fitNames(); if (hasGsap) ScrollTrigger.refresh(); }); window.addEventListener('resize', function(){ clearTimeout(fitNames._t); fitNames._t = setTimeout(fitNames, 120); });
 srcTags(); initFizz(); initHalftones(); initTicker(); initHero(); initReveal(); initRooms(); initTray(); initCart(); initShop(); initScience(); initRoll(); initLabel(); initGotCan(); initChrome();
 window.addEventListener('load', function(){ if (hasGsap) ScrollTrigger.refresh(); });
+})();
+</script>
+
+<script>
+/* Looks rail (added 2 Dec 2026): flavor chips jump along the rail, arrows page it, films load and play only while on screen. */
+(function(){
+  "use strict";
+  var rail = document.getElementById('looksRail'); if (!rail) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var shots = Array.prototype.slice.call(rail.querySelectorAll('.shot'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#looksChips .chip'));
+  var nav = Array.prototype.slice.call(document.querySelectorAll('.looks-nav button'));
+  function pad(){ return parseFloat(getComputedStyle(rail).paddingLeft) || 0; }
+  function to(x){ try { rail.scrollTo({left:x, behavior: reduce ? 'auto' : 'smooth'}); } catch(e){ rail.scrollLeft = x; } }
+  function page(dir){ to(rail.scrollLeft + dir * Math.max(260, rail.clientWidth * .7)); }
+  chips.forEach(function(c){ c.addEventListener('click', function(){
+    var t = rail.querySelector('.shot[data-f="' + c.getAttribute('data-go') + '"]'); if (t) to(t.offsetLeft - pad());
+  }); });
+  nav.forEach(function(b){ b.addEventListener('click', function(){ page(+b.getAttribute('data-dir')); }); });
+  rail.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight'){ e.preventDefault(); page(1); } else if (e.key === 'ArrowLeft'){ e.preventDefault(); page(-1); }
+  });
+  var raf = 0;
+  function sync(){
+    raf = 0;
+    var x = rail.scrollLeft + pad() + rail.clientWidth * .2, cur = shots[0];
+    if (rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4) cur = shots[shots.length - 1];
+    else shots.forEach(function(s){ if (s.offsetLeft <= x) cur = s; });
+    var f = cur.getAttribute('data-f');
+    chips.forEach(function(c){ c.setAttribute('aria-pressed', String(c.getAttribute('data-go') === f)); });
+    if (nav.length === 2){ nav[0].disabled = rail.scrollLeft < 4; nav[1].disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4; }
+  }
+  rail.addEventListener('scroll', function(){ if (!raf) raf = requestAnimationFrame(sync); }, {passive:true});
+  window.addEventListener('resize', function(){ if (!raf) raf = requestAnimationFrame(sync); });
+  sync();
+  var vids = Array.prototype.slice.call(rail.querySelectorAll('video'));
+  if (!vids.length || reduce || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){
+    var v = e.target;
+    if (e.isIntersecting){
+      if (!v.getAttribute('src')){ v.muted = true; v.setAttribute('src', v.getAttribute('data-src')); }
+      var p = v.play(); if (p && p.catch) p.catch(function(){});
+    } else if (!v.paused){ v.pause(); }
+  }); }, {threshold:.45});
+  vids.forEach(function(v){ io.observe(v); });
 })();
 </script>
 

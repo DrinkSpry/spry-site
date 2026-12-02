@@ -608,8 +608,8 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
   .step button{width:36px;height:36px}
 }
 
-/* ---------- looks: the studio set, one rail for all four flavors (added 2 Dec 2026) ---------- */
-.looks{--edge:max(var(--gut-l),calc((100vw - 1360px) / 2 + var(--gut-l)));position:relative;z-index:10;margin-top:calc(var(--dome) * -1);border-radius:50% 50% 0 0 / var(--dome) var(--dome) 0 0;background:var(--paper);overflow:hidden;padding-block:clamp(120px,13vw,190px) calc(var(--dome) + clamp(64px,7vw,110px))}
+/* ---------- looks: the studio set, one rail for all four flavors (added 2 Dec 2026; after the shop) ---------- */
+.looks{--edge:max(var(--gut-l),calc((100vw - 1360px) / 2 + var(--gut-l)));position:relative;background:var(--paper);overflow:hidden;padding-block:clamp(20px,3vw,50px) 0}
 .looks-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 32px;flex-wrap:wrap}
 .looks h2{font-size:clamp(46px,6.6vw,108px)}
 .looks-ctl{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap}
@@ -1301,31 +1301,6 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
   </nav>
 </section>
 
-<!-- ================= LOOKS (studio set, added 2 Dec 2026) ================= -->
-<section class="looks" id="looks" aria-labelledby="lkh">
-  <div class="wrap looks-head">
-    <h2 id="lkh">Looks good, too.</h2>
-    <div class="looks-ctl">
-      <div class="chips" id="looksChips" role="group" aria-label="Jump to a flavor"><button class="chip" type="button" data-go="mango" aria-pressed="true" style="--a:#F9B25C;--b:#F68512"><i></i>Mango Passionfruit</button><button class="chip" type="button" data-go="blood" aria-pressed="false" style="--a:#FF8A6E;--b:#F03E21"><i></i>Blood Orange</button><button class="chip" type="button" data-go="yuzu" aria-pressed="false" style="--a:#D6E870;--b:#ACC913"><i></i>Yuzu Lime</button><button class="chip" type="button" data-go="berry" aria-pressed="false" style="--a:#F27BB0;--b:#E4066E"><i></i>Mixed Berry</button></div>
-      <div class="looks-nav"><button type="button" data-dir="-1" aria-label="Previous photos"><svg class="ico"><use href="#i-arrow-right"/></svg></button><button type="button" data-dir="1" aria-label="More photos"><svg class="ico"><use href="#i-arrow-right"/></svg></button></div>
-    </div>
-  </div>
-  <div class="rail" id="looksRail" tabindex="0" role="group" aria-label="Photos of each flavor, scroll sideways">
-    <figure class="shot" data-f="mango"><img src="/assets/v3/set/mango-color.webp" alt="A can of Spry Mango Passionfruit on a stone plinth against an orange wall, with cut mango and passionfruit" loading="lazy" width="960" height="1200"><figcaption style="--a:#F9B25C;--b:#F68512"><i></i>Mango Passionfruit</figcaption></figure>
-    <figure class="shot" data-f="mango"><img src="/assets/v3/set/mango-bed.webp" alt="A can of Spry Mango Passionfruit standing in a bed of mangoes and passionfruit" loading="lazy" width="960" height="1200"><figcaption style="--a:#F9B25C;--b:#F68512"><i></i>Mango Passionfruit</figcaption></figure>
-    <figure class="shot film" data-f="mango"><video muted loop playsinline preload="none" poster="/assets/v3/set/mango-film.webp" data-src="/assets/v3/set/mango-film.mp4" aria-label="Short film: a hand lifts a can of Spry Mango Passionfruit out of a bed of mangoes" width="540" height="960"></video><figcaption style="--a:#F9B25C;--b:#F68512"><i></i>Mango Passionfruit</figcaption></figure>
-    <figure class="shot" data-f="mango"><img src="/assets/v3/set/mango-pocket.webp" alt="A can of Spry Mango Passionfruit in the back pocket of a pair of jeans" loading="lazy" width="960" height="1200"><figcaption style="--a:#F9B25C;--b:#F68512"><i></i>Mango Passionfruit</figcaption></figure>
-    <figure class="shot" data-f="blood"><img src="/assets/v3/set/blood-color.webp" alt="A can of Spry Blood Orange on a stone slab against a red wall, with a halved blood orange" loading="lazy" width="960" height="1200"><figcaption style="--a:#FF8A6E;--b:#F03E21"><i></i>Blood Orange</figcaption></figure>
-    <figure class="shot" data-f="blood"><img src="/assets/v3/set/blood-bed.webp" alt="A can of Spry Blood Orange lying on a bed of blood oranges" loading="lazy" width="960" height="1200"><figcaption style="--a:#FF8A6E;--b:#F03E21"><i></i>Blood Orange</figcaption></figure>
-    <figure class="shot" data-f="yuzu"><img src="/assets/v3/set/yuzu-color.webp" alt="A can of Spry Yuzu Lime on a plinth against a green wall, with yuzu and lime" loading="lazy" width="960" height="1200"><figcaption style="--a:#D6E870;--b:#ACC913"><i></i>Yuzu Lime</figcaption></figure>
-    <figure class="shot" data-f="yuzu"><img src="/assets/v3/set/yuzu-bed.webp" alt="A can of Spry Yuzu Lime lying on a bed of limes and yuzu" loading="lazy" width="960" height="1200"><figcaption style="--a:#D6E870;--b:#ACC913"><i></i>Yuzu Lime</figcaption></figure>
-    <figure class="shot" data-f="berry"><img src="/assets/v3/set/berry-color.webp" alt="A can of Spry Mixed Berry on a clear block against a pink wall, with raspberries, blackberries and blueberries" loading="lazy" width="960" height="1200"><figcaption style="--a:#F27BB0;--b:#E4066E"><i></i>Mixed Berry</figcaption></figure>
-    <figure class="shot" data-f="berry"><img src="/assets/v3/set/berry-bed.webp" alt="A can of Spry Mixed Berry in a bed of mixed berries" loading="lazy" width="960" height="1200"><figcaption style="--a:#F27BB0;--b:#E4066E"><i></i>Mixed Berry</figcaption></figure>
-    <figure class="shot film" data-f="berry"><video muted loop playsinline preload="none" poster="/assets/v3/set/berry-film.webp" data-src="/assets/v3/set/berry-film.mp4" aria-label="Short film: a can of Spry Mixed Berry drops into clear water with a splash" width="540" height="960"></video><figcaption style="--a:#F27BB0;--b:#E4066E"><i></i>Mixed Berry</figcaption></figure>
-    <figure class="shot" data-f="berry"><img src="/assets/v3/set/berry-ice.webp" alt="A can of Spry Mixed Berry lying in crushed ice with blackberries and raspberries" loading="lazy" width="960" height="1200"><figcaption style="--a:#F27BB0;--b:#E4066E"><i></i>Mixed Berry</figcaption></figure>
-  </div>
-</section>
-
 <!-- ================= SCIENCE ================= -->
 <section class="sci" id="science" aria-labelledby="sh">
   <canvas class="sci-fx" id="sciFx" aria-hidden="true"></canvas>
@@ -1398,6 +1373,31 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
         <button class="btn btn-ink" type="button" id="shipGo">Review and check out <svg class="ico"><use href="#i-arrow-right"/></svg></button>
       </aside>
     </div>
+  </div>
+</section>
+
+<!-- ================= LOOKS (studio set, added 2 Dec 2026; sits after the shop so nothing delays buying) ================= -->
+<section class="looks" id="looks" aria-labelledby="lkh">
+  <div class="wrap looks-head">
+    <h2 id="lkh">Looks good, too.</h2>
+    <div class="looks-ctl">
+      <div class="chips" id="looksChips" role="group" aria-label="Jump to a flavor"><button class="chip" type="button" data-go="mango" aria-pressed="true" style="--a:#F9B25C;--b:#F68512"><i></i>Mango Passionfruit</button><button class="chip" type="button" data-go="blood" aria-pressed="false" style="--a:#FF8A6E;--b:#F03E21"><i></i>Blood Orange</button><button class="chip" type="button" data-go="yuzu" aria-pressed="false" style="--a:#D6E870;--b:#ACC913"><i></i>Yuzu Lime</button><button class="chip" type="button" data-go="berry" aria-pressed="false" style="--a:#F27BB0;--b:#E4066E"><i></i>Mixed Berry</button></div>
+      <div class="looks-nav"><button type="button" data-dir="-1" aria-label="Previous photos"><svg class="ico"><use href="#i-arrow-right"/></svg></button><button type="button" data-dir="1" aria-label="More photos"><svg class="ico"><use href="#i-arrow-right"/></svg></button></div>
+    </div>
+  </div>
+  <div class="rail" id="looksRail" tabindex="0" role="group" aria-label="Photos of each flavor, scroll sideways">
+    <figure class="shot" data-f="mango"><img src="/assets/v3/set/mango-color.webp" alt="A can of Spry Mango Passionfruit on a stone plinth against an orange wall, with cut mango and passionfruit" loading="lazy" width="960" height="1200"><figcaption style="--a:#F9B25C;--b:#F68512"><i></i>Mango Passionfruit</figcaption></figure>
+    <figure class="shot" data-f="mango"><img src="/assets/v3/set/mango-bed.webp" alt="A can of Spry Mango Passionfruit standing in a bed of mangoes and passionfruit" loading="lazy" width="960" height="1200"><figcaption style="--a:#F9B25C;--b:#F68512"><i></i>Mango Passionfruit</figcaption></figure>
+    <figure class="shot film" data-f="mango"><video muted loop playsinline preload="none" poster="/assets/v3/set/mango-film.webp" data-src="/assets/v3/set/mango-film.mp4" aria-label="Short film: a hand lifts a can of Spry Mango Passionfruit out of a bed of mangoes" width="540" height="960"></video><figcaption style="--a:#F9B25C;--b:#F68512"><i></i>Mango Passionfruit</figcaption></figure>
+    <figure class="shot" data-f="mango"><img src="/assets/v3/set/mango-pocket.webp" alt="A can of Spry Mango Passionfruit in the back pocket of a pair of jeans" loading="lazy" width="960" height="1200"><figcaption style="--a:#F9B25C;--b:#F68512"><i></i>Mango Passionfruit</figcaption></figure>
+    <figure class="shot" data-f="blood"><img src="/assets/v3/set/blood-color.webp" alt="A can of Spry Blood Orange on a stone slab against a red wall, with a halved blood orange" loading="lazy" width="960" height="1200"><figcaption style="--a:#FF8A6E;--b:#F03E21"><i></i>Blood Orange</figcaption></figure>
+    <figure class="shot" data-f="blood"><img src="/assets/v3/set/blood-bed.webp" alt="A can of Spry Blood Orange lying on a bed of blood oranges" loading="lazy" width="960" height="1200"><figcaption style="--a:#FF8A6E;--b:#F03E21"><i></i>Blood Orange</figcaption></figure>
+    <figure class="shot" data-f="yuzu"><img src="/assets/v3/set/yuzu-color.webp" alt="A can of Spry Yuzu Lime on a plinth against a green wall, with yuzu and lime" loading="lazy" width="960" height="1200"><figcaption style="--a:#D6E870;--b:#ACC913"><i></i>Yuzu Lime</figcaption></figure>
+    <figure class="shot" data-f="yuzu"><img src="/assets/v3/set/yuzu-bed.webp" alt="A can of Spry Yuzu Lime lying on a bed of limes and yuzu" loading="lazy" width="960" height="1200"><figcaption style="--a:#D6E870;--b:#ACC913"><i></i>Yuzu Lime</figcaption></figure>
+    <figure class="shot" data-f="berry"><img src="/assets/v3/set/berry-color.webp" alt="A can of Spry Mixed Berry on a clear block against a pink wall, with raspberries, blackberries and blueberries" loading="lazy" width="960" height="1200"><figcaption style="--a:#F27BB0;--b:#E4066E"><i></i>Mixed Berry</figcaption></figure>
+    <figure class="shot" data-f="berry"><img src="/assets/v3/set/berry-bed.webp" alt="A can of Spry Mixed Berry in a bed of mixed berries" loading="lazy" width="960" height="1200"><figcaption style="--a:#F27BB0;--b:#E4066E"><i></i>Mixed Berry</figcaption></figure>
+    <figure class="shot film" data-f="berry"><video muted loop playsinline preload="none" poster="/assets/v3/set/berry-film.webp" data-src="/assets/v3/set/berry-film.mp4" aria-label="Short film: a can of Spry Mixed Berry drops into clear water with a splash" width="540" height="960"></video><figcaption style="--a:#F27BB0;--b:#E4066E"><i></i>Mixed Berry</figcaption></figure>
+    <figure class="shot" data-f="berry"><img src="/assets/v3/set/berry-ice.webp" alt="A can of Spry Mixed Berry lying in crushed ice with blackberries and raspberries" loading="lazy" width="960" height="1200"><figcaption style="--a:#F27BB0;--b:#E4066E"><i></i>Mixed Berry</figcaption></figure>
   </div>
 </section>
 

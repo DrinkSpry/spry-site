@@ -2432,21 +2432,21 @@ window.addEventListener('load', function(){ if (hasGsap) ScrollTrigger.refresh()
    above (it takes every form[data-su]). This only decides when the pop-up shows: at most once, after about 30 s or
    60% of the page, and on a desktop also when the pointer leaves through the top of the window. Never after a sign-up
    (or a welcome-email link), on a #signup link, while the cart is open, while the sign-up band is on screen, or while
-   someone is typing in a form. A close, or a showing, keeps it away for 14 days. The state lives only in this browser
+   someone is typing in a form. Once it has shown, or been closed, it does not come back on this browser (Alejandro,
+   3 Dec 08:15: "not shown again after a sign-up or a close"). The state lives only in this browser
    (localStorage "spry_pop"); nothing is sent anywhere. */
 (function(){
   'use strict';
   var pop = document.getElementById('suPop'); if (!pop) return;
-  var KEY = 'spry_pop', DAYS = 14, DELAY = 30000, DEPTH = 0.6, t0 = Date.now();
+  var KEY = 'spry_pop', DELAY = 30000, DEPTH = 0.6, t0 = Date.now();
   var open = false, done = false, back = null, timer = null;
   var desk = window.matchMedia ? window.matchMedia('(min-width: 901px) and (pointer: fine)') : { matches: false };
   function read(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
   function state(){ try { var o = JSON.parse(read(KEY) || 'null'); return o && typeof o === 'object' ? o : {}; } catch(e){ return {}; } }
   function save(o){ try { localStorage.setItem(KEY, JSON.stringify(o)); } catch(e){} }
-  function recent(t){ return typeof t === 'number' && Date.now() - t < DAYS * 864e5; }
   function blocked(){
     if (read('spry_offer')) return true;
-    var s = state(); if (recent(s.shown) || recent(s.closed)) return true;
+    var s = state(); if (s.shown || s.closed) return true;
     return location.hash === '#signup';
   }
   if (blocked()) return;

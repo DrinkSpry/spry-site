@@ -1161,7 +1161,7 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <h1 id="h1" class="hero-h"><span class="ln"><span>The <span class="pill-word">PEPTIDE</span></span></span><span class="ln"><span>drink.</span></span></h1>
-      <p class="hero-sub">A cold can with electrolytes, for after training. PeptiStrong&trade; plant-derived peptides, clinically studied to support muscle strength and recovery.</p>
+      <p class="hero-sub">Lightly sparkling, with electrolytes and PeptiStrong&trade;, a plant-derived peptide clinically studied to support strength and recovery after training.</p>
       <div class="ctas">
         <a class="btn btn-ink" href="#mixed">Start with all four <span class="cta-price">$47.88</span></a>
         <a class="btn btn-ghost" href="#flavors">Meet the flavors</a>
@@ -1178,7 +1178,7 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
       <div class="dome" id="heroDome"><canvas class="ht" data-ht="hero"></canvas><div class="fizz" data-fizz="22"></div></div>
       <img class="prop" id="heroFruitA" src="/assets/v3/f0.webp" alt="" style="width:46%;left:-24%;bottom:-6%" data-depth="0.6">
       <img class="prop" id="heroFruitB" src="/assets/v3/f1.webp" alt="" style="width:34%;right:-14%;top:14%" data-depth="-0.5">
-      <img class="hero-can" id="heroCan" src="/assets/v3/can-mango.webp" alt="A cold can of Spry Mango Passionfruit with condensation" width="441" height="1100" fetchpriority="high">
+      <img class="hero-can" id="heroCan" src="/assets/v3/can-mango.webp" alt="A chilled can of Spry Mango Passionfruit with condensation" width="441" height="1100" fetchpriority="high">
       <img class="prop" src="/assets/v3/ice1.webp" alt="" style="width:36%;right:-10%;bottom:-5%" data-depth="0.9">
       <img class="prop" src="/assets/v3/ice2.webp" alt="" style="width:30%;left:4%;bottom:-8%" data-depth="0.3">
       <div class="badge" style="left:-9%;top:6%" aria-hidden="true">
@@ -1265,7 +1265,7 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
   <div class="wrap vials-grid">
     <div>
       <h2 id="vh" class="sr">Why a drink</h2>
-      <p class="reveal" id="reveal">Peptides get talked about a lot in strength and recovery. Ours is PeptiStrong&trade;, <em>one</em> plant-derived peptide from fava beans, clinically studied in people, in a cold can with a label you can read.</p>
+      <p class="reveal" id="reveal">Peptides get talked about a lot in strength and recovery. Ours is PeptiStrong&trade;, <em>one</em> plant-derived peptide from fava beans, clinically studied in people, in a can with a label you can read.</p>
     </div>
     <figure><img src="/assets/v3/fava.webp" alt="Fava bean pods split open on linen" loading="lazy" width="725" height="900" data-par="-8"></figure>
   </div>
@@ -1518,7 +1518,7 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
 <section class="founder" aria-label="From the founder">
   <div class="wrap">
     <figure class="founder-card" style="margin:0">
-      <img src="/assets/v3/life-hand.webp" alt="A hand holding a cold can of Spry Mango Passionfruit on a beach path at golden hour" loading="lazy" width="1000" height="1250">
+      <img src="/assets/v3/life-hand.webp" alt="A hand holding a chilled can of Spry Mango Passionfruit on a beach path at golden hour" loading="lazy" width="1000" height="1250">
       <blockquote>
         <q>I went looking for a peptide that had been studied in people and could go in a drink, and built Spry around it.</q>
         <cite><b>Alejandro Navarro</b>Founder, Spry</cite>
@@ -1582,7 +1582,7 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
 <!-- ================= FAQ ================= -->
 <section class="faq" id="faq" aria-labelledby="qh">
   <div class="wrap faq-grid">
-    <div class="faq-side"><h2 id="qh">Questions.</h2><img src="/assets/v3/life-track.webp" alt="A cold can of Spry Mixed Berry on a running track, next to a runner tying a shoe" loading="lazy" width="1000" height="1250"></div>
+    <div class="faq-side"><h2 id="qh">Questions.</h2><img src="/assets/v3/life-track.webp" alt="A chilled can of Spry Mixed Berry on a running track, next to a runner tying a shoe" loading="lazy" width="1000" height="1250"></div>
     <div>
       <details class="qa"><summary>When does it ship?<svg class="ico"><use href="#i-plus"/></svg></summary><p class="a">Our first production run ships from December 3, 2026. That is a good-faith estimate, not a guaranteed date. We email you when your order ships, and sooner if the date moves.</p></details>
       <details class="qa"><summary>When is my card charged?<svg class="ico"><use href="#i-plus"/></svg></summary><p class="a">When you order. Until the first run ships, every order is a pre-order, and you can cancel for a full refund any time before yours ships.</p></details>
@@ -1842,7 +1842,7 @@ function setHeroFlavor(f, animate){
   dome.style.setProperty('--c1', F.c1); dome.style.setProperty('--c2', F.c2); dome.style.background = F.c1;
   var ht = $('canvas', dome)._ht; if (ht) ht.setColor(F.c2);
   var fruits = [$('#heroFruitA'), $('#heroFruitB')];
-  var swap = function(){ can.src = '/assets/v3/can-'+f+'.webp'; can.alt = 'A cold can of Spry '+F.name+' with condensation'; fruits[0].src = '/assets/v3/'+F.fruitA+'.webp'; fruits[1].src = '/assets/v3/'+F.fruitB+'.webp'; };
+  var swap = function(){ can.src = '/assets/v3/can-'+f+'.webp'; can.alt = 'A chilled can of Spry '+F.name+' with condensation'; fruits[0].src = '/assets/v3/'+F.fruitA+'.webp'; fruits[1].src = '/assets/v3/'+F.fruitB+'.webp'; };
   if (!animate || reduce || !hasGsap){ swap(); return; }
   // the can dips into the dome, the new flavor rises back up with a little settle; the fruit pops in after it.
   // (uses y/scale/opacity only, so it never fights the scroll tween on yPercent/rotation or the pointer tilt)

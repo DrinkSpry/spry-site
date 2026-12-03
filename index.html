@@ -1972,8 +1972,23 @@ function srcTags(){
   return {};
 }
 function fmt(n){ return '$' + n.toFixed(2); }
+// audit fix 05: anonymous step counts to our own database (form name "funnel"). No cookie, no email, nothing personal:
+// a random id that lives for this page load, the step, the campaign tags already kept for the cart, phone or desktop.
+var FUN_ID = Math.random().toString(36).slice(2, 10), FUN_SEEN = {};
+function tally(ev){
+  try {
+    if (FUN_SEEN[ev]) return; FUN_SEEN[ev] = 1;
+    var t = srcTags(), b = new URLSearchParams();
+    b.append('form-name', 'funnel'); b.append('ev', ev); b.append('vid', FUN_ID);
+    b.append('src', t.utm_source || ''); b.append('med', t.utm_medium || ''); b.append('camp', t.utm_campaign || '');
+    b.append('vw', window.innerWidth < 760 ? 'phone' : 'desktop');
+    if (navigator.sendBeacon) navigator.sendBeacon('/', b);
+    else fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:b.toString(), keepalive:true}).catch(function(){});
+  } catch(e){}
+}
+function tallyWhenSeen(sel, ev){ try { var el = document.querySelector(sel); if (!el || !('IntersectionObserver' in window)) return; var io = new IntersectionObserver(function(en){ if (en[0].isIntersecting){ tally(ev); io.disconnect(); } }, {threshold:.25}); io.observe(el); } catch(e){} }
 function boxes(){ var n = 0; for (var k in cart.lines) n += cart.lines[k]; return n; }
-function addBox(f, n){ cart.lines[f] = (cart.lines[f] || 0) + (n || 1); renderCart(); bump(); adMeasure('items_added', f, n || 1); }
+function addBox(f, n){ cart.lines[f] = (cart.lines[f] || 0) + (n || 1); renderCart(); bump(); adMeasure('items_added', f, n || 1); tally('add'); }
 // ChatGPT ads measurement (OpenAI pixel, loaded in <head>): boxes added to the cart, amounts in cents.
 // Never allowed to get in the way of the cart.
 function adMeasure(ev, f, n){
@@ -2027,7 +2042,7 @@ function syncQuick(){
   $('#qSubTxt').textContent = 'Subscribe: ' + plan.label + ', $' + (plan.each / 12).toFixed(2) + ' a can, ships free' + (PRE.on ? '. Starts December 3.' : '');
   $('#qAmt').textContent = fmt(n * (sub ? plan.each : PRICE));
 }
-function openCart(){ renderCart(); $('#drawer').classList.add('on'); $('#drawer').setAttribute('aria-hidden','false'); $('#scrim').classList.add('on'); $('#closeCart').focus(); }
+function openCart(){ tally('cart_open'); renderCart(); $('#drawer').classList.add('on'); $('#drawer').setAttribute('aria-hidden','false'); $('#scrim').classList.add('on'); $('#closeCart').focus(); }
 function closeCart(){ $('#drawer').classList.remove('on'); $('#drawer').setAttribute('aria-hidden','true'); $('#scrim').classList.remove('on'); }
 function initCart(){
   $('#cartBtn').addEventListener('click', function(){ openCart(); });
@@ -2074,6 +2089,7 @@ function initCart(){
   var SELL = {m4:'7242055728', m3:'7242088496'};
   $('#checkout').addEventListener('click', function(){
     if (!boxes()){ toast('Add a box first.'); return; }
+    tally('checkout');
     var items = []; for (var k in cart.lines){ if (cart.lines[k] && VAR[k]) items.push(VAR[k] + ':' + cart.lines[k]); }
     var b = $('#checkout'); b.disabled = true; b.firstChild.textContent = 'Opening checkout ';
     var plan = cart.sub && SELL[cart.sub];
@@ -2093,6 +2109,7 @@ function initCart(){
     setTimeout(function(){ b.disabled = false; b.firstChild.textContent = 'Checkout '; }, 5000);
   });
   renderCart(); syncOffer();
+  tally('view'); tallyWhenSeen('#mixed', 'saw_buy_box'); tallyWhenSeen('#science', 'saw_science'); tallyWhenSeen('#faq', 'saw_faq');
 }
 
 /* ---------------- shop: boxes stack as you add them ---------------- */

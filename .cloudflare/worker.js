@@ -1,3 +1,4 @@
+import { handleShopifyWebhook, bridgeSweep } from "./bridge.js"; // bridge (1 of 3): Shopify order webhooks for the reorder emails
 // drinkspry.com: static files from the spry-site repo; www redirects to the bare domain.
 // Email sign-up added 19 Nov 2026 (written and tested 18 Nov in ops/email/capture).
 // POST /        the two older forms (gym-sampling, can-feedback), stored in D1 (spry-site-forms). Unchanged,
@@ -129,6 +130,7 @@ export default {
       u.hostname = "drinkspry.com";
       return Response.redirect(u.toString(), 301);
     }
+    if (req.method === "POST" && u.pathname === "/hooks/shopify") return handleShopifyWebhook(req, env, ctx); // bridge (2 of 3)
     if (req.method === "POST" && u.pathname === "/signup") {
       try { return await signup(req, env, ctx); } catch (e) { return new Response("error", { status: 500 }); }
     }
@@ -162,6 +164,10 @@ export default {
   // Hourly: anything stored but not yet in Loops (key added later, Loops down, rate limit) is tried again.
   // Rows marked held:, skip: or rejected: are left for a person.
   async scheduled(_event, env) {
+    // bridge (3 of 3): the order link's hourly work runs first, in its own try, so a sign-up error cannot skip it. It has
+    // its own share of the call budget (at most 4 rows x 3 Loops calls); sign-up retries use at most 15 x 2, so a run
+    // stays at or under 42 of the free plan's 50 external calls.
+    try { await bridgeSweep(env); } catch (e) {}
     if (!env.LOOPS_API_KEY) return;
     const due = await env.FORMS.prepare(
       "SELECT id, form, country, created_at, fields FROM submissions WHERE created_at < ? AND (json_extract(fields, '$._loops') = 'pending' OR json_extract(fields, '$._loops') LIKE 'fail:%') ORDER BY id LIMIT ?"

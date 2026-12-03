@@ -1864,8 +1864,10 @@ function initHero(){
   $$('.chip').forEach(function(c){ c.addEventListener('click', function(){ setHeroFlavor(c.getAttribute('data-f'), true); }); });
   ['blood','yuzu','berry'].forEach(function(f){ var i = new Image(); i.src = '/assets/v3/can-'+f+'.webp'; });
   if (reduce || !hasGsap) return;
-  var tl = gsap.timeline({defaults:{ease:'expo.out'}});
-  tl.from('.hero-h .ln > span', {yPercent:110, duration:1.1, stagger:.1})
+  // audit fix 04: on phones the hero is simply there at first paint; the intro plays on wider screens only
+  var small = window.matchMedia('(max-width: 900px)').matches;
+  var tl = small ? null : gsap.timeline({defaults:{ease:'expo.out'}});
+  if (tl) tl.from('.hero-h .ln > span', {yPercent:110, duration:1.1, stagger:.1})
     .from('.hero .hero-sub, .hero .ctas, .chips', {y:24, opacity:0, duration:.9, stagger:.08}, '-=.75')
     .from('#heroDome', {scale:.86, yPercent:8, opacity:0, duration:1.2, transformOrigin:'50% 100%'}, '-=1.1')
     .from('#heroCan', {yPercent:-14, rotation:-7, opacity:0, duration:1.3, ease:'elastic.out(1,.65)'}, '-=.95')

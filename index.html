@@ -947,7 +947,7 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
      "name": "What if it is not for me?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "If you do not love your first box, email alejandro@drinkspry.com within 30 days of delivery and we refund what you paid for the box (shipping not included). You do not need to send it back. This covers your first box, once per customer."
+      "text": "If you do not love your first box, email alejandro@drinkspry.com within 30 days of delivery and we refund what you paid for the box (shipping not included). You do not need to send it back. This covers your first box, one per customer."
      }
     },
     {
@@ -1084,6 +1084,11 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
 .su-done .su-code{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:10px 16px;border-radius:14px;background:var(--su-paper);box-shadow:inset 0 0 0 1.5px var(--su-line);font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:20px;letter-spacing:.06em;color:var(--su-ink);user-select:all}
 .su-foot .su-done .su-code{background:var(--su-f-field);box-shadow:inset 0 0 0 1px var(--su-f-edge);color:var(--su-f-text);font-size:20px;margin-top:14px}
 .su-done .su-go{display:inline-flex;margin-top:16px;font-weight:800;font-size:16px;text-underline-offset:4px}
+/* FIRSTBOX ends 31 Jan 2027 end of day Pacific: from then the script before the band sets html.offer-over */
+[data-offer-after]{display:none!important}
+.offer-over [data-offer-only]{display:none!important}
+.offer-over [data-offer-after]{display:revert!important}
+.offer-over .su-done span[data-offer-after]{display:block!important}
 /* sign-up pop-up (D-2026-306): a corner card on desktop, a bottom sheet on phones; fixed, so nothing on the page moves */
 .su-pop{position:fixed;z-index:65;left:24px;bottom:24px;width:min(400px,calc(100vw - 48px))}
 .su-pop[hidden]{display:none}
@@ -1564,7 +1569,7 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
       <details class="qa"><summary>When does it ship?<svg class="ico"><use href="#i-plus"/></svg></summary><p class="a">Our first production run ships from December 3, 2026. That is a good-faith estimate, not a guaranteed date. We email you when your order ships, and sooner if the date moves.</p></details>
       <details class="qa"><summary>When is my card charged?<svg class="ico"><use href="#i-plus"/></svg></summary><p class="a">When you order. Until the first run ships, every order is a pre-order, and you can cancel for a full refund any time before yours ships.</p></details>
       <details class="qa"><summary>Can I change or cancel my order?<svg class="ico"><use href="#i-plus"/></svg></summary><p class="a">Yes, any time before it ships. Email alejandro@drinkspry.com from the address you ordered with. You can switch flavors, subject to availability, and a cancelled order is refunded in full, including shipping.</p></details>
-      <details class="qa"><summary>What if it is not for me?<svg class="ico"><use href="#i-plus"/></svg></summary><p class="a">If you do not love your first box, email alejandro@drinkspry.com within 30 days of delivery and we refund what you paid for the box (shipping not included). You do not need to send it back. This covers your first box, once per customer.</p></details>
+      <details class="qa"><summary>What if it is not for me?<svg class="ico"><use href="#i-plus"/></svg></summary><p class="a">If you do not love your first box, email alejandro@drinkspry.com within 30 days of delivery and we refund what you paid for the box (shipping not included). You do not need to send it back. This covers your first box, one per customer.</p></details>
       <details class="qa"><summary>What comes in a box?<svg class="ico"><use href="#i-plus"/></svg></summary><p class="a">12 cans, 12 fl oz each. Pick one flavor, or the Mixed Box with three cans each of Mango Passionfruit, Blood Orange, Yuzu Lime and Mixed Berry.</p></details>
       <details class="qa"><summary>What does shipping cost, and where do you ship?<svg class="ico"><use href="#i-plus"/></svg></summary><p class="a">$5.99 on one box. Two or more boxes ship free. We ship to 40 states and DC, but not yet to Alaska, Connecticut, Hawaii, Iowa, Maine, Massachusetts, Michigan, New York, Oregon or Vermont. Live in one of those? Email alejandro@drinkspry.com and we will tell you when we can ship to you. California orders include the state&rsquo;s CRV of 5 cents a can, $0.60 a box. It shows on the shipping line at checkout, including on orders that ship free.</p></details>
       <details class="qa"><summary>What is in it?<svg class="ico"><use href="#i-plus"/></svg></summary><p class="a">Lightly sparkling water, PeptiStrong&trade; (the clinically studied plant-derived peptide, from fava beans) and electrolytes: sodium, potassium and magnesium. Sweetened with monk fruit and stevia, plus a little cane sugar. No artificial colors, flavors or sweeteners.</p></details>
@@ -1576,13 +1581,15 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
     </div>
   </div>
 </section>
+<script>/* FIRSTBOX ends 31 Jan 2027, end of day Pacific: from then the offer copy hides and the plain sign-up shows. */try{if(Date.now()>Date.UTC(2027,1,1,7,59,59))document.documentElement.classList.add('offer-over')}catch(e){}</script>
 <section class="su su-band" id="signup" aria-labelledby="suH">
   <div class="su-wrap">
     <div class="su-card">
       <div>
-        <h2 id="suH">Half price on your first box.</h2>
-        <p class="su-lede">Join the list and your first box is half price. After that I write when there is a new flavor or a restock, and now and then a short note on how the drink is made.</p>
-        <p class="su-terms">Half price on your first box: $23.94 off one 12-pack, first order only. Not for subscriptions. Ends January 31.</p>
+        <h2 id="suH"><span data-offer-only>Half price on your first box.</span><span data-offer-after>New flavors, in your inbox.</span></h2>
+        <p class="su-lede" data-offer-only>Leave your email and the code shows up right here. After that I write when there is a new flavor or a restock, and now and then a short note on how the drink is made.</p>
+        <p class="su-lede" data-offer-after>Leave your email and I will write when there is a new flavor or a restock. Now and then I also send a short note on how the drink is made.</p>
+        <p class="su-terms" data-offer-only>$23.94 off one 12-pack, one per customer. Not for subscriptions. Ends January 31.</p>
         <!-- PERKS LINE, OFF. Switch on only when the Founding members section is live and says who counts:
         <p class="su-perks">On the list you get first call on the first boxes, a direct line to me and a flavor vote.</p>
         -->
@@ -1596,15 +1603,16 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
             <p class="su-msg" id="suMsg" role="alert"></p>
           </div>
           <div class="su-hp" aria-hidden="true"><label for="suHp">Leave this empty</label><input type="text" id="suHp" name="bot-field" tabindex="-1" autocomplete="off"></div>
-          <button class="su-btn" type="submit">Get my code <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></button>
+          <button class="su-btn" type="submit"><span data-offer-only>Get my code</span><span data-offer-after>Keep me posted</span> <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></button>
           <p class="su-consent" id="suConsent">By signing up you agree to get news and marketing emails from Spry. Unsubscribe any time. <a href="/legal.html#privacy" target="_blank" rel="noopener">Privacy policy</a></p>
           <noscript><p class="su-consent">This form needs JavaScript. You can also email alejandro@drinkspry.com and ask to be added.</p></noscript>
         </form>
         <div class="su-done" role="status" tabindex="-1" hidden>
           <b><svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg>You are on the list.</b>
-          <span class="su-code" data-su-code>FIRSTBOX</span>
-          <span>Half price on your first box. Check out on this browser and the code goes on by itself. On another device, type it at checkout.</span>
-          <a class="su-go" href="#shop">Pick your box</a>
+          <span class="su-code" data-su-code data-offer-only>FIRSTBOX</span>
+          <span data-offer-only>Check out on this browser and the code goes on by itself. On another device, type it at checkout.</span>
+          <span data-offer-after>I will write when there is news.</span>
+          <a class="su-go" href="#shop" data-offer-only>Pick your box</a>
         </div>
       </div>
     </div>
@@ -1618,21 +1626,22 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
     <span class="foot-mark" role="img" aria-label="Spry"></span>
 <div class="su su-foot">
   <form class="su-form" data-su data-placement="footer" novalidate>
-    <label for="suEmailF">Half price on your first box</label>
+    <label for="suEmailF"><span data-offer-only>Half price on your first box</span><span data-offer-after>New flavors, in your inbox</span></label>
     <div class="su-row">
       <input type="email" id="suEmailF" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" required aria-describedby="suMsgF suConsentF">
-      <button class="su-btn" type="submit">Get my code <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></button>
+      <button class="su-btn" type="submit"><span data-offer-only>Get my code</span><span data-offer-after>Keep me posted</span> <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></button>
     </div>
-    <p class="su-terms">Join the list for the code. Half price on your first box: $23.94 off one 12-pack, first order only. Not for subscriptions. Ends January 31.</p>
+    <p class="su-terms" data-offer-only>Join the list for the code. $23.94 off one 12-pack, one per customer. Not for subscriptions. Ends January 31.</p>
     <div class="su-hp" aria-hidden="true"><label for="suHpF">Leave this empty</label><input type="text" id="suHpF" name="bot-field" tabindex="-1" autocomplete="off"></div>
     <p class="su-msg" id="suMsgF" role="alert"></p>
     <p class="su-consent" id="suConsentF">By signing up you agree to get news and marketing emails from Spry. Unsubscribe any time. <a href="/legal.html#privacy" target="_blank" rel="noopener">Privacy policy</a></p>
   </form>
   <div class="su-done" role="status" tabindex="-1" hidden>
     <b><svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg>You are on the list.</b>
-    <span class="su-code" data-su-code>FIRSTBOX</span>
-    <span>Half price on your first box. Check out on this browser and the code goes on by itself. On another device, type it at checkout.</span>
-    <a class="su-go" href="#shop">Pick your box</a>
+    <span class="su-code" data-su-code data-offer-only>FIRSTBOX</span>
+    <span data-offer-only>Check out on this browser and the code goes on by itself. On another device, type it at checkout.</span>
+    <span data-offer-after>I will write when there is news.</span>
+    <a class="su-go" href="#shop" data-offer-only>Pick your box</a>
   </div>
 </div>
 
@@ -1688,14 +1697,14 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
         <p class="su-msg" id="suMsgP" role="alert"></p>
       </div>
       <div class="su-hp" aria-hidden="true"><label for="suHpP">Leave this empty</label><input type="text" id="suHpP" name="bot-field" tabindex="-1" autocomplete="off"></div>
-      <button class="su-btn" type="submit">Get my code <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></button>
-      <p class="su-terms">Half price on your first box: $23.94 off one 12-pack, first order only. Not for subscriptions. Ends January 31.</p>
+      <button class="su-btn" type="submit"><span data-offer-only>Get my code</span><span data-offer-after>Keep me posted</span> <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></button>
+      <p class="su-terms">$23.94 off one 12-pack, one per customer. Not for subscriptions. Ends January 31.</p>
       <p class="su-consent" id="suConsentP">By signing up you agree to get news and marketing emails from Spry. Unsubscribe any time. <a href="/legal.html#privacy" target="_blank" rel="noopener">Privacy policy</a></p>
     </form>
     <div class="su-done" role="status" tabindex="-1" hidden>
       <b><svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg>You are on the list.</b>
       <span class="su-code" data-su-code>FIRSTBOX</span>
-      <span>Half price on your first box. Check out on this browser and the code goes on by itself. On another device, type it at checkout.</span>
+      <span>Check out on this browser and the code goes on by itself. On another device, type it at checkout.</span>
       <a class="su-go" href="#shop" data-pop-close>Pick your box</a>
     </div>
   </div>
@@ -1926,7 +1935,7 @@ function subTerms(k, amount){ return 'Your next delivery is billed around ' + da
 var cart = { lines:{}, sub:false };
 // First-box offer (FIRSTBOX, D-2026-303): a sign-up on this browser, or a link with ?code=FIRSTBOX (the welcome email),
 // stores the code here. One-time carts then carry it to Shopify's checkout link, so the buyer never types it.
-// Shopify holds the real terms ($23.94 off once per order on one-time Spry boxes, once per customer, 150 uses, ends 31 Jan 2027 Pacific).
+// Shopify holds the real terms ($23.94 off once per order on one-time Spry boxes, one use per customer, 150 uses, ends 31 Jan 2027 Pacific).
 var OFFER = { code:'FIRSTBOX', key:'spry_offer', ends:Date.UTC(2027, 1, 1, 7, 59, 59) };
 function offerCode(){
   if (Date.now() > OFFER.ends) return '';
@@ -2445,6 +2454,7 @@ window.addEventListener('load', function(){ if (hasGsap) ScrollTrigger.refresh()
   function state(){ try { var o = JSON.parse(read(KEY) || 'null'); return o && typeof o === 'object' ? o : {}; } catch(e){ return {}; } }
   function save(o){ try { localStorage.setItem(KEY, JSON.stringify(o)); } catch(e){} }
   function blocked(){
+    if (Date.now() > Date.UTC(2027, 1, 1, 7, 59, 59)) return true;   // FIRSTBOX has ended (31 Jan 2027, end of day Pacific)
     if (read('spry_offer')) return true;
     var s = state(); if (s.shown || s.closed) return true;
     return location.hash === '#signup';
@@ -2452,14 +2462,18 @@ window.addEventListener('load', function(){ if (hasGsap) ScrollTrigger.refresh()
   if (blocked()) return;
   function busy(){
     var d = document.getElementById('drawer'); if (d && d.classList.contains('on')) return true;
-    var a = document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && !pop.contains(a)) return true;
+    var a = document.activeElement;
+    if (a && a !== document.body && !pop.contains(a)){
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return true;                 // typing somewhere
+      try { if (a.matches(':focus-visible')) return true; } catch(e){}              // a keyboard user is on a link or button
+    }
     var b = document.getElementById('signup');
     if (b){ var r = b.getBoundingClientRect(); if (r.top < window.innerHeight && r.bottom > 0) return true; }
     return false;
   }
   function place(){
     var m = document.getElementById('mbar'), h = 0;
-    if (m && getComputedStyle(m).display !== 'none') h = m.offsetHeight + 10;
+    if (m && m.classList.contains('on') && getComputedStyle(m).display !== 'none') h = m.offsetHeight + 10;   // the phone buy bar, only while it is up
     pop.style.setProperty('--pop-bottom', h + 'px');
   }
   function items(){
@@ -2509,6 +2523,10 @@ window.addEventListener('load', function(){ if (hasGsap) ScrollTrigger.refresh()
     else if (e.shiftKey && (a === first || a === pop)){ e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && a === last){ e.preventDefault(); first.focus(); }
   });
+  var mb = document.getElementById('mbar');
+  if (mb && 'MutationObserver' in window){
+    new MutationObserver(function(){ if (open) place(); }).observe(mb, { attributes: true, attributeFilter: ['class'] });
+  }
   var d = document.getElementById('drawer');
   if (d && 'MutationObserver' in window){
     new MutationObserver(function(){ if (open && d.classList.contains('on')) hide(false); }).observe(d, { attributes: true, attributeFilter: ['class'] });

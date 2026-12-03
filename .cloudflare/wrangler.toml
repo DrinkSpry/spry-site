@@ -29,7 +29,7 @@ crons = ["23 * * * *"]
 # Sign-ups in one hour above this number are stored but held back from Loops. Raise it before a press day.
 [vars]
 SIGNUP_HOURLY_CAP = "60"
-BRIDGE_MODE = "shadow"
+BRIDGE_MODE = "on"
 EST_DELIVERY_DAYS = "3"
 MAX_EVENT_AGE_DAYS = "3"
 CART_DOMAIN = "spry-9197.myshopify.com"

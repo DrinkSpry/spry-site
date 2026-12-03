@@ -1997,7 +1997,8 @@ function renderCart(){
   $('#freeTxt').textContent = n === 0 ? 'Two boxes ship free.' : free ? 'Free shipping unlocked.' : 'Add a second box and shipping is free.';
   $('#freeMeter').style.width = (free ? 100 : n*50) + '%';
   $('#subtotal').textContent = fmt(sub);
-  $('#shipLine').textContent = n === 0 ? 'Shipping $5.99 on one box. Two or more ship free.' : free ? 'Shipping is free on this order.' : 'Shipping $5.99. Add one more box and it is free.';
+  var disc = (offerCode() && !cart.sub) ? 23.94 : 0; // audit fix 02: the total before tax, with FIRSTBOX taken off when it will apply
+  $('#shipLine').textContent = n === 0 ? 'Shipping $5.99 on one box. Two or more ship free.' : free ? 'Shipping is free on this order. Total before tax: ' + fmt(sub - disc) + ', plus $0.60 CRV a box in California.' : 'Shipping $5.99. Total before tax: ' + fmt(sub - disc + SHIP) + ', plus $0.60 CRV a box in California. Add one more box and shipping is free.';
   var pre = $('#preLine');
   if (pre){
     if (renderCart.pre == null) renderCart.pre = pre.textContent;
@@ -2026,7 +2027,7 @@ function syncQuick(){
   $('#qSubTxt').textContent = 'Subscribe: ' + plan.label + ', $' + (plan.each / 12).toFixed(2) + ' a can, ships free' + (PRE.on ? '. Starts December 3.' : '');
   $('#qAmt').textContent = fmt(n * (sub ? plan.each : PRICE));
 }
-function openCart(){ offerLineSync(); $('#drawer').classList.add('on'); $('#drawer').setAttribute('aria-hidden','false'); $('#scrim').classList.add('on'); $('#closeCart').focus(); }
+function openCart(){ renderCart(); $('#drawer').classList.add('on'); $('#drawer').setAttribute('aria-hidden','false'); $('#scrim').classList.add('on'); $('#closeCart').focus(); }
 function closeCart(){ $('#drawer').classList.remove('on'); $('#drawer').setAttribute('aria-hidden','true'); $('#scrim').classList.remove('on'); }
 function initCart(){
   $('#cartBtn').addEventListener('click', function(){ openCart(); });

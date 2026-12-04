@@ -1956,14 +1956,21 @@ var cart = { lines:{}, sub:false };
 // First-box offer (FIRSTBOX, D-2026-303): a sign-up on this browser, or a link with ?code=FIRSTBOX (the welcome email),
 // stores the code here. One-time carts then carry it to Shopify's checkout link, so the buyer never types it.
 // Shopify holds the real terms ($23.94 off once per order on one-time Spry boxes, one use per customer, 150 uses, ends 31 Jan 2027 Pacific).
-var OFFER = { code:'FIRSTBOX', key:'spry_offer', ends:Date.UTC(2027, 1, 1, 7, 59, 59) };
+// Event cards (4 Dec 2026): each venue's QR card carries its own code with the same terms as FIRSTBOX, one Shopify
+// discount "Event cards: first box half price" holding one code per venue, so Shopify shows which tasting each order
+// came from. A ?code= link with one of them is kept the same way; add a venue's code here when its cards are printed.
+var OFFER = { code:'FIRSTBOX', key:'spry_offer', ends:Date.UTC(2027, 1, 1, 7, 59, 59),
+  codes:['FIRSTBOX', 'MIGHTY50', 'RENEW50', 'RUNWITHUS50', 'SWEAT50'] };
 function offerCode(){
   if (Date.now() > OFFER.ends) return '';
   try {
-    var q = new URLSearchParams(location.search).get('code');
-    if (q && q.toUpperCase() === OFFER.code) localStorage.setItem(OFFER.key, JSON.stringify({c:OFFER.code, t:Date.now()}));
+    var q = (new URLSearchParams(location.search).get('code') || '').toUpperCase();
+    if (q && OFFER.codes.indexOf(q) >= 0){
+      var cur = JSON.parse(localStorage.getItem(OFFER.key) || 'null');
+      if (!cur || cur.c !== q){ localStorage.setItem(OFFER.key, JSON.stringify({c:q, t:Date.now()})); offerCode.fresh = q; }
+    }
     var o = JSON.parse(localStorage.getItem(OFFER.key) || 'null');
-    return o && o.c === OFFER.code ? OFFER.code : '';
+    return o && OFFER.codes.indexOf(o.c) >= 0 ? o.c : '';
   } catch(e){ return ''; }
 }
 // Campaign tags: utm_* and click_id from the landing URL travel to Shopify as cart attributes, so an order shows where it came from.
@@ -2129,6 +2136,7 @@ function initCart(){
     setTimeout(function(){ b.disabled = false; b.firstChild.textContent = 'Checkout '; }, 5000);
   });
   renderCart(); syncOffer();
+  if (offerCode.fresh && offerCode.fresh !== OFFER.code) toast('Code ' + offerCode.fresh + ' saved: half price on your first box, taken off at checkout.');
   tally('view'); tallyWhenSeen('#mixed', 'saw_buy_box'); tallyWhenSeen('#science', 'saw_science'); tallyWhenSeen('#faq', 'saw_faq');
 }
 

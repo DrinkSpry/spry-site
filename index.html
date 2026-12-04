@@ -1959,18 +1959,21 @@ var cart = { lines:{}, sub:false };
 // Event cards (4 Dec 2026): each venue's QR card carries its own code with the same terms as FIRSTBOX, one Shopify
 // discount "Event cards: first box half price" holding one code per venue, so Shopify shows which tasting each order
 // came from. A ?code= link with one of them is kept the same way; add a venue's code here when its cards are printed.
+// New venue codes need no site change: any code shaped like a venue card code (letters, then 50) is kept, and Shopify
+// checks it at checkout. The events desk only prints a code after creating it in that discount.
 var OFFER = { code:'FIRSTBOX', key:'spry_offer', ends:Date.UTC(2027, 1, 1, 7, 59, 59),
-  codes:['FIRSTBOX', 'MIGHTY50', 'RENEW50', 'RUN50', 'RUNWITHUS50', 'SWEAT50'] };
+  codes:['FIRSTBOX', 'MIGHTY50', 'RENEW50', 'RUN50', 'RUNWITHUS50', 'SWEAT50'], venue:/^[A-Z]{3,14}50$/ };
+function okCode(c){ return OFFER.codes.indexOf(c) >= 0 || OFFER.venue.test(c); }
 function offerCode(){
   if (Date.now() > OFFER.ends) return '';
   try {
     var q = (new URLSearchParams(location.search).get('code') || '').toUpperCase();
-    if (q && OFFER.codes.indexOf(q) >= 0){
+    if (q && okCode(q)){
       var cur = JSON.parse(localStorage.getItem(OFFER.key) || 'null');
       if (!cur || cur.c !== q){ localStorage.setItem(OFFER.key, JSON.stringify({c:q, t:Date.now()})); offerCode.fresh = q; }
     }
     var o = JSON.parse(localStorage.getItem(OFFER.key) || 'null');
-    return o && OFFER.codes.indexOf(o.c) >= 0 ? o.c : '';
+    return o && okCode(o.c) ? o.c : '';
   } catch(e){ return ''; }
 }
 // Campaign tags: utm_* and click_id from the landing URL travel to Shopify as cart attributes, so an order shows where it came from.

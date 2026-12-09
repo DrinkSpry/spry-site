@@ -1991,22 +1991,23 @@ var cart = { lines:{}, sub:false };
 // carries utm_source=klpm with no ?code= and the card names KLPM10 (10% off, still honoured when typed at checkout).
 // A guest who scans gets what every other venue card gives, half price on a first one-time box, under KLPM50 in the
 // same Shopify discount, so Shopify shows which orders came from the open house (chat, 9 Dec 2026).
-var SRC_CODE = { klpm:'KLPM50' }, SRC_HI = { klpm:'Welcome from the open house.' };
+var SRC_CODE = { klpm:'KLPM50' }, SRC_HI = { klpm:'Welcome from the open house.' }, SRC_CARD = { KLPM50:'KLPM10' };
 var OFFER = { code:'FIRSTBOX', key:'spry_offer', ends:Date.UTC(2027, 1, 1, 7, 59, 59),
   codes:['FIRSTBOX', 'MIGHTY50', 'RENEW50', 'RUN50', 'RUNWITHUS50', 'SWEAT50'], venue:/^[A-Z]{3,14}50$/ };
 function okCode(c){ return OFFER.codes.indexOf(c) >= 0 || OFFER.venue.test(c); }
 function offerCode(){
   if (Date.now() > OFFER.ends) return '';
+  var q = '';
   try {
-    var sp = new URLSearchParams(location.search), q = (sp.get('code') || '').toUpperCase();
-    if (!q){ var us = (sp.get('utm_source') || '').toLowerCase(); if (Object.prototype.hasOwnProperty.call(SRC_CODE, us)){ q = SRC_CODE[us]; offerCode.hi = SRC_HI[us] || ''; } }
-    if (q && okCode(q)){
-      var cur = JSON.parse(localStorage.getItem(OFFER.key) || 'null');
-      if (!cur || cur.c !== q){ localStorage.setItem(OFFER.key, JSON.stringify({c:q, t:Date.now()})); offerCode.fresh = q; }
-    }
+    var sp = new URLSearchParams(location.search); q = (sp.get('code') || '').toUpperCase();
+    if (!okCode(q)){ q = ''; var us = (sp.get('utm_source') || '').trim().toLowerCase(); if (Object.prototype.hasOwnProperty.call(SRC_CODE, us)){ q = SRC_CODE[us]; offerCode.hi = SRC_HI[us] || ''; } }
+  } catch(e){ q = ''; }
+  try {
+    var cur = null; try { cur = JSON.parse(localStorage.getItem(OFFER.key) || 'null'); } catch(e){}   // a broken stored value is replaced, not fatal
+    if (q && (!cur || cur.c !== q)){ localStorage.setItem(OFFER.key, JSON.stringify({c:q, t:Date.now()})); offerCode.fresh = q; }
     var o = JSON.parse(localStorage.getItem(OFFER.key) || 'null');
-    return o && okCode(o.c) ? o.c : '';
-  } catch(e){ return ''; }
+    return o && typeof o.c === 'string' && okCode(o.c) ? o.c : q;
+  } catch(e){ return q; }   // storage blocked: the link still counts for this page view
 }
 // Campaign tags: utm_* and click_id from the landing URL travel to Shopify as cart attributes, so an order shows where it came from.
 // Kept in this browser for 30 days (a later tagged visit replaces them). Nothing is sent anywhere until checkout.
@@ -2096,21 +2097,22 @@ function renderCart(){
 function dealSync(){
   try {
     var oc = offerCode(), t = document.getElementById('subT'), m = document.querySelector('#mbar small');
+    var card = Object.prototype.hasOwnProperty.call(SRC_CARD, oc) ? SRC_CARD[oc] : '';
     var put = function(el, sub){
       if (!el) return;
       el.hidden = !oc; el.textContent = '';
       if (!oc) return;
-      if (sub){ el.textContent = oc + ' works on one-time boxes, not subscriptions.'; return; }
+      if (sub){ el.textContent = card ? 'Half price is for one-time boxes. For a subscription, type ' + card + ' at checkout for 10% off.' : oc + ' works on one-time boxes, not subscriptions.'; return; }
       var b = document.createElement('b'), s = document.createElement('s');
       b.textContent = '$23.94'; s.textContent = '$47.88';
       el.appendChild(document.createTextNode('Your first box is half price: ')); el.appendChild(b);
       var v = document.createElement('span'); v.className = 'vh'; v.textContent = 'instead of ';
       el.appendChild(document.createTextNode(' ')); el.appendChild(v); el.appendChild(s);
-      el.appendChild(document.createTextNode('. ' + oc + ' goes on at checkout.'));
+      el.appendChild(document.createTextNode(card ? '. It comes off at checkout by itself. No need to type ' + card + '.' : '. ' + oc + ' goes on at checkout.'));
     };
     put(document.getElementById('dealNote'), !!(t && t.checked));
     put(document.getElementById('dealShop'), !!cart.sub);
-    if (m) m.textContent = oc ? '12 cans, $23.94 first box' : '12 cans, $47.88';
+    if (m) m.textContent = (oc && !cart.sub) ? '12 cans, $23.94 first box' : '12 cans, $47.88';
   } catch(e){}
 }
 window.spryDealSync = dealSync; // the sign-up script (its own scope) calls this after it stores the code

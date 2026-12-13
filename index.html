@@ -1133,6 +1133,13 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
 .su-pop-x{position:absolute;top:14px;right:14px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--su-paper);color:var(--su-ink);cursor:pointer}
 .su-pop-x svg{width:18px;height:18px;fill:currentColor}
 .su-pop-x:hover{background:#E8E5DA}
+/* event-card scans (13 Dec 2026): the pop-up opens at once with its own copy (class .ev, set by the pop-up script) */
+.su-pop:not(.ev) [data-pop-ev]{display:none!important}
+.su-pop.ev [data-pop-gen]{display:none!important}
+.su-pop .su-hi{margin:0 52px 8px 0;font-size:15px;font-weight:700;color:var(--su-ink-2)}
+.su-pop .su-skip{display:block;margin-top:2px;font-weight:800;font-size:15px;text-align:center;text-underline-offset:4px}
+.su-pop:has(.su-done:not([hidden])) #suPopL{display:none}
+.su-pop .su-ig{display:block;margin-top:12px;font-weight:700;font-size:15px;color:var(--su-ink-2);text-underline-offset:4px}
 @media (max-width:700px){
   .su-pop{left:8px;right:8px;width:auto;bottom:calc(var(--pop-bottom,0px) + env(safe-area-inset-bottom,0px) + 8px)}
   .su-pop-card{max-height:min(64vh,calc(100vh - var(--pop-bottom,0px) - 130px));padding:22px 18px 18px;border-radius:24px}
@@ -1732,8 +1739,9 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
 <div class="su su-pop" id="suPop" role="dialog" aria-modal="true" aria-labelledby="suPopH" aria-describedby="suPopL" tabindex="-1" hidden>
   <div class="su-pop-card">
     <button class="su-pop-x" type="button" aria-label="Close" data-pop-close><svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg></button>
-    <h2 id="suPopH">Half price on your first box.</h2>
-    <p class="su-lede" id="suPopL">Leave your email and the code shows up right here. After that I write when there is a new flavor or a restock.</p>
+    <p class="su-hi" data-pop-ev data-ev-hi>Thanks for trying Spry.</p>
+    <h2 id="suPopH"><span data-pop-gen>Half price on your first box.</span><span data-pop-ev>Keep your half-price code.</span></h2>
+    <p class="su-lede" id="suPopL"><span data-pop-gen>Leave your email and the code shows up right here. After that I write when there is a new flavor or a restock.</span><span data-pop-ev>Leave your email and I'll send it to you, so it's there when you want your first box.</span></p>
     <form class="su-form" data-su data-placement="popup" novalidate>
       <div>
         <label for="suEmailP">Email</label>
@@ -1741,15 +1749,19 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
         <p class="su-msg" id="suMsgP" role="alert"></p>
       </div>
       <div class="su-hp" aria-hidden="true"><label for="suHpP">Leave this empty</label><input type="text" id="suHpP" name="bot-field" tabindex="-1" autocomplete="off"></div>
-      <button class="su-btn" type="submit"><span data-offer-only>Get my code</span><span data-offer-after>Keep me posted</span> <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></button>
+      <button class="su-btn" type="submit"><span data-pop-gen>Get my code</span><span data-pop-ev>Email me my code</span> <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></button>
       <p class="su-terms">$23.94 off one 12-pack, one per customer. Not for subscriptions. Ends January 31.</p>
       <p class="su-consent" id="suConsentP">By signing up you agree to get news and marketing emails from Spry. Unsubscribe any time. <a href="/legal.html#privacy" target="_blank" rel="noopener">Privacy policy</a></p>
+      <a class="su-skip" href="#shop" data-pop-close data-pop-ev>Or shop now. Your code is already on.</a>
     </form>
     <div class="su-done" role="status" tabindex="-1" hidden>
       <b><svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg>You are on the list.</b>
       <span class="su-code" data-su-code>FIRSTBOX</span>
-      <span>Check out on this browser and the code goes on by itself. On another device, type it at checkout.</span>
-      <a class="su-go" href="#shop" data-pop-close>Pick your box</a>
+      <span data-pop-gen>Check out on this browser and the code goes on by itself. On another device, type it at checkout.</span>
+      <span data-pop-ev>It's on its way to your inbox too. Check out on this phone and it goes on by itself.</span>
+      <a class="su-go" href="#shop" data-pop-close data-pop-gen>Pick your box</a>
+      <a class="su-go" href="#shop" data-pop-close data-pop-ev>Shop now at half price</a>
+      <a class="su-ig" href="https://www.instagram.com/drink.spry/" target="_blank" rel="noopener" data-pop-ev>Follow @drink.spry on Instagram</a>
     </div>
   </div>
 </div>
@@ -1995,6 +2007,20 @@ var SRC_CODE = { klpm:'KLPM50' }, SRC_HI = { klpm:'Welcome from the open house.'
 var OFFER = { code:'FIRSTBOX', key:'spry_offer', ends:Date.UTC(2027, 1, 1, 7, 59, 59),
   codes:['FIRSTBOX', 'MIGHTY50', 'RENEW50', 'RUN50', 'RUNWITHUS50', 'SWEAT50'], venue:/^[A-Z]{3,14}50$/ };
 function okCode(c){ return OFFER.codes.indexOf(c) >= 0 || OFFER.venue.test(c); }
+// Event cards, sign-up first (13 Dec 2026, chat): a scan of a venue QR card (utm_medium=event on every printed card)
+// opens the sign-up pop-up at once, pitched as "save your half-price code for later". The code is saved on scan as
+// before and still goes on at checkout, so a guest who wants to buy now closes it and shops. The site's Worker emails
+// the venue code (Loops transactional "Event card: your half-price code"). VENUE_AT words the greeting; a venue not
+// listed gets a plain "Thanks for trying Spry." The same list is in .cloudflare/worker.js for the email.
+var VENUE_AT = { MIGHTY50:'at Mighty Pilates', RENEW50:'at Renew', RUN50:'at Run With Us', RUNWITHUS50:'at Run With Us',
+  SWEAT50:'at Sweat Yoga', LOSFELIZ50:'with the Los Feliz Running Club', KLPM50:'at the open house' };
+function evScan(){ try { return (new URLSearchParams(location.search).get('utm_medium') || '').toLowerCase() === 'event'; } catch(e){ return false; } }
+window.spryOfferCode = function(){ return offerCode(); };
+window.spryEvent = {
+  scan: evScan,
+  code: function(){ var c = offerCode(); return c && c !== OFFER.code ? c : ''; },
+  at: function(c){ return Object.prototype.hasOwnProperty.call(VENUE_AT, c) ? VENUE_AT[c] : ''; }
+};
 function offerCode(){
   if (Date.now() > OFFER.ends) return '';
   var q = '';
@@ -2198,7 +2224,7 @@ function initCart(){
     setTimeout(function(){ b.disabled = false; b.firstChild.textContent = 'Checkout '; }, 5000);
   });
   renderCart(); syncOffer();
-  if (offerCode.fresh && offerCode.fresh !== OFFER.code) toast(offerCode.hi ? offerCode.hi + ' Your first box is half price, taken off at checkout.' : 'Code ' + offerCode.fresh + ' saved: half price on your first box, taken off at checkout.');
+  if (offerCode.fresh && offerCode.fresh !== OFFER.code && !evScan()) toast(offerCode.hi ? offerCode.hi + ' Your first box is half price, taken off at checkout.' : 'Code ' + offerCode.fresh + ' saved: half price on your first box, taken off at checkout.');
   tally('view'); tallyWhenSeen('#mixed', 'saw_buy_box'); tallyWhenSeen('#science', 'saw_science'); tallyWhenSeen('#faq', 'saw_faq');
 }
 
@@ -2503,8 +2529,15 @@ window.addEventListener('load', function(){ if (hasGsap) ScrollTrigger.refresh()
     return out;
   }
   function each(list, fn){ Array.prototype.forEach.call(list, fn); }
+  // The first-box code this browser holds: a venue card's code (MIGHTY50, RENEW50, KLPM50 ...) or FIRSTBOX, or ''.
+  function held(){ try { return typeof window.spryOfferCode === 'function' ? (window.spryOfferCode() || '') : ''; } catch(e){ return ''; } }
   function showDone(from){
-    try { localStorage.setItem('spry_offer', JSON.stringify({c:'FIRSTBOX', t:Date.now()})); } catch(e){}
+    // A guest holding a venue card's code keeps it (Shopify then shows which tasting sold, and the Worker emails that
+    // code); anyone else gets FIRSTBOX, as before. spry_su marks a sign-up on this browser for the pop-up script.
+    var oc = held();
+    if (!oc || oc === 'FIRSTBOX'){ oc = 'FIRSTBOX'; try { localStorage.setItem('spry_offer', JSON.stringify({c:'FIRSTBOX', t:Date.now()})); } catch(e){} }
+    try { localStorage.setItem('spry_su', String(Date.now())); } catch(e){}
+    each(document.querySelectorAll('[data-su-code]'), function(el){ el.textContent = oc; });
     try { if (typeof window.spryDealSync === 'function') window.spryDealSync(); } catch(e){}
     each(forms, function(f){ var d = f.parentNode.querySelector('.su-done'); f.hidden = true; if (d) d.hidden = false; });
     var mine = from.parentNode.querySelector('.su-done'); if (mine) mine.focus();
@@ -2528,6 +2561,7 @@ window.addEventListener('load', function(){ if (hasGsap) ScrollTrigger.refresh()
       b.append('placement', form.getAttribute('data-placement') || '');
       b.append('page', location.pathname.slice(0, 80));
       b.append('consent', CONSENT);
+      var oc = held(); if (oc && oc !== 'FIRSTBOX') b.append('offer_code', oc);   // the Worker emails a venue code
       for (k in t) b.append(k, t[k]);
       btn.disabled = true; form.setAttribute('aria-busy', 'true');
       msg.textContent = ''; input.removeAttribute('aria-invalid');
@@ -2562,13 +2596,28 @@ window.addEventListener('load', function(){ if (hasGsap) ScrollTrigger.refresh()
   function read(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
   function state(){ try { var o = JSON.parse(read(KEY) || 'null'); return o && typeof o === 'object' ? o : {}; } catch(e){ return {}; } }
   function save(o){ try { localStorage.setItem(KEY, JSON.stringify(o)); } catch(e){} }
+  // Event cards, sign-up first (13 Dec 2026): on a venue card scan (utm_medium=event) with a venue code held, the
+  // pop-up opens about a second after landing with the "keep your code" copy, once per code on this browser, and not
+  // for anyone who has signed up here (spry_su). Every other visit keeps the rules above unchanged.
+  var EV = '';
+  try { if (window.spryEvent && window.spryEvent.scan()) EV = window.spryEvent.code() || ''; } catch(e){ EV = ''; }
   function blocked(){
     if (Date.now() > Date.UTC(2027, 1, 1, 7, 59, 59)) return true;   // FIRSTBOX has ended (31 Jan 2027, end of day Pacific)
+    if (read('spry_su')) return true;
+    var s = state();
+    if (EV) return s.ev === EV || location.hash === '#signup';
     if (read('spry_offer')) return true;
-    var s = state(); if (s.shown || s.closed) return true;
+    if (s.shown || s.closed) return true;
     return location.hash === '#signup';
   }
   if (blocked()) return;
+  if (EV){
+    pop.classList.add('ev');
+    var at = window.spryEvent.at(EV), hi = pop.querySelector('[data-ev-hi]');
+    if (hi) hi.textContent = at ? 'Thanks for trying Spry ' + at + '.' : 'Thanks for trying Spry.';
+    Array.prototype.forEach.call(pop.querySelectorAll('[data-su-code]'), function(el){ el.textContent = EV; });
+    DELAY = 1200;
+  }
   function busy(){
     var d = document.getElementById('drawer'); if (d && d.classList.contains('on')) return true;
     var a = document.activeElement;
@@ -2594,7 +2643,7 @@ window.addEventListener('load', function(){ if (hasGsap) ScrollTrigger.refresh()
     if (blocked()){ stop(); return; }
     if (busy()){ clearTimeout(timer); timer = setTimeout(show, 5000); return; }
     stop(); open = true;
-    var s = state(); s.shown = Date.now(); save(s);
+    var s = state(); if (EV) s.ev = EV; else s.shown = Date.now(); save(s);
     back = document.activeElement;
     place(); pop.hidden = false;
     requestAnimationFrame(function(){ pop.classList.add('in'); });

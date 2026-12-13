@@ -35,6 +35,8 @@ MAX_EVENT_AGE_DAYS = "3"
 CART_DOMAIN = "spry-9197.myshopify.com"
 RETAIN_ORDER_DAYS = "548"
 RETAIN_LOG_DAYS = "90"
+# Loops transactional "Event card: your half-price code" (13 Dec 2026): sent to a sign-up that carries a venue card code.
+EVENT_CODE_EMAIL = "cmxm6frvx11y10kx9wm3ir8qc"
 
 # Secret, added in the Cloudflare dashboard (Workers & Pages > drinkspry-site > Settings > Variables and Secrets,
 # type Secret), never in this file, a chat or the repository:

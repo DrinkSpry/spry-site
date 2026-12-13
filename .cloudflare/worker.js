@@ -5,6 +5,9 @@ import { handleShopifyWebhook, bridgeSweep } from "./bridge.js"; // bridge (1 of
 //               except that a ticked "news" box on either form also adds the person to the email list.
 // POST /signup  the email sign-up: stored in D1 first, then passed to Loops (contacts API).
 // Hourly cron   retries every sign-up Loops has not taken yet.
+// Event cards (13 Dec 2026): a sign-up that carries a venue card's code (offer_code, e.g. RENEW50) is told to Loops
+//               with signupSource "event-card", so the Founder List Welcome (filtered on "site-form") skips it, and
+//               gets the Loops transactional email EVENT_CODE_EMAIL with that code instead. Its status is kept in _code.
 // Secret: LOOPS_API_KEY, set in the Cloudflare dashboard only. Without it sign-ups are still stored,
 //         and the hourly run sends them once the key exists.
 const ALLOWED = {
@@ -15,16 +18,22 @@ const ALLOWED = {
 const LOOPS = "https://app.loops.so/api/v1";
 const ORIGIN = "https://drinkspry.com";
 const SIGNUP = "email-signup"; // the form name sign-ups are stored under
-const SIGNUP_KEYS = ["placement", "page", "consent", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "click_id", "landed"];
+const SIGNUP_KEYS = ["placement", "page", "consent", "offer_code", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "click_id", "landed"];
 const SOURCES = { // form name -> [Loops "source", Loops "signupSource"]
   "email-signup": ["Website sign-up", "site-form"],
   "gym-sampling": ["Ask your gym form", "gym-form"],
   "can-feedback": ["Taste survey", "survey"],
 };
+// Venue card codes: letters then 50, as on the site (index.html OFFER.venue). VENUE_AT words the email's greeting; a
+// code not listed still gets its email, with "at the tasting". Keep in step with VENUE_AT in index.html.
+const VENUE_CODE = /^[A-Z]{3,14}50$/;
+const VENUE_AT = { MIGHTY50: "at Mighty Pilates", RENEW50: "at Renew", RUN50: "at Run With Us", RUNWITHUS50: "at Run With Us",
+  SWEAT50: "at Sweat Yoga", LOSFELIZ50: "with the Los Feliz Running Club", KLPM50: "at the open house" };
 const UTM = { utm_source: "utmSource", utm_medium: "utmMedium", utm_campaign: "utmCampaign", utm_content: "utmContent", utm_term: "utmTerm" };
 const MIN_FILL_MS = 1500;  // a person cannot load the page and send the form faster than this
 const HOURLY_CAP = 60;     // more sign-ups than this in an hour are stored but held back from Loops until a person looks
 const SWEEP_ROWS = 15;     // per hourly run: 2 Loops calls and 1 database write a row, under the Workers free plan's 50 subrequests
+const SWEEP_CALLS = 30;    // Loops calls the sign-up retries may make per run (a row with a code email due costs 3)
 
 const clip = (v, n = 200) => String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f<>"'`]/g, "").trim().slice(0, n);
 export function cleanEmail(v) {
@@ -36,7 +45,8 @@ const stamp = (ms) => new Date(ms).toISOString().slice(0, 19) + "Z"; // the form
 // What Loops is told about a new contact. Everything goes in the one request that creates the contact,
 // so a workflow's audience filter sees it (Loops docs, "Triggering workflows").
 export function contactFor(form, country, f, at) {
-  const [source, signupSource] = SOURCES[form];
+  const [source, base] = SOURCES[form];
+  const signupSource = form === SIGNUP && f.offer_code ? "event-card" : base;
   const c = { email: f.email, source, userGroup: "List", signupSource, signupAt: at };
   if (f.placement) c.signupPlacement = f.placement;
   if (country) c.signupCountry = country;
@@ -82,9 +92,35 @@ export async function sendToLoops(env, form, country, f, at) {
   }
 }
 
+// The venue code email. Returns the status kept in _code: ok, rejected:<code> (left for a person), fail:<code> or
+// pending (no key or no email id yet; the hourly run tries again).
+export async function sendCode(env, f) {
+  if (!env.LOOPS_API_KEY || !env.EVENT_CODE_EMAIL) return "pending";
+  try {
+    const r = await loops(env, "POST", "/transactional", {
+      transactionalId: env.EVENT_CODE_EMAIL,
+      email: f.email,
+      dataVariables: { code: f.offer_code, venue: VENUE_AT[f.offer_code] || "at the tasting" },
+    });
+    if (r.status === 200) return "ok";
+    return r.status === 400 || r.status === 404 ? `rejected:${r.status}` : `fail:${r.status}`;
+  } catch (e) {
+    return "fail:network";
+  }
+}
+const due = (s) => !s || s === "pending" || String(s).startsWith("fail:");
+
+// Sends what this row still owes Loops: the contact (unless already in), then the venue code email (if it carries one).
 async function syncRow(env, id, form, country, f, at) {
-  const status = await sendToLoops(env, form, country, f, at);
-  await env.FORMS.prepare("UPDATE submissions SET fields = json_set(fields, '$._loops', ?) WHERE id = ?").bind(status, id).run();
+  let status = f._loops;
+  if (due(status)) {
+    status = await sendToLoops(env, form, country, f, at);
+    await env.FORMS.prepare("UPDATE submissions SET fields = json_set(fields, '$._loops', ?) WHERE id = ?").bind(status, id).run();
+  }
+  if (form === SIGNUP && f.offer_code && due(f._code)) {
+    const code = await sendCode(env, f);
+    await env.FORMS.prepare("UPDATE submissions SET fields = json_set(fields, '$._code', ?) WHERE id = ?").bind(code, id).run();
+  }
   return status;
 }
 
@@ -100,11 +136,18 @@ async function signup(req, env, ctx) {
   const email = cleanEmail(p.get("email"));
   if (!email) return new Response("invalid", { status: 422 });
 
-  const again = await env.FORMS.prepare("SELECT id FROM submissions WHERE form = ? AND json_extract(fields, '$.email') = ? LIMIT 1").bind(SIGNUP, email).first();
-  if (again) return new Response("ok", { status: 200 }); // already stored: same answer, nothing new written
+  const oc = clip(p.get("offer_code"), 20).toUpperCase();
+  const ev = VENUE_CODE.test(oc) ? oc : "";
+  // Already stored: same answer, nothing new written. One exception: someone on the list who now signs up from a
+  // venue card, and has never had a code email, gets a new row so the code email goes out.
+  const prior = await env.FORMS.prepare("SELECT json_extract(fields, '$.offer_code') AS oc FROM submissions WHERE form = ? AND json_extract(fields, '$.email') = ? LIMIT 20").bind(SIGNUP, email).all();
+  const rows = prior.results || [];
+  if (rows.length && (!ev || rows.some((r) => r.oc))) return new Response("ok", { status: 200 });
 
   const fields = { email };
   for (const k of SIGNUP_KEYS) { const v = clip(p.get(k)); if (v) fields[k] = v; }
+  delete fields.offer_code;
+  if (ev) fields.offer_code = ev;
   const t = parseInt(p.get("t") || "", 10);
   const hour = await env.FORMS.prepare("SELECT COUNT(*) AS n FROM submissions WHERE form = ? AND created_at > ?").bind(SIGNUP, stamp(Date.now() - 3600e3)).first();
   const cap = parseInt(env.SIGNUP_HOURLY_CAP, 10) || HOURLY_CAP;
@@ -113,6 +156,7 @@ async function signup(req, env, ctx) {
   else if (!origin) hold = "no-origin";
   else if (hour && hour.n >= cap) hold = "cap";
   fields._loops = hold ? `held:${hold}` : "pending";
+  if (ev) fields._code = hold ? "held" : "pending";
 
   const country = (req.cf && req.cf.country) || null;
   const row = await env.FORMS.prepare("INSERT INTO submissions (form, country, fields) VALUES (?, ?, ?)").bind(SIGNUP, country, JSON.stringify(fields)).run();
@@ -165,17 +209,21 @@ export default {
   // Rows marked held:, skip: or rejected: are left for a person.
   async scheduled(_event, env) {
     // bridge (3 of 3): the order link's hourly work runs first, in its own try, so a sign-up error cannot skip it. It has
-    // its own share of the call budget (at most 4 rows x 3 Loops calls); sign-up retries use at most 15 x 2, so a run
-    // stays at or under 42 of the free plan's 50 external calls.
+    // its own share of the call budget (at most 4 rows x 3 Loops calls); sign-up retries, code emails included, use at
+    // most SWEEP_CALLS (30), so a run stays at or under 42 of the free plan's 50 external calls.
     try { await bridgeSweep(env); } catch (e) {}
     if (!env.LOOPS_API_KEY) return;
-    const due = await env.FORMS.prepare(
-      "SELECT id, form, country, created_at, fields FROM submissions WHERE created_at < ? AND (json_extract(fields, '$._loops') = 'pending' OR json_extract(fields, '$._loops') LIKE 'fail:%') ORDER BY id LIMIT ?"
+    const rows = await env.FORMS.prepare(
+      "SELECT id, form, country, created_at, fields FROM submissions WHERE created_at < ? AND (json_extract(fields, '$._loops') = 'pending' OR json_extract(fields, '$._loops') LIKE 'fail:%' OR json_extract(fields, '$._code') = 'pending' OR json_extract(fields, '$._code') LIKE 'fail:%') ORDER BY id LIMIT ?"
     ).bind(stamp(Date.now() - 120e3), SWEEP_ROWS).all();
-    for (const r of due.results || []) {
+    let calls = 0;
+    for (const r of rows.results || []) {
       let f; try { f = JSON.parse(r.fields); } catch (e) { continue; }
       const email = cleanEmail(f.email);
       if (!email || !SOURCES[r.form]) continue;
+      const cost = (due(f._loops) ? 2 : 0) + (r.form === SIGNUP && f.offer_code && due(f._code) ? 1 : 0);
+      if (calls + cost > SWEEP_CALLS) break;
+      calls += cost;
       await syncRow(env, r.id, r.form, r.country, { ...f, email }, r.created_at);
     }
   },

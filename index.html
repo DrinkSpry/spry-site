@@ -126,6 +126,11 @@ p{margin:0}
 .hero .ctas{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px}
 .offer-line{margin-top:16px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--ink-2)}
 .offer-line .ico{font-size:18px}
+/* first screen (funnel fix a, 16 Dec 2026): the first-box offer sits under the buy button; a visitor who already holds a code sees the half-price line instead */
+.hero-offer{margin-top:8px}
+.hero-offer a{color:var(--ink);font-weight:800;text-underline-offset:4px}
+.hero-offer[hidden]{display:none}
+.hero .deal{max-width:44ch;margin-top:14px;text-align:left}
 .chips{margin-top:40px;display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:inline-flex;align-items:center;gap:10px;border:0;background:transparent;border-radius:999px;padding:8px 14px 8px 8px;font-weight:700;font-size:14px;box-shadow:inset 0 0 0 1.5px var(--line);transition:box-shadow .25s,background .25s}
 .chip i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--a),var(--b));flex:none}
@@ -505,6 +510,8 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
   .hero .hero-sub{margin-top:16px;font-size:16.5px}
   .hero .ctas{margin-top:20px}
   .offer-line{font-size:13.5px;order:3}
+  .hero-offer{margin-top:-10px}
+  .hero .deal{order:3;max-width:none;margin-top:-4px;padding:10px 14px;font-size:14px}
   .vials figure{aspect-ratio:4/3}
   .faq-side{position:static}
   .faq-side img{height:380px;max-height:380px;width:100%;max-width:none;aspect-ratio:auto}
@@ -1192,10 +1199,12 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
       <h1 id="h1" class="hero-h"><span class="ln"><span>The <span class="pill-word">PEPTIDE</span></span></span><span class="ln"><span>drink.</span></span></h1>
       <p class="hero-sub">Lightly sparkling, with electrolytes and PeptiStrong&trade;, a plant-derived peptide clinically studied to support strength and recovery after training.</p>
       <div class="ctas">
-        <a class="btn btn-ink" href="#mixed">Start with all four <span class="cta-price">$47.88</span></a>
+        <button type="button" class="btn btn-ink" id="heroBuy">Buy the Mixed Box <span class="cta-price">$47.88</span></button>
         <a class="btn btn-ghost" href="#flavors">Meet the flavors</a>
       </div>
       <p class="offer-line"><svg class="ico"><use href="#i-truck"/></svg>12 cans, three of each flavor. Two boxes ship free.</p>
+      <p class="offer-line hero-offer" id="heroOffer" data-offer-only><svg class="ico"><use href="#i-sparkle"/></svg><a href="#signup">Half price on your first box.</a></p>
+      <p class="deal" id="heroDeal" hidden></p>
       <div class="chips" role="group" aria-label="Preview a flavor">
         <button class="chip" data-f="mango" aria-pressed="true" style="--a:#F9B25C;--b:#F68512"><i></i>Mango Passionfruit</button>
         <button class="chip" data-f="blood" aria-pressed="false" style="--a:#FF8A6E;--b:#F03E21"><i></i>Blood Orange</button>
@@ -2138,6 +2147,8 @@ function dealSync(){
     };
     put(document.getElementById('dealNote'), !!(t && t.checked));
     put(document.getElementById('dealShop'), !!cart.sub);
+    put(document.getElementById('heroDeal'), !!cart.sub);   // first screen: the same half-price line for a visitor who holds a code
+    var ho = document.getElementById('heroOffer'); if (ho) ho.hidden = !!oc;   // and the offer link only for one who does not
     if (m) m.textContent = (oc && !cart.sub) ? '12 cans, $23.94 first box' : '12 cans, $47.88';
   } catch(e){}
 }
@@ -2161,6 +2172,10 @@ function closeCart(){ $('#drawer').classList.remove('on'); $('#drawer').setAttri
 function initCart(){
   $('#cartBtn').addEventListener('click', function(){ openCart(); });
   $('#buyBtn').addEventListener('click', function(){ $('#quick').hidden = false; openCart(); });
+  // First-screen buy button (funnel fix a, 16 Dec 2026): one Mixed Box into an empty cart, then the cart opens, the same
+  // steps as Add to cart in the Mixed Box section. With a box already in the cart it only opens the cart. Counted as hero_buy.
+  var heroBuy = $('#heroBuy');
+  if (heroBuy) heroBuy.addEventListener('click', function(){ tally('hero_buy'); if (!boxes()){ cart.sub = false; addBox('mixed', 1); } openCart(); });
   ['#qProd', '#qQty'].forEach(function(id){ $(id).addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; $$('button', $(id)).forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); syncQuick(); }); });
   $('#qSub').addEventListener('change', syncQuick);
   $('#qAdd').addEventListener('click', function(){

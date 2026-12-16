@@ -1913,7 +1913,8 @@ function initHero(){
   if (reduce || !hasGsap) return;
   // audit fix 04: on phones the hero is simply there at first paint; the intro plays on wider screens only
   var small = window.matchMedia('(max-width: 900px)').matches;
-  var tl = small ? null : gsap.timeline({defaults:{ease:'expo.out'}});
+  // intro test (funnel fix b): arm b skips the intro, so the hero is there at first paint as on phones; arm a is unchanged
+  var tl = (small || FUN_ARM === 'b') ? null : gsap.timeline({defaults:{ease:'expo.out'}});
   if (tl) tl.from('.hero-h .ln > span', {yPercent:110, duration:1.1, stagger:.1})
     .from('.hero .hero-sub, .hero .ctas, .chips', {y:24, opacity:0, duration:.9, stagger:.08}, '-=.75')
     .from('#heroDome', {scale:.86, yPercent:8, opacity:0, duration:1.2, transformOrigin:'50% 100%'}, '-=1.1')
@@ -2073,6 +2074,18 @@ function fmt(n){ return '$' + n.toFixed(2); }
 // audit fix 05: anonymous step counts to our own database (form name "funnel"). No cookie, no email, nothing personal:
 // a random id that lives for this page load, the step, the campaign tags already kept for the cart, phone or desktop.
 var FUN_ID = Math.random().toString(36).slice(2, 10), FUN_SEEN = {};
+// Intro test (funnel fix b, 16 Dec 2026): of the visitors who would get the wide-screen intro, the half in arm a get it
+// exactly as before and the half in arm b see the hero at first paint, as phones do. The arm is the parity of the
+// visitor id's characters, so it needs no cookie and nothing is stored (a reload can land in the other arm). Every step
+// count carries it as ab. x = not in the test: a screen 900px or narrower, reduced motion, or no animation library.
+// To end the test, set FUN_ARM to 'a' (intro for all) or 'b' (no intro for anyone on wide screens).
+var FUN_ARM = (function(){
+  try {
+    if (reduce || !hasGsap || window.matchMedia('(max-width: 900px)').matches) return 'x';
+    for (var s = 0, i = 0; i < FUN_ID.length; i++) s += FUN_ID.charCodeAt(i);
+    return s % 2 ? 'b' : 'a';
+  } catch(e){ return 'x'; }
+})();
 function tally(ev){
   try {
     if (FUN_SEEN[ev]) return; FUN_SEEN[ev] = 1;
@@ -2080,6 +2093,7 @@ function tally(ev){
     b.append('form-name', 'funnel'); b.append('ev', ev); b.append('vid', FUN_ID);
     b.append('src', t.utm_source || ''); b.append('med', t.utm_medium || ''); b.append('camp', t.utm_campaign || '');
     b.append('vw', window.innerWidth < 760 ? 'phone' : 'desktop');
+    b.append('ab', FUN_ARM);
     if (navigator.sendBeacon) navigator.sendBeacon('/', b);
     else fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:b.toString(), keepalive:true}).catch(function(){});
   } catch(e){}

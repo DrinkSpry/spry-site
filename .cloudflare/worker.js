@@ -11,7 +11,8 @@ import { handleShopifyWebhook, bridgeSweep } from "./bridge.js"; // bridge (1 of
 // Secret: LOOPS_API_KEY, set in the Cloudflare dashboard only. Without it sign-ups are still stored,
 //         and the hourly run sends them once the key exists.
 const ALLOWED = {
-  "funnel": ["ev", "vid", "src", "med", "camp", "vw"], // anonymous step counts from the home page (audit fix 05, 2 Dec 2026)
+  // anonymous step counts from the home page (audit fix 05, 2 Dec 2026); ab = the intro test's arm, a, b or x (16 Dec 2026)
+  "funnel": ["ev", "vid", "src", "med", "camp", "vw", "ab"],
   "gym-sampling": ["gym", "email", "news"],
   "can-feedback": ["rid", "step", "flavor", "overall", "buy", "sweet", "after", "replace", "freq", "where", "where_name", "email", "source", "news"],
 };

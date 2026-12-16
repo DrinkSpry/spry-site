@@ -2407,13 +2407,19 @@ function initGotCan(){
       .then(function(){ btn.disabled = false; });
   });
   var step = 1, rid = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  // Tasting cards (16 Dec 2026): the table card at a tasting lands on ?t=<venue>, for example ?t=sweat-yoga. The tag is
+  // sent with every answer (field t), so answers tie to a tasting. Letters, digits and hyphens only, 40 characters at most.
+  var tag = '';
+  try { tag = (new URLSearchParams(location.search).get('t') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40); } catch(e){}
+  window.spryTaste = tag;   // read by the pop-up script: on a table card arrival the survey comes first
   function pick(q){ var b = $('.gc-form .seg[data-q="'+q+'"] [aria-pressed="true"]'); return b ? b.textContent.trim() : ''; }
   function answers(){
     var f = $('#gcFlavor [aria-pressed="true"]');
-    return {rid:rid, step:step, flavor: f ? f.textContent.trim() : '', overall:pick('overall'), buy:pick('buy'), sweet:pick('sweet'), after:pick('after'), replace:pick('replace'), freq:pick('freq'), where:pick('where'), where_name:($('#gcWhere').value || '').trim(), email:($('#gcEmail').value || '').trim(), source:(location.search + location.hash).slice(0, 60)};
+    return {rid:rid, step:step, flavor: f ? f.textContent.trim() : '', overall:pick('overall'), buy:pick('buy'), sweet:pick('sweet'), after:pick('after'), replace:pick('replace'), freq:pick('freq'), where:pick('where'), where_name:($('#gcWhere').value || '').trim(), email:($('#gcEmail').value || '').trim(), source:(location.search + location.hash).slice(0, 60), t:tag};
   }
   $('#gcForm').addEventListener('submit', function(e){
     e.preventDefault();
+    if (step === 1 && !$('#gcFlavor [aria-pressed="true"]')){ toast('Tap your flavor first.'); return; }   // only a table card arrival starts with no flavor picked
     if (step === 1 && !pick('overall')){ toast('Tap how it was first.'); return; }
     var btn = $('#gcSend'); btn.disabled = true;
     postForm('can-feedback', answers()).then(function(){
@@ -2423,8 +2429,24 @@ function initGotCan(){
       .then(function(){ if (step !== 3) btn.disabled = false; });
   });
   // the QR on each can lands on ?c=m / o / y / b
-  var m = /[?&]c=([moyb])/.exec(location.search) || /#can-([moyb])/.exec(location.hash);
-  if (m){ var f = {m:'mango',o:'blood',y:'yuzu',b:'berry'}[m[1]]; var btn = $('#gcFlavor [data-f="'+f+'"]'); if (btn) btn.click(); setTimeout(function(){ $('#can').scrollIntoView(); }, 300); }
+  var m = /[?&]c=([moyb])/.exec(location.search) || (!tag && /#can-([moyb])/.exec(location.hash));
+  if (m){ var f = {m:'mango',o:'blood',y:'yuzu',b:'berry'}[m[1]]; var btn = $('#gcFlavor [data-f="'+f+'"]'); if (btn) btn.click(); if (tag) landOnSurvey(); else setTimeout(function(){ $('#can').scrollIntoView(); }, 300); }
+  // A table card does not know which flavor was in hand, so the survey opens at its first question with no flavor picked
+  // for the guest. Printed table cards end in #can-m only so that they also reach the survey on the site as it was
+  // before this change; with a tag that ending picks nothing.
+  else if (tag){ $$('#gcFlavor button').forEach(function(x){ x.setAttribute('aria-pressed', 'false'); }); landOnSurvey(); }
+  // The page's scroll effects re-measure when the page and its fonts finish loading, and that can stop a smooth scroll
+  // short of the survey. A table card arrival therefore jumps there without animation, and jumps again after each of
+  // those moments, until the guest touches the page.
+  function landOnSurvey(){
+    var live = true, el = $('#can');
+    function go(){ if (!live) return; try { el.scrollIntoView({behavior:'instant', block:'start'}); } catch(e){ el.scrollIntoView(); } }
+    function stop(){ live = false; }
+    ['touchstart', 'pointerdown', 'wheel', 'keydown'].forEach(function(ev){ window.addEventListener(ev, stop, {passive:true, once:true}); });
+    setTimeout(go, 300);
+    window.addEventListener('load', function(){ [60, 400, 1200].forEach(function(ms){ setTimeout(go, ms); }); setTimeout(stop, 1500); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ setTimeout(go, 60); });
+  }
 }
 
 /* ---------------- header + mobile bar ---------------- */
@@ -2496,7 +2518,7 @@ window.addEventListener('load', function(){ if (hasGsap) ScrollTrigger.refresh()
   <input name="gym"><input type="email" name="email"><input name="bot-field">
 </form>
 <form name="can-feedback" data-netlify="true" netlify-honeypot="bot-field" hidden>
-  <input name="rid"><input name="step"><input name="flavor"><input name="overall"><input name="buy"><input name="sweet"><input name="after"><input name="replace"><input name="freq"><input name="where"><input name="where_name"><input type="email" name="email"><input name="source"><input name="bot-field">
+  <input name="rid"><input name="step"><input name="flavor"><input name="overall"><input name="buy"><input name="sweet"><input name="after"><input name="replace"><input name="freq"><input name="where"><input name="where_name"><input type="email" name="email"><input name="source"><input name="t"><input name="bot-field">
 </form>
 <script>
 /* Spry email sign-up. Posts to the site's own Worker (POST /signup), which keeps a copy and passes it to Loops.
@@ -2591,7 +2613,7 @@ window.addEventListener('load', function(){ if (hasGsap) ScrollTrigger.refresh()
   'use strict';
   var pop = document.getElementById('suPop'); if (!pop) return;
   var KEY = 'spry_pop', DELAY = 30000, DEPTH = 0.6, t0 = Date.now();
-  var open = false, done = false, back = null, timer = null;
+  var open = false, done = false, back = null, timer = null, tasteSeen = false;
   var desk = window.matchMedia ? window.matchMedia('(min-width: 901px) and (pointer: fine)') : { matches: false };
   function read(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
   function state(){ try { var o = JSON.parse(read(KEY) || 'null'); return o && typeof o === 'object' ? o : {}; } catch(e){ return {}; } }
@@ -2624,6 +2646,17 @@ window.addEventListener('load', function(){ if (hasGsap) ScrollTrigger.refresh()
     if (a && a !== document.body && !pop.contains(a)){
       if (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return true;                 // typing somewhere
       try { if (a.matches(':focus-visible')) return true; } catch(e){}              // a keyboard user is on a link or button
+    }
+    // Tasting cards (16 Dec 2026): on a table card arrival (?t=) the survey comes first, so the pop-up waits until the
+    // guest has reached the survey and scrolled away from it, then shows by the rules above. If the survey is never
+    // reached, the wait ends 30 seconds after landing.
+    if (window.spryTaste){
+      var g = document.getElementById('gcCard');
+      if (g){
+        var gr = g.getBoundingClientRect(), on = gr.top < window.innerHeight && gr.bottom > 0;
+        if (on) tasteSeen = true;
+        if (on || (!tasteSeen && Date.now() - t0 < 30000)) return true;   // on the survey, or still on the way to it
+      }
     }
     var b = document.getElementById('signup');
     if (b){ var r = b.getBoundingClientRect(); if (r.top < window.innerHeight && r.bottom > 0) return true; }

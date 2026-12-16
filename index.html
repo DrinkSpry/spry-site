@@ -2430,7 +2430,7 @@ function initGotCan(){
   });
   // the QR on each can lands on ?c=m / o / y / b
   var m = /[?&]c=([moyb])/.exec(location.search) || (!tag && /#can-([moyb])/.exec(location.hash));
-  if (m){ var f = {m:'mango',o:'blood',y:'yuzu',b:'berry'}[m[1]]; var btn = $('#gcFlavor [data-f="'+f+'"]'); if (btn) btn.click(); if (tag) landOnSurvey(); else setTimeout(function(){ $('#can').scrollIntoView(); }, 300); }
+  if (m){ var f = {m:'mango',o:'blood',y:'yuzu',b:'berry'}[m[1]]; var btn = $('#gcFlavor [data-f="'+f+'"]'); if (btn) btn.click(); window.spryCanScan = true; landOnSurvey(); }   // a can scan lands the same way a table card does
   // A table card does not know which flavor was in hand, so the survey opens at its first question with no flavor picked
   // for the guest. Printed table cards end in #can-m only so that they also reach the survey on the site as it was
   // before this change; with a tag that ending picks nothing.
@@ -2647,10 +2647,10 @@ window.addEventListener('load', function(){ if (hasGsap) ScrollTrigger.refresh()
       if (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return true;                 // typing somewhere
       try { if (a.matches(':focus-visible')) return true; } catch(e){}              // a keyboard user is on a link or button
     }
-    // Tasting cards (16 Dec 2026): on a table card arrival (?t=) the survey comes first, so the pop-up waits until the
+    // Tasting cards (16 Dec 2026): on a table card arrival (?t=) or a can scan (?c=) the survey comes first, so the pop-up waits until the
     // guest has reached the survey and scrolled away from it, then shows by the rules above. If the survey is never
     // reached, the wait ends 30 seconds after landing.
-    if (window.spryTaste){
+    if (window.spryTaste || window.spryCanScan){
       var g = document.getElementById('gcCard');
       if (g){
         var gr = g.getBoundingClientRect(), on = gr.top < window.innerHeight && gr.bottom > 0;

@@ -13,7 +13,8 @@ import { handleShopifyWebhook, bridgeSweep } from "./bridge.js"; // bridge (1 of
 const ALLOWED = {
   "funnel": ["ev", "vid", "src", "med", "camp", "vw"], // anonymous step counts from the home page (audit fix 05, 2 Dec 2026)
   "gym-sampling": ["gym", "email", "news"],
-  "can-feedback": ["rid", "step", "flavor", "overall", "buy", "sweet", "after", "replace", "freq", "where", "where_name", "email", "source", "news"],
+  // t (16 Dec 2026): the venue tag a tasting's table card carries (?t=sweat-yoga), so answers tie to a tasting.
+  "can-feedback": ["rid", "step", "flavor", "overall", "buy", "sweet", "after", "replace", "freq", "where", "where_name", "email", "source", "news", "t"],
 };
 const LOOPS = "https://app.loops.so/api/v1";
 const ORIGIN = "https://drinkspry.com";

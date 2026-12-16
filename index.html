@@ -2071,14 +2071,45 @@ function srcTags(){
 }
 function fmt(n){ return '$' + n.toFixed(2); }
 // audit fix 05: anonymous step counts to our own database (form name "funnel"). No cookie, no email, nothing personal:
-// a random id that lives for this page load, the step, the campaign tags already kept for the cart, phone or desktop.
+// a random id that lives for this page load, the step, the campaign tags already kept for the cart, phone or desktop,
+// and since 16 Dec 2026 a class for where the visit came from and this page's path (see below).
 var FUN_ID = Math.random().toString(36).slice(2, 10), FUN_SEEN = {};
+// Where the visit came from (funnel fix c, 16 Dec 2026). Campaign tags go with every step count when the link carried
+// them, or when this browser kept them from a tagged visit in the last 30 days. Without tags only a class goes: search,
+// the name of a social network or an AI assistant, direct, internal (a click from another page of this site), can (the
+// QR on a can) or other. The referring address is matched here in the browser and is never sent or stored: no address,
+// no query string, no search words. lp is the path of this page, without its query string.
+var FUN_REF = (function(){
+  try {
+    if (/[?&]c=[moyb](?:&|$)/.test(location.search) || /^#can-[moyb]$/.test(location.hash)) return 'can';
+    var h = ''; try { h = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : ''; } catch(e){ h = ''; }
+    if (!h){
+      var ua = navigator.userAgent || '';   // the browsers inside these apps often send no referrer
+      return /Instagram/.test(ua) ? 'instagram' : /FBAN|FBAV|FB_IAB/.test(ua) ? 'facebook' : /TikTok|musical_ly|Bytedance/i.test(ua) ? 'tiktok' : 'direct';
+    }
+    if (h === location.hostname) return 'internal';
+    var names = [
+      ['chatgpt', /(^|\.)(chatgpt\.com|openai\.com)$/], ['claude', /(^|\.)claude\.ai$/], ['perplexity', /(^|\.)perplexity\.ai$/],
+      ['gemini', /^(gemini|bard)\.google\.com$/], ['copilot', /^copilot\.microsoft\.com$/], ['grok', /(^|\.)(grok\.com|x\.ai)$/], ['meta-ai', /(^|\.)meta\.ai$/],
+      ['instagram', /(^|\.)instagram\.com$|^com\.instagram\.android$/], ['facebook', /(^|\.)(facebook\.com|fb\.com|fb\.me)$|^com\.facebook\.katana$/],
+      ['tiktok', /(^|\.)tiktok\.com$/], ['youtube', /(^|\.)youtube\.com$|^youtu\.be$/], ['x', /^t\.co$|(^|\.)(twitter\.com|x\.com)$/],
+      ['linkedin', /(^|\.)linkedin\.com$|^lnkd\.in$/], ['reddit', /(^|\.)reddit\.com$/], ['pinterest', /(^|\.)pinterest\.[a-z.]{2,6}$|^pin\.it$/],
+      ['threads', /(^|\.)threads\.(net|com)$/], ['snapchat', /(^|\.)snapchat\.com$/],
+      ['search', /^(www\.)?google\.[a-z.]{2,6}$|(^|\.)bing\.com$|(^|\.)duckduckgo\.com$|(^|\.)search\.yahoo\.com$|(^|\.)ecosia\.org$|^search\.brave\.com$|(^|\.)yandex\.[a-z.]{2,6}$|(^|\.)baidu\.com$|(^|\.)startpage\.com$|(^|\.)kagi\.com$|(^|\.)qwant\.com$|^com\.google\.android\.googlequicksearchbox$/]
+    ];
+    for (var i = 0; i < names.length; i++) if (names[i][1].test(h)) return names[i][0];
+    return 'other';
+  } catch(e){ return 'other'; }
+})();
+var FUN_LP = (function(){ try { return (location.pathname || '/').replace(/[\u0000-\u001f\u007f<>"'`]/g, '').slice(0, 80); } catch(e){ return '/'; } })();
 function tally(ev){
   try {
     if (FUN_SEEN[ev]) return; FUN_SEEN[ev] = 1;
     var t = srcTags(), b = new URLSearchParams();
     b.append('form-name', 'funnel'); b.append('ev', ev); b.append('vid', FUN_ID);
     b.append('src', t.utm_source || ''); b.append('med', t.utm_medium || ''); b.append('camp', t.utm_campaign || '');
+    if (!(t.utm_source || t.utm_medium || t.utm_campaign)) b.append('ref', FUN_REF);
+    b.append('lp', FUN_LP);
     b.append('vw', window.innerWidth < 760 ? 'phone' : 'desktop');
     if (navigator.sendBeacon) navigator.sendBeacon('/', b);
     else fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:b.toString(), keepalive:true}).catch(function(){});

@@ -3,6 +3,7 @@ import { handleShopifyWebhook, bridgeSweep } from "./bridge.js"; // bridge (1 of
 // Email sign-up added 19 Nov 2026 (written and tested 18 Nov in ops/email/capture).
 // POST /        the two older forms (gym-sampling, can-feedback), stored in D1 (spry-site-forms). Unchanged,
 //               except that a ticked "news" box on either form also adds the person to the email list.
+//               The store order form on /stores (store-order, 16 Dec 2026) is stored the same way and never joins the list.
 // POST /signup  the email sign-up: stored in D1 first, then passed to Loops (contacts API).
 // Hourly cron   retries every sign-up Loops has not taken yet.
 // Event cards (13 Dec 2026): a sign-up that carries a venue card's code (offer_code, e.g. RENEW50) is told to Loops
@@ -14,6 +15,7 @@ const ALLOWED = {
   "funnel": ["ev", "vid", "src", "med", "camp", "vw"], // anonymous step counts from the home page (audit fix 05, 2 Dec 2026)
   "gym-sampling": ["gym", "email", "news"],
   "can-feedback": ["rid", "step", "flavor", "overall", "buy", "sweet", "after", "replace", "freq", "where", "where_name", "email", "source", "news"],
+  "store-order": ["store", "buyer", "email", "phone", "city", "state", "mango", "blood", "yuzu", "berry", "mixed", "day", "notes", "source"], // /stores: a store asks for cases; the team replies by email
 };
 const LOOPS = "https://app.loops.so/api/v1";
 const ORIGIN = "https://drinkspry.com";

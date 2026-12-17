@@ -25,8 +25,9 @@ const ALLOWED = {
 // The Worker adds the pixel to the head of every HTML page it serves, except for visitors Cloudflare places in Washington
 // (My Health My Data Act) and browsers that send Global Privacy Control (Sec-GPC: 1). Pages call window.fbq only if it
 // exists, so those visitors send Meta nothing. Checkout and order events come from the Facebook & Instagram app on Shopify.
+// Microsoft Clarity (heatmaps, session recordings with typed text masked) and the ChatGPT ads pixel follow the same rule.
 const META_PIXEL = "29789285440666557";
-const CLARITY_ID = ""; // Microsoft Clarity project id; empty keeps Clarity off. Same visitors as the Meta pixel.
+const CLARITY_ID = "zuhg4zvh6o"; // Microsoft Clarity project "Spry website" (17 Dec 2026, alejandro@drinkspry.com); "" turns it off. Same visitors as the Meta pixel.
 export function trackingAllowed(req) {
   const cf = req.cf || {};
   if (cf.country === "US" && cf.regionCode === "WA") return false;
@@ -45,7 +46,9 @@ export function trackingSnippet(path) {
 }
 async function page(req, env) {
   const res = await env.ASSETS.fetch(req);
-  if (res.status !== 200 || !(res.headers.get("content-type") || "").includes("text/html") || !trackingAllowed(req)) return res;
+  if (res.status !== 200 || !(res.headers.get("content-type") || "").includes("text/html")) return res;
+  // The same visitors also lose the ChatGPT ads pixel, which pages carry inline as <script data-ad="openai"> (17 Dec 2026).
+  if (!trackingAllowed(req)) return new HTMLRewriter().on("script[data-ad]", { element(el) { el.remove(); } }).transform(res);
   const snippet = trackingSnippet(new URL(req.url).pathname);
   return new HTMLRewriter().on("head", { element(el) { el.append(snippet, { html: true }); } }).transform(res);
 }

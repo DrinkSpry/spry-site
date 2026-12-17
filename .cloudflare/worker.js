@@ -52,6 +52,22 @@ async function page(req, env) {
   const snippet = trackingSnippet(new URL(req.url).pathname);
   return new HTMLRewriter().on("head", { element(el) { el.append(snippet, { html: true }); } }).transform(res);
 }
+// Ad landing pages (17 Dec 2026, Meta ads test): /try and /reasons answer 404 until LANDING_LIVE is true, except for a
+// browser that opened one with ?preview=PREVIEW_KEY (it gets a 14-day cookie). Flip LANDING_LIVE on the founder's yes.
+const LANDING_LIVE = false;
+const LANDING = ["/try", "/reasons"];
+const PREVIEW_KEY = "sunday20";
+async function landing(req, env, u) {
+  const base = u.pathname.replace(/\.html$/, "").replace(/\/$/, "");
+  if (LANDING_LIVE || !LANDING.includes(base)) return null;
+  const fresh = u.searchParams.get("preview") === PREVIEW_KEY;
+  if (!fresh && !/(?:^|;\s*)spry_preview=1(?:;|$)/.test(req.headers.get("cookie") || "")) return new Response("Not found", { status: 404, headers: { "content-type": "text/plain" } });
+  const res = await page(req, env);
+  if (!fresh) return res;
+  const out = new Response(res.body, res);
+  out.headers.append("Set-Cookie", "spry_preview=1; Path=/; Max-Age=1209600; Secure; SameSite=Lax");
+  return out;
+}
 const LOOPS = "https://app.loops.so/api/v1";
 const ORIGIN = "https://drinkspry.com";
 const SIGNUP = "email-signup"; // the form name sign-ups are stored under
@@ -239,7 +255,7 @@ export default {
       }
       return new Response("ok", { status: 200 });
     }
-    if (req.method === "GET") return page(req, env); // HTML pages get the Meta pixel (see trackingAllowed)
+    if (req.method === "GET" || req.method === "HEAD") return (await landing(req, env, u)) || page(req, env); // HTML pages get the Meta pixel (see trackingAllowed)
     return env.ASSETS.fetch(req);
   },
 

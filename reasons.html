@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>5 reasons to add a peptide drink to your training | Spry</title>
-<meta name="description" content="Tested in people, against placebo. One can a day. Half off your first box.">
+<meta name="description" content="Backed by double-blind studies. One sparkling can a day. First box half off.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#004F51">
 <link rel="canonical" href="https://drinkspry.com/reasons">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:title" content="5 reasons to add a peptide drink to your training | Spry">
-<meta property="og:description" content="Tested in people, against placebo. One can a day. Half off your first box.">
+<meta property="og:description" content="Backed by double-blind studies. One sparkling can a day. First box half off.">
 <meta property="og:image" content="https://drinkspry.com/og-image.jpg">
 <link rel="preload" href="/assets/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -19,325 +19,364 @@
 <style>
 @font-face{font-family:"Bricolage Grotesque";src:url("/assets/fonts/bricolage-var.woff2") format("woff2");font-weight:300 800;font-display:swap}
 @font-face{font-family:"Manrope";src:url("/assets/fonts/manrope-var.woff2") format("woff2");font-weight:200 800;font-display:swap}
-:root{--deep:#004F51;--deep2:#0B6062;--off:#F2F0E9;--card:#FBFAF6;--sun:#F68512;--muted:rgba(0,79,81,.72);--line:rgba(0,79,81,.14);--r:22px;--display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--body:"Manrope","Helvetica Neue",Arial,sans-serif}
+@font-face{font-family:"Plex";src:url("/assets/fonts/plexmono-500.woff2") format("woff2");font-weight:500;font-display:swap}
+:root{--deep:#004F51;--off:#F2F0E9;--ink:#0B2E2F;--sun:#F68512;--blood:#E8492F;--yuzu:#D4DC45;--berry:#F7A9B9;--line:#DCD8CC;--r:24px;
+--display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--body:"Manrope","Helvetica Neue",Arial,sans-serif;--mono:"Plex",ui-monospace,Menlo,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{font-family:var(--body);background:var(--off);color:var(--deep);line-height:1.5;font-size:16.5px;-webkit-font-smoothing:antialiased;padding-bottom:86px}
-img{display:block;max-width:100%;height:auto}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);font-weight:500;background:var(--off);color:var(--ink);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:88px}
+img,video{display:block;max-width:100%}
 a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-h1,h2,h3{font-family:var(--display);font-weight:780;letter-spacing:-.03em;line-height:1}
-h2{font-size:clamp(2rem,7.4vw,3.4rem)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--sun);color:#1F1407;font-family:var(--body);font-weight:800;font-size:17px;padding:16px 26px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .15s ease,background .2s ease}
-.btn:hover{background:#FF9A33}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-height:.98}
+h2{font-size:34px}
+.kick{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 28px;border-radius:999px;border:0;background:var(--sun);color:var(--ink);font-family:var(--body);font-weight:800;font-size:17px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .15s ease,filter .2s ease}
+.btn:hover{filter:brightness(1.06)}
 .btn:active{transform:scale(.98)}
-.btn[disabled]{opacity:.55;cursor:default}
-.btn.dark{background:var(--deep);color:var(--off)}
-.btn.dark:hover{background:var(--deep2)}
+.btn[disabled]{opacity:.5;cursor:default}
+.btn.deep{background:var(--deep);color:var(--off)}
+.nodeal{display:none}
+.offer-over .deal{display:none}.offer-over .nodeal{display:inline}
+/* offer bar */
+.obar{height:32px;background:var(--deep);color:var(--off);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;letter-spacing:.01em}
 /* hero */
-.hero{background:var(--deep);color:var(--off);padding-bottom:30px}
-.hero .top{display:flex;align-items:center;height:56px}
-.hero .top svg{height:22px;width:auto;color:var(--off)}
-.hero-grid{display:grid}
-.hero-media{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/4.3;max-height:54svh;width:100%}
-.hero-media img{width:100%;height:100%;object-fit:cover}
-.hero-media:after{content:"";position:absolute;inset:auto 0 0 0;height:70%;background:linear-gradient(180deg,rgba(0,79,81,0) 0%,rgba(0,79,81,.88) 55%,#004F51 100%)}
-.hero h1{position:relative;z-index:1;margin-top:-118px;padding:0 6px;font-size:clamp(2.35rem,10.2vw,4.4rem);color:var(--off)}
-.hero .sub{margin-top:14px;font-size:1.08rem;max-width:34ch;color:#D6E5E1;padding:0 6px}
-.hero .cta{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:0 6px}
-.offer{font-weight:700;font-size:15px;color:var(--off)}
-.offer s{font-weight:500;color:#A9C7C1}
-.offer-over .deal{display:none}
+.hero{background:var(--band);color:var(--htx)}
+.hero .top{display:flex;justify-content:center;padding:16px 0 6px}
+.hero .top svg{height:22px;width:auto;color:var(--htx)}
+.hgrid{display:grid}
+.hcopy{padding:14px 20px 22px}
+.hero h1{font-size:40px}
+.hero .sub{margin-top:14px;font-size:19px;font-weight:600;line-height:1.35;max-width:32ch}
+.hcta{display:none}
+.hoffer{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:rgba(255,255,255,.88);color:#0B2E2F;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700}
+.hoffer s{font-weight:600;opacity:.6}
+.hmedia{position:relative;height:400px;margin:0 -20px;border-radius:28px 28px 0 0;overflow:hidden;background:rgba(0,0,0,.08)}
+.hmedia img,.hmedia video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hmedia video{opacity:0;transition:opacity .6s ease}
+.hmedia video.on{opacity:1}
 /* proof */
-.proof{padding:34px 0 10px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{border-radius:var(--r);padding:20px 18px 22px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between}
-.stat.a{background:var(--sun);color:#24160A}
-.stat.b{background:var(--deep);color:var(--off)}
-.num{font-family:var(--display);font-weight:800;font-size:clamp(3.6rem,17vw,6.4rem);letter-spacing:-.05em;line-height:.9}
-.num sup{font-size:.42em;vertical-align:top;position:relative;top:.12em}
-.stat p{font-weight:700;font-size:15px;line-height:1.3;margin-top:12px}
-.src{margin-top:14px;font-size:14.5px;color:var(--muted)}
-.src details{display:inline}
-.src summary{display:inline;cursor:pointer;font-weight:800;color:var(--deep);text-decoration:underline;text-underline-offset:3px;list-style:none}
-.src summary::-webkit-details-marker{display:none}
-.src ul{list-style:none;margin-top:10px;display:grid;gap:6px}
-.src li a{font-weight:700}
-/* statement */
-.statement{padding:54px 0 20px}
-.statement-grid{display:grid;gap:22px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:9px 15px;font-weight:700;font-size:15px}
-.statement-pic{border-radius:var(--r);overflow:hidden;background:#E9E6DD}
-.statement-pic img{width:100%;height:100%;object-fit:cover;aspect-ratio:1/1}
+.proof{padding:56px 0 8px}
+.cards{display:grid;gap:12px;margin-top:22px}
+.card{border-radius:var(--r);padding:20px 20px 18px;min-height:210px;display:flex;flex-direction:column}
+.card .num{font-family:var(--display);font-weight:800;font-size:96px;letter-spacing:-.055em;line-height:.9;margin-top:14px}
+.card .lab{font-size:20px;font-weight:700;line-height:1.25;margin-top:10px;max-width:22ch}
+.card .src{margin-top:auto;padding-top:18px;font-size:13px;font-weight:600;opacity:.85}
+.card .src a{font-weight:800}
+.c1{background:var(--sun);color:var(--ink)}
+.c2{background:var(--deep);color:var(--off)}
+.c3{background:var(--yuzu);color:var(--ink)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pill{font-family:var(--mono);font-size:12px;letter-spacing:.04em;border:1px solid var(--ink);border-radius:999px;padding:7px 12px}
+/* can */
+.can{padding:64px 0 16px;text-align:center}
+.can h2{max-width:16ch;margin:0 auto}
+.cangrid{display:grid;grid-template-columns:150px 1fr;grid-template-areas:'c a' 'c b';gap:10px;align-items:center;margin-top:24px;text-align:left}
+.cangrid .tl{grid-area:a}.cangrid .tr{grid-area:b}.cangrid .canstage{grid-area:c}
+.canstage{position:relative;height:400px;margin:0}
+.canstage img{position:absolute;left:50%;top:0;height:390px;width:auto;transform:translateX(-50%) rotate(-4deg);opacity:0;transition:opacity .5s ease,transform .7s cubic-bezier(.16,1,.3,1);filter:drop-shadow(0 26px 30px rgba(11,46,47,.22));cursor:pointer}
+.canstage img.on{opacity:1;transform:translateX(-50%) rotate(0deg)}
+.tiles{display:grid;grid-template-columns:1fr;gap:10px}
+.tile{border:1px solid var(--deep);border-radius:16px;height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--off)}
+.tile b{font-family:var(--display);font-weight:800;font-size:32px;letter-spacing:-.03em;line-height:1}
+.tile span{font-family:var(--mono);font-size:12px;letter-spacing:.08em;margin-top:6px}
+.cap{font-size:14px;max-width:46ch;margin:18px auto 0;color:#1c4546}
+/* list (reasons) */
+.list{padding:40px 0 10px}
+.item{margin-top:34px}
+.item .vis{height:300px;border-radius:var(--r);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.item .vis img{width:100%;height:100%;object-fit:cover}
+.item .vis .big{font-family:var(--display);font-weight:800;font-size:140px;letter-spacing:-.055em}
+.item .vis.box img{object-fit:contain;padding:24px}
+.item .n{font-family:var(--mono);font-size:13px;margin-top:16px}
+.item h3{font-size:30px;margin-top:4px}
+.item p{font-size:17px;margin-top:6px;max-width:40ch}
+.item .src{font-size:13px;font-weight:600;margin-top:6px}
+.listcta{margin-top:30px}
 /* shop */
-.shop{padding:54px 0 30px;scroll-margin-top:12px}
-.shop .lede{margin-top:10px;color:var(--muted);font-size:1.02rem}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
-.tile{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:14px 14px 14px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s ease}
-.tile.on{border-color:var(--deep)}
-.tile.mixed{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px}
-.tile .pic{display:flex;align-items:flex-end;justify-content:center;height:150px}
-.tile .pic img{height:150px;width:auto}
-.tile.mixed .pic{height:auto;flex:0 0 44%}
-.tile.mixed .pic img{height:auto;width:100%;border-radius:14px}
-.tile b{display:block;font-family:var(--display);font-size:1.18rem;letter-spacing:-.02em;line-height:1.1}
-.tile span.t{display:block;font-size:13.5px;color:var(--muted);margin-top:3px;line-height:1.3}
-.step{display:flex;align-items:center;justify-content:space-between;background:var(--off);border-radius:999px;padding:4px}
-.step button{width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--deep);font-size:22px;font-weight:700;cursor:pointer;line-height:1;transition:transform .12s ease}
+.shop{padding:64px 0 24px;scroll-margin-top:8px}
+.shop .lede{font-size:17px;margin-top:8px}
+.sgrid{display:grid;gap:18px;margin-top:20px}
+.simg{display:none}
+.rows{background:#FBFAF6;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;height:84px;padding:0 12px;border-bottom:1px solid var(--line);transition:background .2s ease,box-shadow .2s ease}
+.row:last-child{border-bottom:0}
+.row img{width:64px;height:72px;border-radius:12px;object-fit:cover;flex:0 0 64px}
+.row .nm{flex:1;min-width:0}
+.row .nm b{display:block;font-size:16px;font-weight:700;line-height:1.2}
+.row .nm>span{display:block;font-size:14px;color:#2f5556;line-height:1.25}
+.badge{display:inline-block;background:var(--sun);color:var(--ink);font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+.row.on{box-shadow:inset 0 0 0 2px var(--deep);background:var(--tint)}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:22px;font-weight:700;line-height:1;cursor:pointer}
 .step button:active{transform:scale(.94)}
 .step button[disabled]{opacity:.35;cursor:default}
-.step output{font-weight:800;font-size:17px;min-width:2ch;text-align:center}
-.tile.mixed .info{flex:1;display:flex;flex-direction:column;gap:10px}
-.bar{margin-top:16px;background:var(--deep);color:var(--off);border-radius:var(--r);padding:16px 16px 16px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.bar .sum{font-size:15px;line-height:1.35}
-.bar .sum b{font-family:var(--display);font-size:1.7rem;letter-spacing:-.03em;display:inline-block;margin-right:6px}
-.bar .sum s{color:#A9C7C1}
-.small{font-size:13.5px;color:var(--muted)}
-.shop .small{margin-top:10px}
+.step output{min-width:22px;text-align:center;font-weight:800;font-size:18px}
+.sum{background:var(--deep);color:var(--off);border-radius:var(--r);padding:20px}
+.sum .l1{font-size:14px;opacity:.9}
+.sum .pr{font-family:var(--display);font-weight:800;font-size:32px;letter-spacing:-.03em;margin-top:2px}
+.sum .pr s{font-family:var(--body);font-weight:600;font-size:17px;opacity:.7;margin-left:8px;letter-spacing:0}
+.ship{margin-top:12px;font-size:14px}
+.bar{height:4px;background:rgba(242,240,233,.25);border-radius:4px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sun);width:50%;transition:width .3s ease}
+.sum .btn{width:100%;margin-top:16px}
+.sum .fine{font-size:13px;margin-top:10px;opacity:.85;text-align:center}
 /* founder */
-.founder{padding:54px 0 20px}
-.fcard{display:grid;background:var(--deep);color:var(--off);border-radius:var(--r);overflow:hidden}
-.fcard img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/10}
-.fcard blockquote{padding:26px 24px 30px}
-.fcard q{display:block;font-family:var(--display);font-weight:700;font-size:clamp(1.55rem,6vw,2.3rem);line-height:1.12;letter-spacing:-.02em;quotes:"\201C" "\201D"}
-.fcard cite{display:block;margin-top:18px;font-style:normal;font-weight:700;color:#BFD6D1}
+.founder{padding:64px 0 16px}
+.fcard{border-radius:var(--r);overflow:hidden;background:var(--deep);color:var(--off);display:grid}
+.fcard img{width:100%;height:260px;object-fit:cover;object-position:50% 40%}
+.fcard .q{padding:24px 22px 28px}
+.fcard blockquote{font-family:var(--display);font-weight:700;font-size:26px;line-height:1.14;letter-spacing:-.02em}
+.fcard cite{display:block;font-style:normal;font-weight:700;margin-top:14px}
+.fcard p{font-size:15px;margin-top:12px;opacity:.88}
 /* promise */
-.promise{padding:40px 0 10px}
-.pbox{border:2px dashed rgba(0,79,81,.35);border-radius:var(--r);padding:22px;display:grid;gap:6px}
-.pbox h3{font-size:1.45rem}
+.promise{padding:40px 0 8px}
+.pcard{border:2px solid var(--deep);border-radius:var(--r);padding:24px;display:flex;gap:16px;align-items:flex-start}
+.pcard .ok{flex:0 0 48px;height:48px;border-radius:50%;background:var(--sun);display:flex;align-items:center;justify-content:center}
+.pcard h3{font-size:24px}
+.pcard p{margin-top:6px}
+.pcard small{display:block;margin-top:8px;font-size:13px}
 /* faq */
-.faq{padding:46px 0 30px}
-.faq h2{font-size:clamp(1.7rem,6vw,2.4rem);margin-bottom:10px}
+.faq{padding:44px 0 20px}
 .faq details{border-bottom:1px solid var(--line);padding:16px 0}
-.faq summary{font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px;font-size:1.04rem}
+.faq summary{font-size:18px;font-weight:700;list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary:after{content:"+";font-size:1.4rem;line-height:1;font-weight:500}
+.faq summary:after{content:"+";font-weight:500;font-size:22px;line-height:1}
 .faq details[open] summary:after{content:"\2212"}
-.faq details p{margin-top:8px;max-width:62ch;color:#1F4D4E}
-/* reasons bento */
-.bento{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
-.cell{border-radius:var(--r);overflow:hidden;position:relative;min-height:200px;display:flex;flex-direction:column;justify-content:flex-end;padding:18px}
-.cell h3{font-size:1.35rem;line-height:1.08;position:relative;z-index:1}
-.cell p{position:relative;z-index:1;margin-top:6px;font-size:14.5px;line-height:1.35}
-.cell .no{position:absolute;top:14px;left:16px;font-family:var(--display);font-weight:800;font-size:15px;opacity:.75;z-index:1}
-.cell.photo{color:var(--off);grid-column:1/-1;min-height:300px}
-.cell.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cell.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,40,41,0) 35%,rgba(0,40,41,.82) 100%)}
-.cell.sun{background:var(--sun);color:#24160A}
-.cell.deep{background:var(--deep);color:var(--off)}
-.cell.card{background:var(--card);border:1.5px solid var(--line);grid-column:1/-1;min-height:150px}
-.cell .num{font-size:clamp(3rem,13vw,4.6rem)}
-.cell.cans{background:var(--card);border:1.5px solid var(--line);grid-column:1/-1;flex-direction:row;align-items:center;gap:14px}
-.cell.cans .row{display:flex;gap:4px;align-items:flex-end;flex:0 0 auto}
-.cell.cans .row img{height:110px;width:auto}
-footer{padding:28px 0 34px;font-size:12.5px;color:var(--muted)}
+.faq p{margin-top:8px}
+/* final */
+.final{background:var(--deep);color:var(--off);min-height:520px;margin-top:40px;padding:56px 20px 60px;text-align:center;display:flex;flex-direction:column;align-items:center;overflow:hidden}
+.fan{display:flex;justify-content:center;height:260px;margin-bottom:22px}
+.fan img{width:96px;height:auto;margin:0 -14px;filter:drop-shadow(0 18px 22px rgba(0,0,0,.35))}
+.fan img:nth-child(1){transform:rotate(-12deg) translateY(18px)}.fan img:nth-child(2){transform:rotate(-4deg)}.fan img:nth-child(3){transform:rotate(4deg)}.fan img:nth-child(4){transform:rotate(12deg) translateY(18px)}
+.final h2{font-size:40px;max-width:14ch}
+.final p{font-size:18px;margin:12px 0 22px}
+footer{padding:28px 0 36px;font-size:12px;color:#2f5556}
 footer p+p{margin-top:8px}
-/* dock */
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(242,240,233,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));transition:transform .25s ease}
-.dock .in{max-width:520px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.dock .lbl{font-size:13px;line-height:1.25}
-.dock .lbl b{display:block;font-family:var(--display);font-size:1.3rem;letter-spacing:-.02em}
-.dock .lbl s{color:var(--muted)}
-.dock .btn{padding:14px 20px;font-size:16px}
-/* reveal */
-.rv{opacity:1}
-@media (prefers-reduced-motion:no-preference){.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}.js .rv.in{opacity:1;transform:none}}
-@media (min-width:860px){
+/* sticky */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));transition:transform .2s ease}
+.dock.away{transform:translateY(110%)}
+.dock .in{max-width:520px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;height:52px}
+.dock .l small{display:block;font-size:13px;font-weight:700}
+.dock .l b{font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:-.02em}
+.dock .l s{font-size:14px;font-weight:600;color:#557374;margin-left:4px}
+.dock .btn{height:48px;padding:0 22px;font-size:16px}
+/* motion */
+@media (prefers-reduced-motion:no-preference){
+ .js .rv{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}
+ .js .rv.in{opacity:1;transform:none}
+ .js .fan img{transition:transform .6s cubic-bezier(.16,1,.3,1),opacity .6s ease;opacity:0}
+ .js .fan.in img{opacity:1}
+ .js .fan:not(.in) img{transform:translateY(24px)}
+ .js .fan.in img:nth-child(2){transition-delay:.06s}.js .fan.in img:nth-child(3){transition-delay:.12s}.js .fan.in img:nth-child(4){transition-delay:.18s}
+}
+@media (min-width:900px){
  body{padding-bottom:0}
  .dock{display:none}
- .hero{padding-bottom:56px}
- .hero .top{height:72px}
- .hero-grid{grid-template-columns:1.05fr .95fr;grid-template-areas:"copy media";gap:48px;align-items:center}
- .hero-copy{grid-area:copy}
- .hero-media{grid-area:media;aspect-ratio:4/5;max-height:640px}
- .hero-media:after{display:none}
- .hero h1{margin-top:0;font-size:clamp(3rem,5.4vw,4.6rem)}
- .stats{gap:18px}
- .stat{min-height:250px;padding:28px}
- .statement-grid{grid-template-columns:1.1fr .9fr;align-items:center;gap:48px}
- .tiles{grid-template-columns:repeat(4,1fr)}
- .tile.mixed{grid-column:1/-1}
- .tile.mixed .pic{flex:0 0 38%}
- .fcard{grid-template-columns:.9fr 1.1fr}
- .fcard img{aspect-ratio:auto;min-height:100%}
- .fcard blockquote{padding:48px;align-self:center}
- .bento{grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(230px,auto);gap:16px}
- .cell.photo{grid-column:1;grid-row:1/3;min-height:auto}
- .cell.cans{grid-column:2;grid-row:2;flex-direction:column;align-items:flex-start;justify-content:flex-end}
- .cell.cans .row img{height:96px}
- .cell.card{grid-column:3;grid-row:2;min-height:auto}
- .tile.mixed .pic{flex:0 0 240px}
- .tile.mixed .info{max-width:420px}
+ h2{font-size:56px}
+ .hero .top{justify-content:flex-start;padding:22px 0 0}
+ .hgrid{grid-template-columns:1fr 520px;gap:56px;align-items:center;padding:24px 0 56px}
+ .hcopy{padding:0}
+ .hero h1{font-size:76px}
+ .hero .sub{font-size:22px;max-width:30ch}
+ .hoffer{display:none}
+ .hcta{display:flex;align-items:center;gap:18px;margin-top:30px}
+ .hcta .pl{font-weight:700;font-size:16px}
+ .hcta .pl s{opacity:.7;margin-left:4px}
+ .hmedia{height:650px;margin:0;border-radius:28px}
+ .cards{grid-template-columns:1fr 1fr 1fr;gap:16px}
+ .card{min-height:330px;padding:28px}
+ .card .num{font-size:150px}
+ .cangrid{display:grid;grid-template-columns:1fr 300px 1fr;grid-template-areas:'a c b';align-items:center;gap:28px;max-width:900px;margin:30px auto 0}
+ .canstage{margin:0;height:560px}
+ .canstage img{height:540px}
+ .tiles{grid-template-columns:1fr;margin:0}
+ .item{display:grid;grid-template-columns:600px 1fr;gap:48px;align-items:center;margin-top:48px}
+ .item:nth-child(even) .vis{order:2}
+ .item .vis{height:450px}
+ .sgrid{grid-template-columns:560px 1fr;gap:40px;align-items:start}
+ .simg{display:block;position:sticky;top:24px;height:700px;border-radius:var(--r);overflow:hidden;background:#e7e3d8}
+ .simg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s ease}
+ .simg img.on{opacity:1}
+ .fcard{grid-template-columns:1fr 1fr}
+ .fcard img{height:100%;min-height:440px}
+ .fcard .q{padding:56px;align-self:center}
+ .fcard blockquote{font-size:40px}
+ .final h2{font-size:64px}
 }
 </style>
 </head>
 <body>
-<header class="hero"><div class="wrap">
+<div class="obar"><span class="deal">First box half off. Applied at checkout.</span><span class="nodeal">Free shipping on two or more boxes.</span></div>
+<header class="hero" id="hero" style="--band:#D4DC45;--htx:#0B2E2F"><div class="wrap">
   <div class="top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="2.1 5.7 837.7 228.3" role="img" aria-label="Spry"><path fill="currentColor" d="M 511.949219 108.269531 C 506.613281 108.269531 502.289062 103.945312 502.289062 98.609375 L 502.289062 65.59375 C 502.289062 60.261719 506.613281 55.9375 511.949219 55.9375 L 550.578125 55.9375 C 565.449219 55.9375 577.421875 68.339844 576.714844 83.367188 C 576.054688 97.441406 563.929688 108.269531 549.839844 108.269531 Z M 316.28125 108.269531 C 310.945312 108.269531 306.621094 103.945312 306.621094 98.609375 L 306.621094 65.59375 C 306.621094 60.261719 310.945312 55.9375 316.28125 55.9375 L 354.910156 55.9375 C 369.78125 55.9375 381.753906 68.339844 381.046875 83.367188 C 380.382812 97.441406 368.261719 108.269531 354.171875 108.269531 Z M 502.609375 217.765625 L 502.609375 174.617188 C 502.609375 166.160156 508.660156 158.644531 517.039062 157.523438 C 524.753906 156.492188 531.980469 160.816406 534.859375 167.828125 C 546.539062 196.25 577.050781 248.757812 657.304688 227.8125 C 663.632812 226.160156 667.996094 220.367188 667.996094 213.828125 L 667.996094 187.769531 C 667.996094 178.402344 659.238281 171.453125 650.136719 173.683594 C 638.054688 176.648438 621.75 178.546875 607.457031 173.035156 C 596.164062 168.679688 595.082031 153.171875 605.519531 147.039062 C 627.777344 133.964844 642.71875 109.78125 642.71875 82.101562 L 642.714844 81.796875 C 642.710938 77.449219 648.476562 75.917969 650.628906 79.695312 L 689.445312 147.777344 C 693.03125 154.066406 694.914062 161.175781 694.914062 168.414062 L 694.914062 217.765625 C 694.914062 225.765625 701.402344 232.253906 709.402344 232.253906 L 747.480469 232.253906 C 755.484375 232.253906 761.96875 225.765625 761.96875 217.765625 L 761.96875 168.414062 C 761.96875 161.175781 763.855469 154.066406 767.4375 147.777344 L 836.15625 28.484375 C 841.71875 18.824219 834.746094 6.765625 823.601562 6.765625 L 777.355469 6.765625 C 772.109375 6.761719 767.269531 9.59375 764.703125 14.171875 L 737.855469 85.070312 C 736.226562 89.371094 732.296875 91.429688 728.441406 91.285156 C 728.4375 91.285156 728.433594 91.28125 728.429688 91.285156 C 724.582031 91.425781 720.65625 89.367188 719.027344 85.070312 L 692.179688 14.171875 C 689.617188 9.59375 684.777344 6.761719 679.527344 6.765625 L 647.492188 6.796875 L 647.492188 6.832031 L 646.730469 6.832031 C 638.757812 6.832031 631.8125 13.164062 631.984375 21.132812 C 632.136719 28.160156 623.824219 31.761719 618.730469 27.015625 C 615.644531 24.140625 612.316406 21.527344 608.78125 19.199219 C 608.742188 19.175781 608.695312 19.15625 608.65625 19.132812 C 608.390625 18.957031 608.113281 18.789062 607.84375 18.617188 C 607.171875 18.191406 606.496094 17.769531 605.8125 17.363281 C 605.382812 17.109375 604.953125 16.859375 604.523438 16.613281 C 603.570312 16.074219 602.609375 15.546875 601.632812 15.050781 C 601.320312 14.890625 601.003906 14.742188 600.691406 14.585938 C 599.804688 14.148438 598.910156 13.726562 598.003906 13.324219 C 597.738281 13.207031 597.476562 13.082031 597.210938 12.96875 C 596.078125 12.480469 594.925781 12.019531 593.765625 11.585938 C 593.535156 11.5 593.304688 11.417969 593.074219 11.335938 C 591.847656 10.890625 590.609375 10.46875 589.355469 10.085938 L 589.355469 10.082031 C 582.425781 7.972656 575.070312 6.832031 567.449219 6.832031 L 451.0625 6.832031 C 443.089844 6.832031 436.148438 13.164062 436.316406 21.132812 C 436.46875 28.160156 428.15625 31.761719 423.0625 27.015625 C 409.621094 14.496094 391.597656 6.832031 371.777344 6.832031 C 371.777344 6.832031 148.6875 6.8125 102.707031 6.839844 C 90.707031 6.847656 78.765625 7.929688 67.046875 11.363281 C 54.621094 15.003906 42.855469 20.496094 32.9375 30.519531 C 20.148438 43.441406 13.90625 59.789062 16.050781 80.152344 C 17.828125 97.058594 25.179688 109.710938 36.734375 119.113281 C 54.113281 133.253906 73.644531 139.636719 94.1875 142.347656 C 102.578125 143.457031 111.027344 144.003906 119.359375 145.515625 C 124.136719 146.382812 129.03125 147.945312 133.355469 150.472656 C 143.085938 156.15625 143.914062 171.125 135.144531 178.722656 C 132.976562 180.601562 130.40625 182.015625 127.847656 182.976562 C 112.492188 188.742188 95.066406 180.972656 86.363281 164.671875 C 85.625 163.289062 84.882812 161.914062 84.191406 160.5 C 81.4375 154.839844 77.246094 152.476562 71.921875 152.492188 C 55.566406 152.542969 39.210938 152.445312 22.859375 152.640625 C 19.785156 152.679688 16.585938 153.347656 13.675781 154.539062 C 7.269531 157.15625 3.71875 163.765625 3.671875 171.90625 C 3.648438 175.800781 4.320312 179.550781 6.050781 182.722656 C 8.882812 187.910156 11.734375 193.195312 15.207031 197.742188 C 24.097656 209.394531 35.492188 216.320312 47.757812 221.367188 C 65.332031 228.601562 83.59375 230.949219 101.980469 231.894531 C 123.125 232.984375 144.191406 231.652344 165.0625 227.164062 C 177.589844 224.472656 189.632812 219.945312 200.855469 212.570312 C 209.46875 206.910156 216.855469 199.59375 222.492188 189.757812 C 234.648438 168.554688 230.308594 134.804688 209.679688 120.476562 C 203.75 116.355469 197.492188 113.242188 190.945312 110.894531 C 175.46875 105.351562 159.441406 103.734375 143.550781 101.066406 C 135.617188 99.738281 127.703125 98.066406 119.871094 96.050781 C 114.371094 94.636719 109.324219 91.660156 105.160156 86.894531 C 99.484375 80.398438 99.132812 71.074219 104.289062 63.957031 C 107.230469 59.890625 110.890625 57.097656 115.179688 55.621094 C 125.886719 51.9375 135.90625 54.09375 145.3125 61.058594 C 150.621094 64.988281 154.886719 70.261719 158.59375 76.21875 C 162.515625 82.515625 167.851562 85.433594 174.199219 85.023438 C 179.0625 84.707031 183.949219 83.855469 188.710938 82.609375 C 199.820312 79.707031 210.125 74.109375 220.289062 68.121094 C 222.847656 66.613281 225.453125 65.101562 228.171875 64.140625 L 228.226562 64.121094 C 234.296875 61.996094 240.652344 66.5 240.652344 72.933594 L 240.652344 217.765625 C 240.652344 225.765625 247.136719 232.253906 255.136719 232.253906 L 292.453125 232.253906 C 300.457031 232.253906 306.941406 225.765625 306.941406 217.765625 L 306.941406 171.859375 C 306.941406 163.859375 313.429688 157.371094 321.429688 157.371094 L 371.777344 157.371094 C 391.597656 157.371094 409.621094 149.710938 423.0625 137.191406 C 428.109375 132.484375 436.320312 135.984375 436.320312 142.882812 L 436.320312 217.765625 C 436.320312 225.765625 442.804688 232.253906 450.808594 232.253906 L 488.125 232.253906 C 496.125 232.253906 502.609375 225.765625 502.609375 217.765625 "/></svg></div>
-  <div class="hero-grid">
-    <div class="hero-media"><img id="hpic" src="/assets/lp/track.webp" alt="A can of Spry Mixed Berry on a running track while a runner ties a shoe" width="760" height="950" fetchpriority="high" style="object-position:35% 70%"></div>
-    <div class="hero-copy">
+  <div class="hgrid">
+    <div class="hcopy">
       <h1 id="h1">5 reasons to add a peptide drink to your training</h1>
-      <p class="sub" id="hsub">Tested in people, against placebo. One can a day.</p>
-      <div class="cta"><a class="btn" href="#box" data-go>Choose your box</a><span class="offer"><span class="deal">First box half off: $23.94 <s>$47.88</s></span></span></div>
+      <p class="sub" id="hsub">Backed by double-blind studies. One sparkling can a day.</p>
+      <div class="hoffer deal">First box $23.94 <s>$47.88</s> &middot; under $2 a can</div>
+      <div class="hcta"><a class="btn deep" href="#shop" data-go><span class="deal">Get my first box, half off</span><span class="nodeal">Choose my flavors</span></a><span class="pl"><span class="deal">$23.94 <s>$47.88</s> &middot; 12 cans</span><span class="nodeal">$47.88 &middot; 12 cans</span></span></div>
     </div>
+    <div class="hmedia" id="hmedia"><img id="hpic" src="/assets/v3/set/yuzu-color.webp" alt="A can of Spry" fetchpriority="high" style="object-position:50% 35%"></div>
   </div>
-</div></header>
+</div>
+</header>
 <script>
-(function(){var A={"reasons": {"h1": "5 reasons to add a peptide drink to your training", "sub": "Tested in people, against placebo. One can a day.", "img": "/assets/lp/track.webp", "alt": "A can of Spry Mixed Berry on a running track while a runner ties a shoe", "pos": "35% 70%"}, "legday": {"h1": "Leg day shouldn't take 72 hours to get over.", "sub": "In a clinical study, the peptide in Spry got strength back 2x faster than placebo.", "img": "/assets/lp/bench.webp", "alt": "A can of Spry Mango Passionfruit on a gym bench next to a kettlebell", "pos": "50% 30%"}, "train": {"h1": "For the 6am class and the 6pm lift.", "sub": "A sparkling drink with a plant peptide studied for strength and recovery.", "img": "/assets/lp/track.webp", "alt": "A can of Spry Mixed Berry on a running track while a runner ties a shoe", "pos": "35% 70%"}, "founder": {"h1": "I knew what peptides could do.", "sub": "I wanted one tested in people, with real results for strength and recovery. So I built Spry around it.", "img": "/assets/lp/hand.webp", "alt": "A hand holding a can of Spry Mango Passionfruit on a sunny path", "pos": "50% 40%"}, "finally": {"h1": "Finally, a functional drink that actually does something.", "sub": "More strength and faster recovery than placebo, in human studies of the peptide in Spry.", "img": "/assets/lp/hand.webp", "alt": "A hand holding a can of Spry Mango Passionfruit on a sunny path", "pos": "50% 40%"}};var k=(new URLSearchParams(location.search).get('a')||'').toLowerCase();var a=A[k];if(!a)return;
-document.getElementById('h1').textContent=a.h1;document.getElementById('hsub').textContent=a.sub;var i=document.getElementById('hpic');i.src=a.img;i.alt=a.alt;i.style.objectPosition=a.pos;
-if(a.stmt){var s=document.getElementById('stmt');if(s)s.textContent=a.stmt;}})();
+(function(){var A={"reasons": {"band": "#D4DC45", "htx": "#0B2E2F", "img": "/assets/v3/set/yuzu-color.webp", "video": "", "h1": "5 reasons to add a peptide drink to your training", "sub": "Backed by double-blind studies. One sparkling can a day.", "pos": "50% 35%"}, "legday": {"band": "#E8492F", "htx": "#0B2E2F", "img": "/assets/v3/set/blood-color.webp", "video": "", "h1": "Monday: leg day. Tuesday: the stairs.", "sub": "In a double-blind study, people on the peptide in Spry got their leg strength back 2x faster than placebo.", "pos": "50% 35%"}, "founder": {"band": "#004F51", "htx": "#F2F0E9", "img": "/assets/v3/life-hand.webp", "video": "", "h1": "I knew what peptides could do.", "sub": "I wanted one tested in people, with real results for strength and recovery. When I found it, I built Spry around it.", "pos": "50% 40%"}};var k=(new URLSearchParams(location.search).get('a')||'').toLowerCase();var a=A[k]||A["reasons"];
+var h=document.getElementById('hero');h.style.setProperty('--band',a.band);h.style.setProperty('--htx',a.htx);
+document.getElementById('h1').textContent=a.h1;document.getElementById('hsub').textContent=a.sub;var i=document.getElementById('hpic');if(i.getAttribute('src')!==a.img)i.src=a.img;i.style.objectPosition=a.pos;
+document.querySelector('meta[name=theme-color]').setAttribute('content',a.band);window.__heroVideo=a.video;})();
 </script>
 <main>
-<section class="proof"><div class="wrap">
-  <h2 class="rv">Why it's worth a try</h2>
-  <div class="bento">
-    <div class="cell photo rv"><img src="/assets/lp/box.webp" alt="An open box of Spry with four cans in front" width="760" height="760" loading="lazy"><span class="no">1</span><h3>Tested in people, not just in a lab</h3><p>Published human studies, against placebo.</p></div>
-    <div class="cell sun rv"><span class="no">2</span><div class="num">14%</div><h3>more leg strength than placebo by day 28</h3></div>
-    <div class="cell deep rv"><span class="no">3</span><div class="num">2x<sup>+</sup></div><h3>faster strength recovery after a hard workout</h3></div>
-    <div class="cell cans rv"><div class="row"><img src="/assets/lp/can-mango.webp" alt="" width="150" height="390" loading="lazy"><img src="/assets/lp/can-blood.webp" alt="" width="150" height="378" loading="lazy"><img src="/assets/lp/can-yuzu.webp" alt="" width="150" height="374" loading="lazy"><img src="/assets/lp/can-berry.webp" alt="" width="150" height="374" loading="lazy"></div><div><span class="no" style="position:static">4</span><h3>Tastes like a drink, not a supplement</h3><p>Lightly sparkling, 2 g of sugar, four flavors.</p></div></div>
-    <div class="cell card rv"><span class="no">5</span><h3>Fits your day</h3><p>One can a day. 30 calories, no caffeine.</p></div>
-  </div>
-  <p class="src">Human clinical studies of the peptide in Spry, at the 2.4 g in every can. <details><summary>Read the studies</summary><ul>
-      <li><a href="https://doi.org/10.1136/bmjnph-2024-001050" target="_blank" rel="noopener">Strength: BMJ Nutrition, Prevention &amp; Health, 2025</a></li>
-      <li><a href="https://www.mdpi.com/2072-6643/15/4/986" target="_blank" rel="noopener">Recovery: Nutrients, 2023</a></li>
-    </ul></details></p>
+<section class="list"><div class="wrap">
+  <div class="item rv"><div class="vis"><img src="/assets/lp/vials-can.webp" alt="Supplement bottles, capsules and a shaker next to a can of Spry" loading="lazy" style="object-position:72% 50%"></div><div><div class="n">01</div><h3>It was tested in people.</h3><p>Double-blind and placebo-controlled, published in BMJ Nutrition, Prevention &amp; Health and in Nutrients.</p></div></div>
+  <div class="item rv"><div class="vis" style="background:var(--sun)"><span class="big">14%</span></div><div><div class="n">02</div><h3>14% more leg strength.</h3><p>Than the placebo group, after the same 28 days of training.</p><div class="src">Mohan et al., 2025 &middot; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12322553/" target="_blank" rel="noopener">Read the study</a></div></div></div>
+  <div class="item rv"><div class="vis" style="background:var(--deep);color:var(--off)"><span class="big">2x</span></div><div><div class="n">03</div><h3>Strength back 2x faster.</h3><p>Than placebo, over the 72 hours after a hard workout.</p><div class="src">Kerr et al., 2023 &middot; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9967853/" target="_blank" rel="noopener">Read the study</a></div></div></div>
+  <div class="item rv"><div class="vis"><img src="/assets/lp/fava.webp" alt="Fresh fava beans in their pods" loading="lazy"></div><div><div class="n">04</div><h3>The full 2.4 g in every can.</h3><p>The amount used in both studies, from fava beans. 30 calories, no caffeine.</p></div></div>
+  <div class="item rv"><div class="vis box" style="background:var(--sun)"><img src="/assets/v3/box/mixed-open.webp" alt="An open box of Spry with four flavors" loading="lazy"></div><div><div class="n">05</div><h3><span class="deal">Your first box is half off.</span><span class="nodeal">Mix your own box.</span></h3><p><span class="deal">$23.94 for 12 cans. </span>Don't love it? We refund the box, no return needed.</p></div></div>
+  <div class="listcta"><a class="btn" href="#shop" data-go>Choose my flavors</a></div>
 </div></section>
-<section class="shop" id="box"><div class="wrap">
-  <h2>Pick your box</h2>
-  <p class="lede">12 cans a box. Mix flavors if you like. <span class="deal">Half off one box at checkout.</span></p>
-  <div class="tiles">
-    <div class="tile mixed on" data-tile="mixed"><div class="pic"><img src="/assets/lp/box.webp" alt="" width="760" height="760" loading="lazy"></div><div class="info"><div><b>The Mixed Box</b><span class="t">3 of each flavor. The best place to start.</span></div><div class="step" role="group" aria-label="The Mixed Box boxes"><button type="button" data-minus="mixed" aria-label="One less The Mixed Box box">&minus;</button><output id="q-mixed" aria-live="polite">1</output><button type="button" data-plus="mixed" aria-label="One more The Mixed Box box">+</button></div></div></div>
-    <div class="tile" data-tile="mango"><div class="pic"><img src="/assets/lp/can-mango.webp" alt="" width="150" height="390" loading="lazy"></div><div><b>Mango Passionfruit</b><span class="t">Tropical, with a tart edge</span></div><div class="step" role="group" aria-label="Mango Passionfruit boxes"><button type="button" data-minus="mango" aria-label="One less Mango Passionfruit box">&minus;</button><output id="q-mango" aria-live="polite">0</output><button type="button" data-plus="mango" aria-label="One more Mango Passionfruit box">+</button></div></div>
-    <div class="tile" data-tile="blood"><div class="pic"><img src="/assets/lp/can-blood.webp" alt="" width="150" height="378" loading="lazy"></div><div><b>Blood Orange</b><span class="t">Grown-up citrus, dry finish</span></div><div class="step" role="group" aria-label="Blood Orange boxes"><button type="button" data-minus="blood" aria-label="One less Blood Orange box">&minus;</button><output id="q-blood" aria-live="polite">0</output><button type="button" data-plus="blood" aria-label="One more Blood Orange box">+</button></div></div>
-    <div class="tile" data-tile="yuzu"><div class="pic"><img src="/assets/lp/can-yuzu.webp" alt="" width="150" height="374" loading="lazy"></div><div><b>Yuzu Lime</b><span class="t">Citrus first, clean finish</span></div><div class="step" role="group" aria-label="Yuzu Lime boxes"><button type="button" data-minus="yuzu" aria-label="One less Yuzu Lime box">&minus;</button><output id="q-yuzu" aria-live="polite">0</output><button type="button" data-plus="yuzu" aria-label="One more Yuzu Lime box">+</button></div></div>
-    <div class="tile" data-tile="berry"><div class="pic"><img src="/assets/lp/can-berry.webp" alt="" width="150" height="374" loading="lazy"></div><div><b>Mixed Berry</b><span class="t">Dark fruit, more tart than sweet</span></div><div class="step" role="group" aria-label="Mixed Berry boxes"><button type="button" data-minus="berry" aria-label="One less Mixed Berry box">&minus;</button><output id="q-berry" aria-live="polite">0</output><button type="button" data-plus="berry" aria-label="One more Mixed Berry box">+</button></div></div>
+<section class="shop" id="shop"><div class="wrap">
+  <h2>Build your first box</h2>
+  <p class="lede">12 cans a box. <span class="deal">Half off one box, automatically.</span><span class="nodeal">Free shipping on two or more.</span></p>
+  <div class="sgrid">
+    <div class="simg" aria-hidden="true">
+      <img class="on" data-simg="mixed" src="/assets/lp/mixed-box.webp" alt="" loading="lazy">
+      <img data-simg="mango" src="/assets/v3/set/mango-color.webp" alt="" loading="lazy">
+      <img data-simg="blood" src="/assets/v3/set/blood-color.webp" alt="" loading="lazy">
+      <img data-simg="yuzu" src="/assets/v3/set/yuzu-color.webp" alt="" loading="lazy">
+      <img data-simg="berry" src="/assets/v3/set/berry-color.webp" alt="" loading="lazy">
+    </div>
+    <div>
+      <div class="rows">
+        <div class="row" data-row="mixed" style="--tint:rgba(0,79,81,.07)"><img src="/assets/lp/th-mixed.webp" alt="" width="64" height="72" loading="lazy"><div class="nm"><b>The Mixed Box<span class="badge">Start here</span></b><span>3 of each flavor</span></div><div class="step" role="group" aria-label="The Mixed Box boxes"><button type="button" data-minus="mixed" aria-label="One less The Mixed Box box">&minus;</button><output id="q-mixed" aria-live="polite">1</output><button type="button" data-plus="mixed" aria-label="One more The Mixed Box box">+</button></div></div>
+        <div class="row" data-row="mango" style="--tint:rgba(246,133,18,.1)"><img src="/assets/lp/th-mango.webp" alt="" width="64" height="72" loading="lazy"><div class="nm"><b>Mango Passionfruit</b><span>Tropical, tart edge</span></div><div class="step" role="group" aria-label="Mango Passionfruit boxes"><button type="button" data-minus="mango" aria-label="One less Mango Passionfruit box">&minus;</button><output id="q-mango" aria-live="polite">0</output><button type="button" data-plus="mango" aria-label="One more Mango Passionfruit box">+</button></div></div>
+        <div class="row" data-row="blood" style="--tint:rgba(232,73,47,.1)"><img src="/assets/lp/th-blood.webp" alt="" width="64" height="72" loading="lazy"><div class="nm"><b>Blood Orange</b><span>Citrus, dry finish</span></div><div class="step" role="group" aria-label="Blood Orange boxes"><button type="button" data-minus="blood" aria-label="One less Blood Orange box">&minus;</button><output id="q-blood" aria-live="polite">0</output><button type="button" data-plus="blood" aria-label="One more Blood Orange box">+</button></div></div>
+        <div class="row" data-row="yuzu" style="--tint:rgba(212,220,69,.18)"><img src="/assets/lp/th-yuzu.webp" alt="" width="64" height="72" loading="lazy"><div class="nm"><b>Yuzu Lime</b><span>Bright and clean</span></div><div class="step" role="group" aria-label="Yuzu Lime boxes"><button type="button" data-minus="yuzu" aria-label="One less Yuzu Lime box">&minus;</button><output id="q-yuzu" aria-live="polite">0</output><button type="button" data-plus="yuzu" aria-label="One more Yuzu Lime box">+</button></div></div>
+        <div class="row" data-row="berry" style="--tint:rgba(224,69,123,.1)"><img src="/assets/lp/th-berry.webp" alt="" width="64" height="72" loading="lazy"><div class="nm"><b>Mixed Berry</b><span>Dark fruit, more tart</span></div><div class="step" role="group" aria-label="Mixed Berry boxes"><button type="button" data-minus="berry" aria-label="One less Mixed Berry box">&minus;</button><output id="q-berry" aria-live="polite">0</output><button type="button" data-plus="berry" aria-label="One more Mixed Berry box">+</button></div></div>
+      </div>
+      <div class="sum" id="sum">
+        <div class="l1" id="sumL1">1 box &middot; 12 cans</div>
+        <div class="pr" id="sumPr">$23.94</div>
+        <div class="ship" id="sumShip">+ $5.99 shipping. Add a second box and it ships free.</div>
+        <div class="bar"><i id="sumBar"></i></div>
+        <button class="btn" type="button" id="buy">Checkout</button>
+        <div class="fine">Not a subscription &middot; Love it or it's refunded &middot; Ships to 40 states + DC</div>
+      </div>
+    </div>
   </div>
-  <div class="bar"><p class="sum" id="sum" aria-live="polite"></p><button class="btn" type="button" data-buy>Checkout</button></div>
-  <p class="small">Ships to 40 states and DC. Not a subscription. Two or more boxes ship free.</p>
 </div></section>
 <section class="founder"><div class="wrap">
-  <figure class="fcard rv"><img src="/assets/lp/hand.webp" alt="A hand holding a can of Spry Mango Passionfruit on a sunny path" width="760" height="950" loading="lazy">
-    <blockquote><q>I knew what peptides could do. I wanted one tested in people, with real results for strength and recovery. When I found it, I built Spry around it.</q><cite>Alejandro Navarro, founder</cite></blockquote></figure>
+  <figure class="fcard rv"><img src="/assets/v3/life-hand.webp" alt="A hand holding a can of Spry Mango Passionfruit on a sunny path" loading="lazy">
+    <div class="q"><blockquote>“I knew what peptides could do. I wanted one tested in people, with real results for strength and recovery. When I found it, I built Spry around it.”</blockquote><cite>Alejandro Navarro, founder</cite><p>Our team includes a former head of global R&amp;D at a major beverage company.</p></div></figure>
 </div></section>
 <section class="promise"><div class="wrap">
-  <div class="pbox rv"><h3>Love it or it's refunded</h3><p>Don't love your first box? Email us within 30 days of delivery and we refund the box. No need to send it back.</p><p class="small">First box only, one per customer. Shipping isn't refunded.</p></div>
+  <div class="pcard rv"><div class="ok"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B2E2F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><h3>Love it or it's refunded.</h3><p>Don't love your first box? Email us within 30 days of delivery and we refund it. Keep the cans.</p><small>First box only. Shipping isn't refunded.</small></div></div>
 </div></section>
 <section class="faq"><div class="wrap">
   <h2>Questions</h2>
-  <details><summary>What does it taste like?</summary><p>Lightly sparkling and fruity, not sweet like a soda. 2 g of sugar a can, sweetened with monk fruit and stevia plus a little cane sugar.</p></details>
-  <details><summary>How do I drink it?</summary><p>One can a day, training days and rest days. That's the daily amount used in the studies.</p></details>
-  <details><summary>Is there caffeine?</summary><p>No. A can after an evening session is fine.</p></details>
-  <details><summary>Does it replace my protein?</summary><p>No. It's built around one ingredient, the peptide, so keep your protein and creatine as they are.</p></details>
-  <details><summary>Shipping?</summary><p>$5.99 on one box, free on two or more. We ship to 40 states and DC, not yet to AK, CT, HI, IA, ME, MA, MI, NY, OR or VT. California adds the state's 5 cent CRV a can.</p></details>
+  <details><summary>Is it a subscription?</summary><p>No. Buy a box when you want one.</p></details>
+  <details><summary>Is there caffeine?</summary><p>None. Drink it any time of day.</p></details>
+  <details><summary>What does it taste like?</summary><p>Lightly sparkling fruit, 2 g of sugar, 30 calories.</p></details>
+  <details><summary>Where do you ship?</summary><p>40 states plus DC. $5.99 for one box, free for two or more. Not yet to AK, CT, HI, IA, ME, MA, MI, NY, OR or VT.</p></details>
 </div></section>
 </main>
+<section class="final">
+  <div class="fan" id="fan"><img src="/assets/lp/c-mango.webp" alt="" loading="lazy"><img src="/assets/lp/c-blood.webp" alt="" loading="lazy"><img src="/assets/lp/c-yuzu.webp" alt="" loading="lazy"><img src="/assets/lp/c-berry.webp" alt="" loading="lazy"></div>
+  <h2><span class="deal">Your first box is half off.</span><span class="nodeal">Build your first box.</span></h2>
+  <p><span class="deal">$23.94 for 12 cans. </span>Love it or it's refunded.</p>
+  <a class="btn" href="#shop" data-go>Choose my flavors</a>
+</section>
 <footer><div class="wrap">
-  <p>Study results are for PeptiStrong&trade;, the plant peptide in Spry, taken as capsules at 2.4 g a day against placebo. PeptiStrong&trade; is a trademark of Nuritas and is used under license.</p>
+  <p>Study results are for PeptiStrong&trade;, the peptide in Spry, taken as capsules at 2.4 g a day against placebo. PeptiStrong&trade; is a trademark of Nuritas, used under license.</p>
   <p>Spry Inc., 3510 Surrey Ln, Long Grove, IL 60047 &middot; alejandro@drinkspry.com &middot; <a href="/legal.html#terms">Terms</a> &middot; <a href="/legal.html#privacy">Privacy</a> &middot; <a href="/legal.html#refund">Refunds</a></p>
 </div></footer>
-<div class="dock" role="region" aria-label="Your box"><div class="in">
-  <div class="lbl"><b id="dockPrice">$23.94</b><span id="dockNote"><span class="deal"><s>$47.88</s> first box</span></span></div>
-  <button class="btn" type="button" id="dockBtn">Choose your box</button>
+<div class="dock" id="dock" role="region" aria-label="Your box"><div class="in">
+  <div class="l" id="dockL"><small class="deal">First box half off</small><b><span class="deal">$23.94</span><span class="nodeal">$47.88</span></b><s class="deal">$47.88</s></div>
+  <button class="btn" type="button" id="dockBtn">Choose flavors</button>
 </div></div>
 <script>
 (function(){
-  var SHOP = 'https://shop.drinkspry.com', PRICE = 47.88, OFF = 23.94, SHIP = 5.99, MAX = 6;
-  var VAR = {mixed:'50834609700912', mango:'50834609569840', blood:'50834609635376', yuzu:'50834609438768', berry:'50834609504304'};
-  var NAME = {mixed:'The Mixed Box', mango:'Mango Passionfruit', blood:'Blood Orange', yuzu:'Yuzu Lime', berry:'Mixed Berry'};
-  var ORDER = ['mixed','mango','blood','yuzu','berry'];
-  var Q = {mixed:1, mango:0, blood:0, yuzu:0, berry:0};
-  var LIVE = Date.now() <= Date.UTC(2027, 1, 1, 7, 59, 59);
-  var CODES = ['FIRSTBOX','MIGHTY50','RENEW50','RUN50','RUNWITHUS50','SWEAT50'], VENUE = /^[A-Z]{3,14}50$/;
-  var TAG_KEYS = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','click_id'];
-  var q = new URLSearchParams(location.search), picked = false;
-  function okCode(c){ return CODES.indexOf(c) >= 0 || VENUE.test(c); }
-  function code(){
-    if (!LIVE) return '';
-    try {
-      var c = (q.get('code') || '').toUpperCase();
-      if (c && okCode(c)) localStorage.setItem('spry_offer', JSON.stringify({c:c, t:Date.now()}));
-      var o = JSON.parse(localStorage.getItem('spry_offer') || 'null');
-      if (o && okCode(o.c)) return o.c;
-    } catch(e){}
-    return 'FIRSTBOX';
-  }
-  function tags(){
-    var out = {};
-    try {
-      var n = 0;
-      TAG_KEYS.forEach(function(k){ var v = (q.get(k) || (k === 'click_id' ? q.get('oppref') : '') || '').replace(/[\u0000-\u001f\u007f<>"'`]/g, '').trim().slice(0, k === 'click_id' ? 1000 : 200); if (v){ out[k] = v; n++; } });
-      if (n){ out.landed = new Date().toISOString().slice(0, 10); localStorage.setItem('spry_src', JSON.stringify({t:Date.now(), v:out})); return out; }
-      var s = JSON.parse(localStorage.getItem('spry_src') || 'null');
-      if (s && s.v && Date.now() - s.t < 30 * 864e5) TAG_KEYS.concat('landed').forEach(function(k){ if (typeof s.v[k] === 'string' && s.v[k]) out[k] = s.v[k]; });
-    } catch(e){}
-    return out;
-  }
-  var VID = Math.random().toString(36).slice(2, 10), SEEN = {};
-  function tally(ev){
-    try {
-      if (SEEN[ev]) return; SEEN[ev] = 1;
-      var t = tags(), b = new URLSearchParams();
-      b.append('form-name', 'funnel'); b.append('ev', ev); b.append('vid', VID);
-      b.append('src', t.utm_source || ''); b.append('med', t.utm_medium || ''); b.append('camp', t.utm_campaign || '');
-      if (!(t.utm_source || t.utm_medium || t.utm_campaign)) b.append('ref', document.referrer ? 'other' : 'direct');
-      b.append('lp', location.pathname.slice(0, 80)); b.append('vw', innerWidth < 760 ? 'phone' : 'desktop'); b.append('ab', 'x');
-      if (navigator.sendBeacon) navigator.sendBeacon('/', b);
-      else fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:b.toString(), keepalive:true}).catch(function(){});
-    } catch(e){}
-  }
-  function meta(ev, d){ try { if (typeof window.fbq === 'function') window.fbq('track', ev, d, {eventID: ev.slice(0, 3).toLowerCase() + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8)}); } catch(e){} }
-  function boxes(){ var n = 0; ORDER.forEach(function(k){ n += Q[k]; }); return n; }
-  function money(x){ return '$' + x.toFixed(2); }
-  function total(){ var n = boxes(), c = code(); return {n:n, full:PRICE * n, pay:PRICE * n - (c && n ? OFF : 0), c:c}; }
+  var SHOP='https://shop.drinkspry.com', PRICE=47.88, OFF=23.94, SHIP=5.99, MAX=6;
+  var VAR={mixed:'50834609700912',mango:'50834609569840',blood:'50834609635376',yuzu:'50834609438768',berry:'50834609504304'};
+  var ORDER=['mixed','mango','blood','yuzu','berry'];
+  var Q={mixed:1,mango:0,blood:0,yuzu:0,berry:0};
+  var LIVE=Date.now()<=Date.UTC(2027,1,1,7,59,59);
+  var CODES=['FIRSTBOX','MIGHTY50','RENEW50','RUN50','RUNWITHUS50','SWEAT50'], VENUE=/^[A-Z]{3,14}50$/;
+  var TAG_KEYS=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','click_id'];
+  var q=new URLSearchParams(location.search), reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function okCode(c){return CODES.indexOf(c)>=0||VENUE.test(c);}
+  function code(){ if(!LIVE)return ''; try{ var c=(q.get('code')||'').toUpperCase(); if(c&&okCode(c))localStorage.setItem('spry_offer',JSON.stringify({c:c,t:Date.now()})); var o=JSON.parse(localStorage.getItem('spry_offer')||'null'); if(o&&okCode(o.c))return o.c; }catch(e){} return 'FIRSTBOX'; }
+  function tags(){ var out={}; try{ var n=0; TAG_KEYS.forEach(function(k){ var v=(q.get(k)||(k==='click_id'?q.get('oppref'):'')||'').replace(/[\u0000-\u001f\u007f<>"'`]/g,'').trim().slice(0,k==='click_id'?1000:200); if(v){out[k]=v;n++;} });
+      if(n){ out.landed=new Date().toISOString().slice(0,10); localStorage.setItem('spry_src',JSON.stringify({t:Date.now(),v:out})); return out; }
+      var s=JSON.parse(localStorage.getItem('spry_src')||'null'); if(s&&s.v&&Date.now()-s.t<30*864e5) TAG_KEYS.concat('landed').forEach(function(k){ if(typeof s.v[k]==='string'&&s.v[k]) out[k]=s.v[k]; }); }catch(e){} return out; }
+  var VID=Math.random().toString(36).slice(2,10), SEEN={};
+  function tally(ev){ try{ if(SEEN[ev])return; SEEN[ev]=1; var t=tags(), b=new URLSearchParams(); b.append('form-name','funnel'); b.append('ev',ev); b.append('vid',VID);
+      b.append('src',t.utm_source||''); b.append('med',t.utm_medium||''); b.append('camp',t.utm_campaign||''); if(!(t.utm_source||t.utm_medium||t.utm_campaign)) b.append('ref',document.referrer?'other':'direct');
+      b.append('lp',(location.pathname+'?a='+(q.get('a')||'')).slice(0,80)); b.append('vw',innerWidth<760?'phone':'desktop'); b.append('ab','v3');
+      if(navigator.sendBeacon) navigator.sendBeacon('/',b); else fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:b.toString(),keepalive:true}).catch(function(){}); }catch(e){} }
+  function meta(ev,d){ try{ if(typeof window.fbq==='function') window.fbq('track',ev,d,{eventID:ev.slice(0,3).toLowerCase()+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)}); }catch(e){} }
+  function boxes(){ var n=0; ORDER.forEach(function(k){n+=Q[k];}); return n; }
+  function money(x){ return '$'+x.toFixed(2); }
+  function total(){ var n=boxes(), c=code(); return {n:n, full:PRICE*n, pay:PRICE*n-(c&&n?OFF:0), c:c}; }
+  var $=function(id){return document.getElementById(id);};
+  var touched=false, shopSeen=false, sumVisible=false, inShop=false;
   function render(){
-    var t = total();
-    ORDER.forEach(function(k){
-      document.getElementById('q-' + k).textContent = Q[k];
-      var tl = document.querySelector('[data-tile="' + k + '"]'); if (tl) tl.classList.toggle('on', Q[k] > 0);
-      var m = document.querySelector('[data-minus="' + k + '"]'), p = document.querySelector('[data-plus="' + k + '"]');
-      if (m) m.disabled = Q[k] <= 0; if (p) p.disabled = Q[k] >= MAX;
-    });
-    var sum = document.getElementById('sum');
-    if (t.n){
-      sum.innerHTML = '<b>' + money(t.pay) + '</b>' + (t.c ? '<s>' + money(t.full) + '</s>' : '') + '<br>' + t.n + (t.n > 1 ? ' boxes, ' : ' box, ') + t.n * 12 + ' cans. ' + (t.n >= 2 ? 'Ships free.' : 'Plus ' + money(SHIP) + ' shipping.');
-    } else sum.textContent = 'Add a box to continue.';
-    Array.prototype.forEach.call(document.querySelectorAll('[data-buy]'), function(b){ b.disabled = !t.n; });
-    var dp = document.getElementById('dockPrice'), dn = document.getElementById('dockNote'), db = document.getElementById('dockBtn');
-    if (picked){ dp.textContent = money(t.pay); dn.textContent = t.n + (t.n === 1 ? ' box' : ' boxes'); db.textContent = 'Checkout'; db.disabled = !t.n; }
+    var t=total();
+    ORDER.forEach(function(k){ $('q-'+k).textContent=Q[k]; var r=document.querySelector('[data-row="'+k+'"]'); r.classList.toggle('on',Q[k]>0);
+      document.querySelector('[data-minus="'+k+'"]').disabled=Q[k]<=0; document.querySelector('[data-plus="'+k+'"]').disabled=Q[k]>=MAX; });
+    $('sumL1').textContent = t.n ? t.n+(t.n>1?' boxes':' box')+' \u00b7 '+(t.n*12)+' cans' : 'No boxes yet';
+    $('sumPr').innerHTML = money(t.pay)+(t.c&&t.n?'<s>'+money(t.full)+'</s>':'');
+    $('sumShip').innerHTML = t.n>=2 ? 'Free shipping \u2713' : (t.n===1 ? '+ $5.99 shipping. Add a second box and it ships free.' : 'Two or more boxes ship free.');
+    $('sumBar').style.width = t.n>=2 ? '100%' : (t.n===1 ? '50%' : '0%');
+    var b=$('buy'); b.disabled=!t.n; b.textContent=t.n?'Checkout':'Pick a box to continue';
+    dock();
   }
+  function dock(){
+    var d=$('dock'), t=total(), btn=$('dockBtn'), l=$('dockL');
+    d.classList.toggle('away', sumVisible);
+    if(shopSeen && !inShop && t.n && touched){ l.innerHTML='<b>'+money(t.pay)+'</b> <s style="text-decoration:none">'+t.n+(t.n>1?' boxes':' box')+'</s>'; btn.textContent='Checkout'; btn.dataset.mode='buy'; }
+    else if(btn.dataset.mode==='buy' && !t.n){ btn.textContent='Choose flavors'; btn.dataset.mode='go'; }
+    else if(btn.dataset.mode!=='buy'){ btn.textContent='Choose flavors'; btn.dataset.mode='go'; }
+  }
+  function goShop(e){ if(e)e.preventDefault(); $('shop').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); }
   function buy(btn){
-    var t = total(); if (!t.n) return;
-    var t2 = tags(), qs = [], lines = [];
-    ORDER.forEach(function(k){ if (Q[k]) lines.push(VAR[k] + ':' + Q[k]); });
-    meta('AddToCart', {content_ids:ORDER.filter(function(k){ return Q[k]; }).map(function(k){ return VAR[k]; }), content_type:'product', num_items:t.n, value:Math.round(t.pay * 100) / 100, currency:'USD'});
+    var t=total(); if(!t.n)return; var t2=tags(), qs=[], lines=[];
+    ORDER.forEach(function(k){ if(Q[k]) lines.push(VAR[k]+':'+Q[k]); });
+    meta('AddToCart',{content_ids:ORDER.filter(function(k){return Q[k];}).map(function(k){return VAR[k];}),content_type:'product',num_items:t.n,value:Math.round(t.pay*100)/100,currency:'USD'});
     tally('checkout');
-    for (var k in t2) qs.push(encodeURIComponent('attributes[' + k + ']') + '=' + encodeURIComponent(t2[k]));
-    if (t.c) qs.push('discount=' + encodeURIComponent(t.c));
-    if (q.get('fbclid')) qs.push('fbclid=' + encodeURIComponent(q.get('fbclid')));
-    var label = btn.textContent; btn.disabled = true; btn.textContent = 'Opening checkout';
-    setTimeout(function(){ btn.disabled = false; btn.textContent = label; }, 6000);
-    location.href = SHOP + '/cart/' + lines.join(',') + (qs.length ? '?' + qs.join('&') : '');
+    for(var k in t2) qs.push(encodeURIComponent('attributes['+k+']')+'='+encodeURIComponent(t2[k]));
+    if(t.c) qs.push('discount='+encodeURIComponent(t.c));
+    if(q.get('fbclid')) qs.push('fbclid='+encodeURIComponent(q.get('fbclid')));
+    var label=btn.textContent; btn.disabled=true; btn.textContent='Opening checkout'; setTimeout(function(){btn.disabled=false;btn.textContent=label;},6000);
+    location.href=SHOP+'/cart/'+lines.join(',')+(qs.length?'?'+qs.join('&'):'');
   }
-  function change(k, d){ Q[k] = Math.max(0, Math.min(MAX, Q[k] + d)); picked = true; tally('add'); render(); }
-  Array.prototype.forEach.call(document.querySelectorAll('[data-plus]'), function(b){ b.addEventListener('click', function(){ change(b.getAttribute('data-plus'), 1); }); });
-  Array.prototype.forEach.call(document.querySelectorAll('[data-minus]'), function(b){ b.addEventListener('click', function(){ change(b.getAttribute('data-minus'), -1); }); });
-  Array.prototype.forEach.call(document.querySelectorAll('[data-buy]'), function(b){ b.addEventListener('click', function(){ buy(b); }); });
-  var box = document.getElementById('box');
-  function goBox(e){ if (e) e.preventDefault(); box.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'}); }
-  Array.prototype.forEach.call(document.querySelectorAll('[data-go]'), function(a){ a.addEventListener('click', goBox); });
-  document.getElementById('dockBtn').addEventListener('click', function(){ if (picked) buy(this); else goBox(); });
-  code(); tags(); render(); tally('view');
-  try {
-    if ('IntersectionObserver' in window){
-      var io = new IntersectionObserver(function(en){ if (en[0].isIntersecting){ picked = true; render(); tally('saw_buy_box'); meta('ViewContent', {content_type:'product', value:PRICE, currency:'USD'}); io.disconnect(); } }, {threshold:.3});
-      io.observe(box);
-      var rv = new IntersectionObserver(function(en){ en.forEach(function(x){ if (x.isIntersecting){ x.target.classList.add('in'); rv.unobserve(x.target); } }); }, {threshold:.15});
-      Array.prototype.forEach.call(document.querySelectorAll('.rv'), function(el){ rv.observe(el); });
-    } else Array.prototype.forEach.call(document.querySelectorAll('.rv'), function(el){ el.classList.add('in'); });
-  } catch(e){ Array.prototype.forEach.call(document.querySelectorAll('.rv'), function(el){ el.classList.add('in'); }); }
+  function showImg(k){ Array.prototype.forEach.call(document.querySelectorAll('[data-simg]'),function(i){ i.classList.toggle('on', i.getAttribute('data-simg')===k); }); }
+  function change(k,d){ Q[k]=Math.max(0,Math.min(MAX,Q[k]+d)); touched=true; showImg(k); tally('add'); render(); }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-plus]'),function(b){ b.addEventListener('click',function(){ change(b.getAttribute('data-plus'),1); }); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-minus]'),function(b){ b.addEventListener('click',function(){ change(b.getAttribute('data-minus'),-1); }); });
+  $('buy').addEventListener('click',function(){ buy(this); });
+  $('dockBtn').addEventListener('click',function(){ if(this.dataset.mode==='buy') buy(this); else goShop(); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-go]'),function(a){ a.addEventListener('click',goShop); });
+  // hero video: poster first, video after load
+  window.addEventListener('load',function(){ var src=window.__heroVideo; if(!src||reduce) return; var v=document.createElement('video'); v.muted=true; v.loop=true; v.playsInline=true; v.setAttribute('playsinline',''); v.setAttribute('muted',''); v.preload='auto'; v.src=src; v.style.objectPosition=document.getElementById('hpic').style.objectPosition;
+    v.addEventListener('canplay',function(){ v.play().then(function(){ v.classList.add('on'); }).catch(function(){}); },{once:true}); $('hmedia').appendChild(v); });
+  // can stage: tap to change flavor, slow cycle while in view
+  var cs=$('canstage'); if(cs){ var imgs=cs.querySelectorAll('img'), ci=0, timer=null;
+    function next(){ imgs[ci].classList.remove('on'); ci=(ci+1)%imgs.length; imgs[ci].classList.add('on'); }
+    cs.addEventListener('click',next); cs.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); next(); } });
+    if('IntersectionObserver' in window && !reduce){ new IntersectionObserver(function(en){ if(en[0].isIntersecting){ if(!timer) timer=setInterval(next,2200);} else { clearInterval(timer); timer=null; } },{threshold:.4}).observe(cs); } }
+  // count-up
+  function countUp(el){ var to=parseFloat(el.getAttribute('data-count')), suf=el.getAttribute('data-suf'), dec=(String(to).split('.')[1]||'').length, t0=null;
+    if(reduce){ return; } function f(ts){ if(!t0)t0=ts; var p=Math.min(1,(ts-t0)/900), e=1-Math.pow(1-p,3); el.textContent=(to*e).toFixed(dec)+suf; if(p<1) requestAnimationFrame(f); } requestAnimationFrame(f); }
+  render(); tally('view'); tags();
+  try{ if('IntersectionObserver' in window){
+      var rv=new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('in'); rv.unobserve(x.target); var n=x.target.querySelector('[data-count]'); if(n) countUp(n); } }); },{threshold:.5});
+      Array.prototype.forEach.call(document.querySelectorAll('.rv, #fan'),function(el){ rv.observe(el); });
+      new IntersectionObserver(function(en){ inShop=en[0].isIntersecting; if(inShop && !shopSeen){ shopSeen=true; tally('saw_buy_box'); meta('ViewContent',{content_type:'product',value:PRICE,currency:'USD'}); } dock(); },{threshold:.15}).observe($('shop'));
+      new IntersectionObserver(function(en){ sumVisible=en[0].isIntersecting; dock(); },{threshold:.4}).observe($('buy'));
+    } else { Array.prototype.forEach.call(document.querySelectorAll('.rv, #fan'),function(el){ el.classList.add('in'); }); }
+  }catch(e){ Array.prototype.forEach.call(document.querySelectorAll('.rv, #fan'),function(el){ el.classList.add('in'); }); }
 })();
 </script>
 </body>

@@ -32,6 +32,8 @@ export function trackingAllowed(req) {
   const cf = req.cf || {};
   if (cf.country === "US" && cf.regionCode === "WA") return false;
   if (req.headers.get("Sec-GPC") === "1") return false;
+  // "Your privacy choices" (17 Dec 2026): the opt-out button on /legal.html#choices sets spry_optout=1 for a year.
+  if (/(?:^|;\s*)spry_optout=1(?:;|$)/.test(req.headers.get("Cookie") || "")) return false;
   return true;
 }
 export function trackingSnippet(path) {

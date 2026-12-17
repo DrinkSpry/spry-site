@@ -249,6 +249,7 @@ footer a{text-decoration:none}
   document.getElementById('buy').addEventListener('click', function(){
     var n = boxes(), qs = [], t = tags(), oc = offerCode();
     try { if (typeof window.oaiq === 'function') window.oaiq('measure', 'items_added', {type:'contents', amount:4788 * n, currency:'USD', contents:[{id:VAR, name:NAME, content_type:'product', quantity:n, amount:4788, currency:'USD'}]}); } catch(e){}
+    try { if (typeof window.fbq === 'function') window.fbq('track', 'AddToCart', {content_ids:[VAR], content_name:NAME, content_type:'product', value:PRICE * n, currency:'USD', num_items:n}, {eventID:'atc-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8)}); } catch(e){}
     for (var k in t) qs.push(encodeURIComponent('attributes[' + k + ']') + '=' + encodeURIComponent(t[k]));
     if (oc) qs.push('discount=' + encodeURIComponent(oc));
     this.disabled = true; this.textContent = 'Opening checkout';

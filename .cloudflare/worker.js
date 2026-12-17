@@ -21,6 +21,34 @@ const ALLOWED = {
   "can-feedback": ["rid", "step", "flavor", "overall", "buy", "sweet", "after", "replace", "freq", "where", "where_name", "email", "source", "news", "t"],
   "store-order": ["store", "buyer", "email", "phone", "city", "state", "mango", "blood", "yuzu", "berry", "mixed", "day", "notes", "source"], // /stores: a store asks for cases; the team replies by email
 };
+// Meta pixel (17 Dec 2026, Meta ads test, HQ D-2026-430): the "Spry website" dataset in the Drink Spry business portfolio.
+// The Worker adds the pixel to the head of every HTML page it serves, except for visitors Cloudflare places in Washington
+// (My Health My Data Act) and browsers that send Global Privacy Control (Sec-GPC: 1). Pages call window.fbq only if it
+// exists, so those visitors send Meta nothing. Checkout and order events come from the Facebook & Instagram app on Shopify.
+const META_PIXEL = "29789285440666557";
+const CLARITY_ID = ""; // Microsoft Clarity project id; empty keeps Clarity off. Same visitors as the Meta pixel.
+export function trackingAllowed(req) {
+  const cf = req.cf || {};
+  if (cf.country === "US" && cf.regionCode === "WA") return false;
+  if (req.headers.get("Sec-GPC") === "1") return false;
+  return true;
+}
+export function trackingSnippet(path) {
+  const m = /^\/products\/([a-z-]+?)(?:\.html)?\/?$/.exec(path);
+  const view = m ? `fbq('track','ViewContent',{content_type:'product',content_name:${JSON.stringify(m[1])},value:47.88,currency:'USD'});` : "";
+  let out = "<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};"
+    + "if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;"
+    + "s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');"
+    + `fbq('init','${META_PIXEL}');fbq('track','PageView');${view}</script>`;
+  if (CLARITY_ID) out += `<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","${CLARITY_ID}");</script>`;
+  return out;
+}
+async function page(req, env) {
+  const res = await env.ASSETS.fetch(req);
+  if (res.status !== 200 || !(res.headers.get("content-type") || "").includes("text/html") || !trackingAllowed(req)) return res;
+  const snippet = trackingSnippet(new URL(req.url).pathname);
+  return new HTMLRewriter().on("head", { element(el) { el.append(snippet, { html: true }); } }).transform(res);
+}
 const LOOPS = "https://app.loops.so/api/v1";
 const ORIGIN = "https://drinkspry.com";
 const SIGNUP = "email-signup"; // the form name sign-ups are stored under
@@ -208,6 +236,7 @@ export default {
       }
       return new Response("ok", { status: 200 });
     }
+    if (req.method === "GET") return page(req, env); // HTML pages get the Meta pixel (see trackingAllowed)
     return env.ASSETS.fetch(req);
   },
 

@@ -2118,6 +2118,7 @@ var FUN_LP = (function(){ try { return (location.pathname || '/').replace(/[\u00
 function tally(ev){
   try {
     if (FUN_SEEN[ev]) return; FUN_SEEN[ev] = 1;
+    if (ev === 'saw_buy_box') metaTrack('ViewContent');
     var t = srcTags(), b = new URLSearchParams();
     b.append('form-name', 'funnel'); b.append('ev', ev); b.append('vid', FUN_ID);
     b.append('src', t.utm_source || ''); b.append('med', t.utm_medium || ''); b.append('camp', t.utm_campaign || '');
@@ -2131,7 +2132,18 @@ function tally(ev){
 }
 function tallyWhenSeen(sel, ev){ try { var el = document.querySelector(sel); if (!el || !('IntersectionObserver' in window)) return; var io = new IntersectionObserver(function(en){ if (en[0].isIntersecting){ tally(ev); io.disconnect(); } }, {threshold:.25}); io.observe(el); } catch(e){} }
 function boxes(){ var n = 0; for (var k in cart.lines) n += cart.lines[k]; return n; }
-function addBox(f, n){ cart.lines[f] = (cart.lines[f] || 0) + (n || 1); renderCart(); bump(); adMeasure('items_added', f, n || 1); tally('add'); }
+function addBox(f, n){ cart.lines[f] = (cart.lines[f] || 0) + (n || 1); renderCart(); bump(); adMeasure('items_added', f, n || 1); metaTrack('AddToCart', f, n || 1); tally('add'); }
+// Meta ads measurement (17 Dec 2026): the Worker adds Meta's pixel to the page head, except for visitors in Washington and
+// browsers that send Global Privacy Control; then window.fbq does not exist and nothing is sent.
+function metaTrack(ev, f, n){
+  try {
+    if (typeof window.fbq !== 'function') return;
+    var each = cart.sub ? PLANS[cart.sub].each : PRICE, d = {content_type:'product', currency:'USD'};
+    if (f && VAR[f]){ d.content_ids = [VAR[f]]; d.content_name = f === 'mixed' ? 'The Mixed Box' : FL[f].name; d.num_items = n; d.value = Math.round(each * n * 100) / 100; }
+    else d.value = each;
+    window.fbq('track', ev, d, {eventID: ev.slice(0, 3).toLowerCase() + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8)});
+  } catch(e){}
+}
 // ChatGPT ads measurement (OpenAI pixel, loaded in <head>): boxes added to the cart, amounts in cents.
 // Never allowed to get in the way of the cart.
 function adMeasure(ev, f, n){

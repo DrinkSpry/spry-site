@@ -56,12 +56,14 @@ async function page(req, env) {
 }
 // Ad landing pages (17 Dec 2026, Meta ads test): /try and /reasons answer 404 until LANDING_LIVE is true, except for a
 // browser that opened one with ?preview=PREVIEW_KEY (it gets a 14-day cookie). Flip LANDING_LIVE on the founder's yes.
+// 18 Dec 2026: /try is live (founder in chat: "let's launch now!", Meta test D-2026-434); /reasons stays gated.
 const LANDING_LIVE = false;
 const LANDING = ["/try", "/reasons"];
+const LANDING_OPEN = ["/try"];
 const PREVIEW_KEY = "sunday20";
 async function landing(req, env, u) {
   const base = u.pathname.replace(/\.html$/, "").replace(/\/$/, "");
-  if (LANDING_LIVE || !LANDING.includes(base)) return null;
+  if (LANDING_LIVE || LANDING_OPEN.includes(base) || !LANDING.includes(base)) return null;
   const fresh = u.searchParams.get("preview") === PREVIEW_KEY;
   if (!fresh && !/(?:^|;\s*)spry_preview=1(?:;|$)/.test(req.headers.get("cookie") || "")) return new Response("Not found", { status: 404, headers: { "content-type": "text/plain" } });
   const res = await page(req, env);

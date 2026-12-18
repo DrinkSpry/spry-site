@@ -229,6 +229,11 @@ export default {
       u.hostname = "drinkspry.com";
       return Response.redirect(u.toString(), 301);
     }
+    // Wholesale (18 Dec 2026): the old rep-only /stores page now points to the public /wholesale page (orders on Faire).
+    if ((req.method === "GET" || req.method === "HEAD") && /^\/stores(?:\.html)?\/?$/.test(u.pathname)) {
+      u.pathname = "/wholesale";
+      return Response.redirect(u.toString(), 301);
+    }
     if (req.method === "POST" && u.pathname === "/hooks/shopify") return handleShopifyWebhook(req, env, ctx); // bridge (2 of 3)
     if (req.method === "POST" && u.pathname === "/signup") {
       try { return await signup(req, env, ctx); } catch (e) { return new Response("error", { status: 500 }); }

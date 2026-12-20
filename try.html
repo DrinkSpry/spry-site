@@ -214,7 +214,7 @@ footer p+p{margin-top:8px}
     <div class="hcopy">
       <h1 id="h1">14% more leg strength. 2x faster recovery.</h1>
       <p class="sub" id="hsub">Against placebo, in double-blind studies of the peptide in every can of Spry.</p>
-      <div class="hcta"><a class="btn deep" href="#shop" data-go><span class="deal">Get my first box, half off</span><span class="nodeal">Choose my flavors</span></a><span class="pl"><span class="deal">$23.94 <s>$47.88</s> &middot; 12 cans</span><span class="nodeal">$47.88 &middot; 12 cans</span></span></div>
+      <div class="hcta" id="hcta"><a class="btn deep" href="#shop" data-go><span class="deal">Get my first box, half off</span><span class="nodeal">Choose my flavors</span></a><span class="pl"><span class="deal">$23.94 <s>$47.88</s> &middot; 12 cans</span><span class="nodeal">$47.88 &middot; 12 cans</span></span></div>
     </div>
     <div class="hmedia" id="hmedia"><img id="hpic" src="/assets/v3/set/mango-film.webp" alt="A can of Spry" fetchpriority="high" style="object-position:50% 30%"></div>
   </div>
@@ -334,7 +334,7 @@ document.querySelector('meta[name=theme-color]').setAttribute('content',a.band);
   function money(x){ return '$'+x.toFixed(2); }
   function total(){ var n=boxes(), c=code(); return {n:n, full:PRICE*n, pay:PRICE*n-(c&&n?OFF:0), c:c}; }
   var $=function(id){return document.getElementById(id);};
-  var touched=false, shopSeen=false, sumVisible=false, inShop=false;
+  var touched=false, shopSeen=false, sumVisible=false, inShop=false, heroVis=false;
   function render(){
     var t=total();
     ORDER.forEach(function(k){ $('q-'+k).textContent=Q[k]; var r=document.querySelector('[data-row="'+k+'"]'); r.classList.toggle('on',Q[k]>0);
@@ -348,7 +348,7 @@ document.querySelector('meta[name=theme-color]').setAttribute('content',a.band);
   }
   function dock(){
     var d=$('dock'), t=total(), btn=$('dockBtn'), l=$('dockL');
-    d.classList.toggle('away', sumVisible);
+    d.classList.toggle('away', sumVisible || heroVis);
     if(shopSeen && !inShop && t.n && touched){ l.innerHTML='<b>'+money(t.pay)+'</b> <s style="text-decoration:none">'+t.n+(t.n>1?' boxes':' box')+'</s>'; btn.textContent='Checkout'; btn.dataset.mode='buy'; }
     else if(btn.dataset.mode==='buy' && !t.n){ btn.textContent='Choose flavors'; btn.dataset.mode='go'; }
     else if(btn.dataset.mode!=='buy'){ btn.textContent='Choose flavors'; btn.dataset.mode='go'; }
@@ -389,6 +389,7 @@ document.querySelector('meta[name=theme-color]').setAttribute('content',a.band);
       Array.prototype.forEach.call(document.querySelectorAll('.rv, #fan'),function(el){ rv.observe(el); });
       new IntersectionObserver(function(en){ inShop=en[0].isIntersecting; if(inShop && !shopSeen){ shopSeen=true; tally('saw_buy_box'); meta('ViewContent',{content_type:'product',value:PRICE,currency:'USD'}); } dock(); },{threshold:.15}).observe($('shop'));
       new IntersectionObserver(function(en){ sumVisible=en[0].isIntersecting; dock(); },{threshold:.4}).observe($('buy'));
+      if(window.matchMedia('(max-width:899px)').matches){ heroVis=true; new IntersectionObserver(function(en){ heroVis=en[0].isIntersecting; dock(); },{rootMargin:'0px 0px -55% 0px'}).observe($('hcta')); }
     } else { Array.prototype.forEach.call(document.querySelectorAll('.rv, #fan'),function(el){ el.classList.add('in'); }); }
   }catch(e){ Array.prototype.forEach.call(document.querySelectorAll('.rv, #fan'),function(el){ el.classList.add('in'); }); }
 })();

@@ -48,7 +48,9 @@ h2{font-size:34px}
 .hcopy{padding:14px 20px 22px}
 .hero h1{font-size:40px}
 .hero .sub{margin-top:14px;font-size:19px;font-weight:600;line-height:1.35;max-width:32ch}
-.hcta{display:none}
+.hcta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:20px}
+.hcta .pl{font-weight:700;font-size:15px}
+.hcta .pl s{opacity:.7;margin-left:4px}
 .hoffer{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:rgba(255,255,255,.88);color:#0B2E2F;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700}
 .hoffer s{font-weight:600;opacity:.6}
 .hmedia{position:relative;height:400px;margin:0 -20px;border-radius:28px 28px 0 0;overflow:hidden;background:rgba(0,0,0,.08)}
@@ -163,8 +165,6 @@ footer p+p{margin-top:8px}
 .dock .btn{height:48px;padding:0 22px;font-size:16px}
 /* motion */
 @media (prefers-reduced-motion:no-preference){
- .js .rv{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}
- .js .rv.in{opacity:1;transform:none}
  .js .fan img{transition:transform .6s cubic-bezier(.16,1,.3,1),opacity .6s ease;opacity:0}
  .js .fan.in img{opacity:1}
  .js .fan:not(.in) img{transform:translateY(24px)}
@@ -214,7 +214,6 @@ footer p+p{margin-top:8px}
     <div class="hcopy">
       <h1 id="h1">14% more leg strength. 2x faster recovery.</h1>
       <p class="sub" id="hsub">Against placebo, in double-blind studies of the peptide in every can of Spry.</p>
-      <div class="hoffer deal">First box $23.94 <s>$47.88</s> &middot; under $2 a can</div>
       <div class="hcta"><a class="btn deep" href="#shop" data-go><span class="deal">Get my first box, half off</span><span class="nodeal">Choose my flavors</span></a><span class="pl"><span class="deal">$23.94 <s>$47.88</s> &middot; 12 cans</span><span class="nodeal">$47.88 &middot; 12 cans</span></span></div>
     </div>
     <div class="hmedia" id="hmedia"><img id="hpic" src="/assets/v3/set/mango-film.webp" alt="A can of Spry" fetchpriority="high" style="object-position:50% 30%"></div>
@@ -386,7 +385,7 @@ document.querySelector('meta[name=theme-color]').setAttribute('content',a.band);
     if(reduce){ return; } function f(ts){ if(!t0)t0=ts; var p=Math.min(1,(ts-t0)/900), e=1-Math.pow(1-p,3); el.textContent=(to*e).toFixed(dec)+suf; if(p<1) requestAnimationFrame(f); } requestAnimationFrame(f); }
   render(); tally('view'); tags();
   try{ if('IntersectionObserver' in window){
-      var rv=new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('in'); rv.unobserve(x.target); var n=x.target.querySelector('[data-count]'); if(n) countUp(n); } }); },{threshold:.5});
+      var rv=new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('in'); rv.unobserve(x.target); } }); },{threshold:.5});
       Array.prototype.forEach.call(document.querySelectorAll('.rv, #fan'),function(el){ rv.observe(el); });
       new IntersectionObserver(function(en){ inShop=en[0].isIntersecting; if(inShop && !shopSeen){ shopSeen=true; tally('saw_buy_box'); meta('ViewContent',{content_type:'product',value:PRICE,currency:'USD'}); } dock(); },{threshold:.15}).observe($('shop'));
       new IntersectionObserver(function(en){ sumVisible=en[0].isIntersecting; dock(); },{threshold:.4}).observe($('buy'));

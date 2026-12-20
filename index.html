@@ -114,8 +114,9 @@ p{margin:0}
 .nav-actions{display:flex;align-items:center;gap:8px}
 .buy-btn{border:0;border-radius:999px;padding:11px 18px;background:var(--mango-1);color:var(--ink);font-weight:800;font-size:15px;transition:transform .25s var(--ease),background .25s}
 .buy-btn:hover{background:#FBC27A;transform:translateY(-1px)}
-.cart-btn{display:inline-flex;align-items:center;gap:10px;border:0;background:var(--ink);color:var(--paper);border-radius:999px;padding:11px 12px 11px 18px;font-weight:800;font-size:15px}
-.cart-btn .n{min-width:26px;height:26px;border-radius:999px;background:var(--mango-1);color:var(--ink);display:grid;place-items:center;font-size:13px;font-family:var(--mono);transition:transform .4s var(--ease)}
+.cart-btn{display:inline-flex;align-items:center;gap:8px;border:0;background:transparent;color:var(--ink);border-radius:999px;padding:11px 12px;font-weight:700;font-size:15px}
+.cart-btn:hover{background:rgba(0,79,81,.07)}
+.cart-btn .n{min-width:24px;height:24px;border-radius:999px;background:rgba(0,79,81,.1);color:var(--ink);display:grid;place-items:center;font-size:13px;font-family:var(--mono);transition:transform .4s var(--ease)}
 .cart-btn .n.bump{animation:bump .6s var(--ease)}
 @keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.45) rotate(-8deg)}100%{transform:scale(1)}}
 
@@ -131,7 +132,10 @@ p{margin:0}
 .offer-line{margin-top:16px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--ink-2)}
 .offer-line .ico{font-size:18px}
 /* first screen (funnel fix a, 16 Dec 2026): the first-box offer sits under the buy button; a visitor who already holds a code sees the half-price line instead */
-.hero-offer{margin-top:8px}
+.hero .ctas{align-items:center}
+.hero-flavors{color:var(--ink);font-weight:700;font-size:16px;text-decoration:underline;text-underline-offset:4px;padding:0 12px}
+.hero-flavors:hover{color:var(--ink-2)}
+.hero-offer{margin-top:16px;font-weight:700;font-size:16px;color:var(--ink)}
 .hero-offer a{color:var(--ink);font-weight:800;text-underline-offset:4px}
 .hero-offer[hidden]{display:none}
 .hero .deal{max-width:44ch;margin-top:14px;text-align:left}
@@ -510,11 +514,11 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
   body{padding-bottom:84px}
   .hero{padding-top:108px;padding-bottom:40px}
   .hero h1{font-size:clamp(44px,12.4vw,68px)}
-  .hero .btn-ghost{display:none}
+  .hero .btn-ghost,.hero .hero-flavors{display:none}
   .hero .hero-sub{margin-top:16px;font-size:16.5px}
   .hero .ctas{margin-top:20px}
   .offer-line{font-size:13.5px;order:3}
-  .hero-offer{margin-top:-10px}
+  .hero-offer{order:3;margin-top:-4px;font-size:15px}
   .hero .deal{order:3;max-width:none;margin-top:-4px;padding:10px 14px;font-size:14px}
   .vials figure{aspect-ratio:4/3}
   .faq-side{position:static}
@@ -557,7 +561,7 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
   body{font-size:16px}
   .bar{font-size:11px;letter-spacing:.05em}
   .nav{padding-left:16px}
-  .cart-btn{padding:9px 9px 9px 14px}
+  .cart-btn{padding:9px 10px}
   .hero .ctas .btn{flex:1;justify-content:center}
   .chip{font-size:13px}
   .claim{padding:14px 20px}
@@ -1435,10 +1439,10 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
       <p class="hero-sub">Lightly sparkling, with electrolytes and PeptiStrong&trade;, a plant-derived peptide clinically studied to support strength and recovery after training.</p>
       <div class="ctas">
         <button type="button" class="btn btn-ink" id="heroBuy">Buy the Mixed Box <span class="cta-price">$47.88</span></button>
-        <a class="btn btn-ghost" href="#flavors">Meet the flavors</a>
+        <a class="hero-flavors" href="#flavors">Meet the flavors</a>
       </div>
+      <p class="hero-offer" id="heroOffer" data-offer-only>Half price on your first box. <a href="#signup">Get the code</a></p>
       <p class="offer-line"><svg class="ico"><use href="#i-truck"/></svg>12 cans, three of each flavor. Two boxes ship free.</p>
-      <p class="offer-line hero-offer" id="heroOffer" data-offer-only><svg class="ico"><use href="#i-sparkle"/></svg><a href="#signup">Half price on your first box.</a></p>
       <p class="deal" id="heroDeal" hidden></p>
       <div class="chips" role="group" aria-label="Preview a flavor">
         <button class="chip" data-f="mango" aria-pressed="true" style="--a:#F9B25C;--b:#F68512"><i></i>Mango Passionfruit</button>

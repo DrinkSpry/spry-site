@@ -15,10 +15,11 @@ const ALLOWED = {
   // anonymous step counts from the home page (audit fix 05, 2 Dec 2026); ab = the intro test's arm, a, b or x (16 Dec 2026);
   // ref = a class for where an untagged visit came from (search, instagram, chatgpt, direct ...), never an address, and
   // lp = the path of the page, without its query string (16 Dec 2026)
-  "funnel": ["ev", "vid", "src", "med", "camp", "ref", "lp", "vw", "ab"],
+  // t (23 Dec 2026): the venue tag of a tasting's table card, so close_seen, close_buy and close_mail tie to a tasting
+  "funnel": ["ev", "vid", "src", "med", "camp", "ref", "lp", "vw", "ab", "t"],
   "gym-sampling": ["gym", "email", "news"],
   // t (16 Dec 2026): the venue tag a tasting's table card carries (?t=sweat-yoga), so answers tie to a tasting.
-  "can-feedback": ["rid", "step", "flavor", "overall", "buy", "sweet", "after", "replace", "freq", "where", "where_name", "email", "source", "news", "t"],
+  "can-feedback": ["rid", "step", "flavor", "overall", "buy", "sweet", "after", "replace", "freq", "where", "where_name", "email", "source", "news", "t", "code"], // code (23 Dec 2026): the first-box code this browser held, so a can scan ties to a venue
   "store-order": ["store", "buyer", "email", "phone", "city", "state", "mango", "blood", "yuzu", "berry", "mixed", "day", "notes", "source"], // /stores: a store asks for cases; the team replies by email
 };
 // Meta pixel (17 Dec 2026, Meta ads test, HQ D-2026-430): the "Spry website" dataset in the Drink Spry business portfolio.
@@ -85,7 +86,8 @@ const SOURCES = { // form name -> [Loops "source", Loops "signupSource"]
 // code not listed still gets its email, with "at the tasting". Keep in step with VENUE_AT in index.html.
 const VENUE_CODE = /^[A-Z]{3,14}50$/;
 const VENUE_AT = { MIGHTY50: "at Mighty Pilates", RENEW50: "at Renew", RUN50: "at Run With Us", RUNWITHUS50: "at Run With Us",
-  SWEAT50: "at Sweat Yoga", LOSFELIZ50: "with the Los Feliz Running Club", KLPM50: "at the open house" };
+  SWEAT50: "at Sweat Yoga", LOSFELIZ50: "with the Los Feliz Running Club", KLPM50: "at the open house",
+  LOVESTREET50: "at Love Street", LAGREEOLOGY50: "at Lagreeology", LEGGERS50: "with the L.A. Leggers" };
 const UTM = { utm_source: "utmSource", utm_medium: "utmMedium", utm_campaign: "utmCampaign", utm_content: "utmContent", utm_term: "utmTerm" };
 const MIN_FILL_MS = 1500;  // a person cannot load the page and send the form faster than this
 const HOURLY_CAP = 60;     // more sign-ups than this in an hour are stored but held back from Loops until a person looks

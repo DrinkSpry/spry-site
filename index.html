@@ -435,6 +435,20 @@ p{margin:0}
 .gc-form input[type=email]{width:100%;border:0;border-radius:14px;padding:14px 16px;font:inherit;font-size:16px;background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
 .gc-form input[type=email]::placeholder{color:#5F8584}
 .gc-form .help{font-size:13px;color:var(--ink-soft);margin-top:6px}
+/* tasting close (23 Dec 2026): shown in the survey after the first three taps when the guest liked the drink */
+.gc-close{background:var(--card);border-radius:20px;padding:18px;display:grid;gap:12px;box-shadow:inset 0 0 0 1.5px var(--line);outline:0}
+.gc-close[hidden],.gc-close [hidden]{display:none}
+.gc-close > div{display:grid;gap:12px}
+.gc-close h3{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:-.025em;line-height:1.05;margin:0}
+.gotcan .gc-close p{margin:0;font-size:16px;font-weight:600;max-width:none}
+.gotcan .gc-close .gc-desk{font-weight:800}
+.gc-close .btn{justify-content:center;width:100%}
+.gc-close .gc-later{border:0;background:none;padding:6px 0;font:inherit;font-weight:800;font-size:15px;color:var(--ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer;justify-self:center}
+.gotcan .gc-close .gc-fine{font-size:13px;line-height:1.45;color:var(--ink-soft);font-weight:600}
+.gc-close .gc-fine a{font-weight:700;text-underline-offset:3px}
+.gotcan .gc-close .gc-msg{font-size:14.5px;font-weight:700}
+.gc-close .gc-msg:empty{display:none}
+.gc-close .gc-code{display:inline-flex;justify-self:start;padding:10px 16px;border-radius:14px;background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--line);font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:20px;letter-spacing:.06em}
 
 /* ---------- footer ---------- */
 footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110px) 40px;border-radius:50% 50% 0 0 / var(--dome) var(--dome) 0 0}
@@ -1815,6 +1829,29 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
         <fieldset><legend>Would you buy it at $3.99 a can?</legend>
           <div class="seg" data-q="buy"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">Maybe</button><button type="button" aria-pressed="false">No</button></div>
         </fieldset>
+        <!-- Tasting close (23 Dec 2026): what a guest who liked it can do next, shown after the first three taps. -->
+        <div class="gc-close" id="gcClose" hidden tabindex="-1" role="status">
+          <h3>Glad you liked it.</h3>
+          <p class="gc-desk" id="gcCloseDesk" hidden>Cold cans are at the front desk today. Grab one on your way out.</p>
+          <div id="gcCloseBuy" hidden>
+            <p>Want it at home? Your first 12-pack is half price: $23.94 instead of $47.88, plus shipping. Your code <b data-close-code>FIRSTBOX</b> is already on.</p>
+            <button class="btn btn-ink" type="button" id="gcCloseGo">Get my half-price box <svg class="ico"><use href="#i-arrow-right"/></svg></button>
+            <button class="gc-later" type="button" id="gcCloseLater">Not now. Email me the code</button>
+          </div>
+          <div id="gcCloseMail" hidden>
+            <p>Want it at home? Your first 12-pack is half price. Leave your email and I'll send you the code.</p>
+            <input type="email" id="gcCloseEmail" placeholder="you@example.com" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" aria-label="Email" aria-describedby="gcCloseMsg gcCloseFine">
+            <button class="btn btn-ink" type="button" id="gcCloseSend">Email me my code <svg class="ico"><use href="#i-arrow-right"/></svg></button>
+            <p class="gc-msg" id="gcCloseMsg" role="alert"></p>
+            <p class="gc-fine" id="gcCloseFine">$23.94 off one 12-pack, one per customer, on a one-time box or your first subscription delivery. Ends January 31, 2027. By signing up you agree to get news and marketing emails from Spry. Unsubscribe any time. <a href="/legal.html#privacy" target="_blank" rel="noopener">Privacy policy</a></p>
+          </div>
+          <div id="gcCloseDone" hidden>
+            <p><b>Sent. It's on its way to your inbox.</b></p>
+            <span class="gc-code" data-su-code>FIRSTBOX</span>
+            <p>Check out on this phone and the code goes on by itself.</p>
+            <button class="btn btn-ink" type="button" id="gcCloseGo2">Get my half-price box <svg class="ico"><use href="#i-arrow-right"/></svg></button>
+          </div>
+        </div>
                 <div class="more" id="gcMore" hidden>
           <p class="more-h">Two more? It helps us tune the next batch.</p>
           <fieldset><legend>Sweetness</legend>
@@ -2262,13 +2299,17 @@ function okCode(c){ return OFFER.codes.indexOf(c) >= 0 || OFFER.venue.test(c); }
 // the venue code (Loops transactional "Event card: your half-price code"). VENUE_AT words the greeting; a venue not
 // listed gets a plain "Thanks for trying Spry." The same list is in .cloudflare/worker.js for the email.
 var VENUE_AT = { MIGHTY50:'at Mighty Pilates', RENEW50:'at Renew', RUN50:'at Run With Us', RUNWITHUS50:'at Run With Us',
-  SWEAT50:'at Sweat Yoga', LOSFELIZ50:'with the Los Feliz Running Club', KLPM50:'at the open house' };
+  SWEAT50:'at Sweat Yoga', LOSFELIZ50:'with the Los Feliz Running Club', KLPM50:'at the open house',
+  LOVESTREET50:'at Love Street', LAGREEOLOGY50:'at Lagreeology', LEGGERS50:'with the L.A. Leggers' };
+// A gift-bag card is scanned before the can is opened, so its pop-up greets instead of thanking (23 Dec 2026).
+var VENUE_HI = { LEGGERS50:'A thank-you from Spry to the L.A. Leggers mentors.' };
 function evScan(){ try { return (new URLSearchParams(location.search).get('utm_medium') || '').toLowerCase() === 'event'; } catch(e){ return false; } }
 window.spryOfferCode = function(){ return offerCode(); };
 window.spryEvent = {
   scan: evScan,
   code: function(){ var c = offerCode(); return c && c !== OFFER.code ? c : ''; },
-  at: function(c){ return Object.prototype.hasOwnProperty.call(VENUE_AT, c) ? VENUE_AT[c] : ''; }
+  at: function(c){ return Object.prototype.hasOwnProperty.call(VENUE_AT, c) ? VENUE_AT[c] : ''; },
+  hi: function(c){ return Object.prototype.hasOwnProperty.call(VENUE_HI, c) ? VENUE_HI[c] : ''; }
 };
 function offerCode(){
   if (Date.now() > OFFER.ends) return '';
@@ -2363,12 +2404,15 @@ function tally(ev){
     b.append('src', t.utm_source || ''); b.append('med', t.utm_medium || ''); b.append('camp', t.utm_campaign || '');
     if (!(t.utm_source || t.utm_medium || t.utm_campaign)) b.append('ref', FUN_REF);
     b.append('lp', FUN_LP);
+    var tt = tasteTag(); if (tt) b.append('t', tt);   // the tasting a table card belongs to (23 Dec 2026), so steps tie to a tasting
     b.append('vw', window.innerWidth < 760 ? 'phone' : 'desktop');
     b.append('ab', FUN_ARM);
     if (navigator.sendBeacon) navigator.sendBeacon('/', b);
     else fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:b.toString(), keepalive:true}).catch(function(){});
   } catch(e){}
 }
+// The venue tag a tasting's table card carries (?t=love-street): letters, digits and hyphens only, 40 characters at most.
+function tasteTag(){ try { return (new URLSearchParams(location.search).get('t') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40); } catch(e){ return ''; } }
 function tallyWhenSeen(sel, ev){ try { var el = document.querySelector(sel); if (!el || !('IntersectionObserver' in window)) return; var io = new IntersectionObserver(function(en){ if (en[0].isIntersecting){ tally(ev); io.disconnect(); } }, {threshold:.25}); io.observe(el); } catch(e){} }
 function boxes(){ var n = 0; for (var k in cart.lines) n += cart.lines[k]; return n; }
 function addBox(f, n){ cart.lines[f] = (cart.lines[f] || 0) + (n || 1); renderCart(); bump(); adMeasure('items_added', f, n || 1); metaTrack('AddToCart', f, n || 1); tally('add'); }
@@ -2720,13 +2764,62 @@ function initGotCan(){
   var step = 1, rid = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   // Tasting cards (16 Dec 2026): the table card at a tasting lands on ?t=<venue>, for example ?t=sweat-yoga. The tag is
   // sent with every answer (field t), so answers tie to a tasting. Letters, digits and hyphens only, 40 characters at most.
-  var tag = '';
-  try { tag = (new URLSearchParams(location.search).get('t') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40); } catch(e){}
+  var tag = tasteTag();
   window.spryTaste = tag;   // read by the pop-up script: on a table card arrival the survey comes first
+  // Tasting close (23 Dec 2026). After the first three taps a guest who liked the drink sees what to do next, inside
+  // the survey. With a first-box code on this browser (a venue's code from the card's link, or FIRSTBOX after a
+  // sign-up) the half-price box comes first, one tap from the cart, with "email me the code" as the way out. Without
+  // one, the email comes first and the sign-up gives the code, as everywhere else on the site. A table card whose link
+  // carries d=1 (the venue sells cold cans at its desk that day) adds that line on top. Nothing shows after "Not for
+  // me" or once the offer has ended. Steps are counted as close_seen, close_buy and close_mail.
+  function closeCode(){ try { return offerCode() || ''; } catch(e){ return ''; } }
+  // A table card printed without ?code= still gets its venue's code, from the tag (cards built before 23 Dec 2026).
+  var TAG_CODE = [[/^love-?street/, 'LOVESTREET50'], [/^lagreeology/, 'LAGREEOLOGY50']];
+  if (tag && !closeCode() && Date.now() <= OFFER.ends){
+    TAG_CODE.forEach(function(m){
+      if (!m[0].test(tag)) return;
+      try { localStorage.setItem(OFFER.key, JSON.stringify({c:m[1], t:Date.now()})); if (typeof window.spryDealSync === 'function') window.spryDealSync(); } catch(e){}
+    });
+  }
+  function showClose(){
+    try {
+      var o = pick('overall'); if (o !== 'Loved it' && o !== 'Liked it') return false;
+      if (Date.now() > OFFER.ends) return false;
+      var box = $('#gcClose'), code = closeCode();
+      $('#gcCloseDesk').hidden = !/[?&]d=1(?:&|$)/.test(location.search);
+      $$('[data-close-code]', box).forEach(function(el){ el.textContent = code || OFFER.code; });
+      $('#gcCloseBuy').hidden = !code; $('#gcCloseMail').hidden = !!code; $('#gcCloseDone').hidden = true;
+      box.hidden = false; window.spryCloseShown = true; tally('close_seen');
+      box.scrollIntoView({block:'nearest', behavior: reduce ? 'auto' : 'smooth'});
+      return true;
+    } catch(e){ return false; }
+  }
+  function closeBuy(){
+    tally('close_buy');
+    var f = $('#gcFlavor [aria-pressed="true"]'), k = f ? f.getAttribute('data-f') : '';
+    if (!boxes()){ cart.sub = false; addBox(VAR[k] ? k : 'mixed', 1); }
+    openCart();
+  }
+  function closeMail(){
+    var inp = $('#gcCloseEmail'), msg = $('#gcCloseMsg'), send = $('#gcCloseSend');
+    if (send.disabled) return;
+    if (typeof window.sprySignup !== 'function'){ msg.textContent = 'That did not go through. Email alejandro@drinkspry.com.'; return; }
+    send.disabled = true; msg.textContent = '';
+    window.sprySignup(inp.value, 'survey').then(function(){
+      tally('close_mail');
+      $('#gcCloseMail').hidden = true; $('#gcCloseBuy').hidden = true; $('#gcCloseDone').hidden = false;
+    }).catch(function(err){ msg.textContent = (err && err.message) || 'That did not go through. Try again, or email alejandro@drinkspry.com.'; inp.focus(); })
+      .then(function(){ send.disabled = false; });
+  }
+  $('#gcCloseGo').addEventListener('click', closeBuy);
+  $('#gcCloseGo2').addEventListener('click', closeBuy);
+  $('#gcCloseLater').addEventListener('click', function(){ $('#gcCloseBuy').hidden = true; $('#gcCloseMail').hidden = false; try { $('#gcCloseEmail').focus(); } catch(e){} });
+  $('#gcCloseSend').addEventListener('click', closeMail);
+  $('#gcCloseEmail').addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); closeMail(); } });
   function pick(q){ var b = $('.gc-form .seg[data-q="'+q+'"] [aria-pressed="true"]'); return b ? b.textContent.trim() : ''; }
   function answers(){
     var f = $('#gcFlavor [aria-pressed="true"]');
-    return {rid:rid, step:step, flavor: f ? f.textContent.trim() : '', overall:pick('overall'), buy:pick('buy'), sweet:pick('sweet'), after:pick('after'), replace:pick('replace'), freq:pick('freq'), where:pick('where'), where_name:($('#gcWhere').value || '').trim(), email:($('#gcEmail').value || '').trim(), source:(location.search + location.hash).slice(0, 60), t:tag};
+    return {rid:rid, step:step, flavor: f ? f.textContent.trim() : '', overall:pick('overall'), buy:pick('buy'), sweet:pick('sweet'), after:pick('after'), replace:pick('replace'), freq:pick('freq'), where:pick('where'), where_name:($('#gcWhere').value || '').trim(), email:($('#gcEmail').value || '').trim(), source:(location.search + location.hash).slice(0, 60), t:tag, code:closeCode()};
   }
   $('#gcForm').addEventListener('submit', function(e){
     e.preventDefault();
@@ -2734,7 +2827,7 @@ function initGotCan(){
     if (step === 1 && !pick('overall')){ toast('Tap how it was first.'); return; }
     var btn = $('#gcSend'); btn.disabled = true;
     postForm('can-feedback', answers()).then(function(){
-      if (step === 1){ step = 2; $('#gcMore').hidden = false; btn.firstChild.textContent = 'Send the rest '; toast('Thanks, that is in.'); $('#gcMore').scrollIntoView({block:'nearest', behavior: reduce ? 'auto' : 'smooth'}); }
+      if (step === 1){ step = 2; $('#gcMore').hidden = false; btn.firstChild.textContent = 'Send the rest '; if (!showClose()){ toast('Thanks, that is in.'); $('#gcMore').scrollIntoView({block:'nearest', behavior: reduce ? 'auto' : 'smooth'}); } }
       else { step = 3; toast('Thanks. That helps a lot.'); btn.firstChild.textContent = 'Sent '; btn.disabled = true; return; }
     }).catch(function(){ toast('That did not go through. Try again in a moment.'); })
       .then(function(){ if (step !== 3) btn.disabled = false; });
@@ -2829,7 +2922,7 @@ window.addEventListener('load', function(){ if (hasGsap) ScrollTrigger.refresh()
   <input name="gym"><input type="email" name="email"><input name="bot-field">
 </form>
 <form name="can-feedback" data-netlify="true" netlify-honeypot="bot-field" hidden>
-  <input name="rid"><input name="step"><input name="flavor"><input name="overall"><input name="buy"><input name="sweet"><input name="after"><input name="replace"><input name="freq"><input name="where"><input name="where_name"><input type="email" name="email"><input name="source"><input name="t"><input name="bot-field">
+  <input name="rid"><input name="step"><input name="flavor"><input name="overall"><input name="buy"><input name="sweet"><input name="after"><input name="replace"><input name="freq"><input name="where"><input name="where_name"><input type="email" name="email"><input name="source"><input name="t"><input name="code"><input name="bot-field">
 </form>
 <script>
 /* Spry email sign-up. Posts to the site's own Worker (POST /signup), which keeps a copy and passes it to Loops.
@@ -2864,7 +2957,7 @@ window.addEventListener('load', function(){ if (hasGsap) ScrollTrigger.refresh()
   function each(list, fn){ Array.prototype.forEach.call(list, fn); }
   // The first-box code this browser holds: a venue card's code (MIGHTY50, RENEW50, KLPM50 ...) or FIRSTBOX, or ''.
   function held(){ try { return typeof window.spryOfferCode === 'function' ? (window.spryOfferCode() || '') : ''; } catch(e){ return ''; } }
-  function showDone(from){
+  function markDone(){
     // A guest holding a venue card's code keeps it (Shopify then shows which tasting sold, and the Worker emails that
     // code); anyone else gets FIRSTBOX, as before. spry_su marks a sign-up on this browser for the pop-up script.
     var oc = held();
@@ -2873,8 +2966,30 @@ window.addEventListener('load', function(){ if (hasGsap) ScrollTrigger.refresh()
     each(document.querySelectorAll('[data-su-code]'), function(el){ el.textContent = oc; });
     try { if (typeof window.spryDealSync === 'function') window.spryDealSync(); } catch(e){}
     each(forms, function(f){ var d = f.parentNode.querySelector('.su-done'); f.hidden = true; if (d) d.hidden = false; });
-    var mine = from.parentNode.querySelector('.su-done'); if (mine) mine.focus();
   }
+  function showDone(from){ markDone(); var mine = from.parentNode.querySelector('.su-done'); if (mine) mine.focus(); }
+  // One request for every sign-up on the page. Resolves when the Worker has taken it; rejects with 'invalid' or 'fail'.
+  function send(email, placement, trap){
+    var b = new URLSearchParams(), t = tags(), k;
+    b.append('email', email);
+    b.append('bot-field', trap || '');
+    b.append('t', String(Date.now() - t0));
+    b.append('placement', placement || '');
+    b.append('page', location.pathname.slice(0, 80));
+    b.append('consent', CONSENT);
+    var oc = held(); if (oc && oc !== 'FIRSTBOX') b.append('offer_code', oc);   // the Worker emails a venue code
+    for (k in t) b.append(k, t[k]);
+    return fetch(ENDPOINT, {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:b.toString()})
+      .then(function(r){ if (r.status === 422) throw new Error('invalid'); if (!r.ok) throw new Error('fail'); });
+  }
+  // The survey's close (23 Dec 2026) signs a guest up from inside the taste survey, where a second <form> cannot sit.
+  // Same request, same consent sentence shown beside the field, same code reveal. Rejects with the message to show.
+  window.sprySignup = function(email, placement){
+    email = String(email == null ? '' : email).trim();
+    if (!email) return Promise.reject(new Error(MSG.empty));
+    if (!okEmail(email)) return Promise.reject(new Error(MSG.invalid));
+    return send(email, placement, '').then(markDone, function(err){ throw new Error(err && err.message === 'invalid' ? MSG.invalid : MSG.fail); });
+  };
 
   each(forms, function(form){
     var input = form.querySelector('input[type="email"]'), hp = form.querySelector('input[name="bot-field"]'),
@@ -2887,19 +3002,10 @@ window.addEventListener('load', function(){ if (hasGsap) ScrollTrigger.refresh()
       var email = input.value.trim();
       if (!email){ fail(MSG.empty); return; }
       if (!okEmail(email)){ fail(MSG.invalid); return; }
-      var b = new URLSearchParams(), t = tags(), k;
-      b.append('email', email);
-      b.append('bot-field', hp ? hp.value : '');
-      b.append('t', String(Date.now() - t0));
-      b.append('placement', form.getAttribute('data-placement') || '');
-      b.append('page', location.pathname.slice(0, 80));
-      b.append('consent', CONSENT);
-      var oc = held(); if (oc && oc !== 'FIRSTBOX') b.append('offer_code', oc);   // the Worker emails a venue code
-      for (k in t) b.append(k, t[k]);
       btn.disabled = true; form.setAttribute('aria-busy', 'true');
       msg.textContent = ''; input.removeAttribute('aria-invalid');
-      fetch(ENDPOINT, {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:b.toString()})
-        .then(function(r){ if (r.status === 422) throw new Error('invalid'); if (!r.ok) throw new Error('fail'); showDone(form); })
+      send(email, form.getAttribute('data-placement') || '', hp ? hp.value : '')
+        .then(function(){ showDone(form); })
         .catch(function(err){ fail(err && err.message === 'invalid' ? MSG.invalid : MSG.fail); })
         .then(function(){ btn.disabled = false; form.removeAttribute('aria-busy'); });
     });
@@ -2935,6 +3041,7 @@ window.addEventListener('load', function(){ if (hasGsap) ScrollTrigger.refresh()
   var EV = '';
   try { if (window.spryEvent && window.spryEvent.scan()) EV = window.spryEvent.code() || ''; } catch(e){ EV = ''; }
   function blocked(){
+    if (window.spryCloseShown) return true;   // the survey's close already made the offer on this page (23 Dec 2026)
     if (Date.now() > Date.UTC(2027, 1, 1, 7, 59, 59)) return true;   // FIRSTBOX has ended (31 Jan 2027, end of day Pacific)
     if (read('spry_su')) return true;
     var s = state();
@@ -2947,7 +3054,8 @@ window.addEventListener('load', function(){ if (hasGsap) ScrollTrigger.refresh()
   if (EV){
     pop.classList.add('ev');
     var at = window.spryEvent.at(EV), hi = pop.querySelector('[data-ev-hi]');
-    if (hi) hi.textContent = at ? 'Thanks for trying Spry ' + at + '.' : 'Thanks for trying Spry.';
+    var own = window.spryEvent.hi ? window.spryEvent.hi(EV) : '';
+    if (hi) hi.textContent = own || (at ? 'Thanks for trying Spry ' + at + '.' : 'Thanks for trying Spry.');
     Array.prototype.forEach.call(pop.querySelectorAll('[data-su-code]'), function(el){ el.textContent = EV; });
     DELAY = 1200;
   }

@@ -1832,7 +1832,7 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
         <!-- Tasting close (23 Dec 2026): what a guest who liked it can do next, shown after the first three taps. -->
         <div class="gc-close" id="gcClose" hidden tabindex="-1" role="status">
           <h3>Glad you liked it.</h3>
-          <p class="gc-desk" id="gcCloseDesk" hidden>Cold cans are at the front desk today. Grab one on your way out.</p>
+          <p class="gc-desk" id="gcCloseDesk" hidden>Cold cans are on sale at the front desk today.</p>
           <div id="gcCloseBuy" hidden>
             <p>Want it at home? Your first 12-pack is half price: $23.94 instead of $47.88, plus shipping. Your code <b data-close-code>FIRSTBOX</b> is already on.</p>
             <button class="btn btn-ink" type="button" id="gcCloseGo">Get my half-price box <svg class="ico"><use href="#i-arrow-right"/></svg></button>
@@ -1843,7 +1843,7 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
             <input type="email" id="gcCloseEmail" placeholder="you@example.com" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" aria-label="Email" aria-describedby="gcCloseMsg gcCloseFine">
             <button class="btn btn-ink" type="button" id="gcCloseSend">Email me my code <svg class="ico"><use href="#i-arrow-right"/></svg></button>
             <p class="gc-msg" id="gcCloseMsg" role="alert"></p>
-            <p class="gc-fine" id="gcCloseFine">$23.94 off one 12-pack, one per customer, on a one-time box or your first subscription delivery. Ends January 31, 2027. By signing up you agree to get news and marketing emails from Spry. Unsubscribe any time. <a href="/legal.html#privacy" target="_blank" rel="noopener">Privacy policy</a></p>
+            <p class="gc-fine" id="gcCloseFine"><span id="gcCloseTerms">$23.94 off one 12-pack, one per customer, on a one-time box or your first subscription delivery. Ends January 31, 2027.</span> By signing up you agree to get news and marketing emails from Spry. Unsubscribe any time. <a href="/legal.html#privacy" target="_blank" rel="noopener">Privacy policy</a></p>
           </div>
           <div id="gcCloseDone" hidden>
             <p><b>Sent. It's on its way to your inbox.</b></p>
@@ -2770,8 +2770,9 @@ function initGotCan(){
   // the survey. With a first-box code on this browser (a venue's code from the card's link, or FIRSTBOX after a
   // sign-up) the half-price box comes first, one tap from the cart, with "email me the code" as the way out. Without
   // one, the email comes first and the sign-up gives the code, as everywhere else on the site. A table card whose link
-  // carries d=1 (the venue sells cold cans at its desk that day) adds that line on top. Nothing shows after "Not for
-  // me" or once the offer has ended. Steps are counted as close_seen, close_buy and close_mail.
+  // carries d=1 (the venue sells cold cans at its desk that day), or d=449 to name the desk price too, adds that line
+  // on top. Nothing shows after "Not for me" or once the offer has ended. Steps are counted as close_seen, close_buy
+  // and close_mail.
   function closeCode(){ try { return offerCode() || ''; } catch(e){ return ''; } }
   // A table card printed without ?code= still gets its venue's code, from the tag (cards built before 23 Dec 2026).
   var TAG_CODE = [[/^love-?street/, 'LOVESTREET50'], [/^lagreeology/, 'LAGREEOLOGY50']];
@@ -2786,7 +2787,15 @@ function initGotCan(){
       var o = pick('overall'); if (o !== 'Loved it' && o !== 'Liked it') return false;
       if (Date.now() > OFFER.ends) return false;
       var box = $('#gcClose'), code = closeCode();
-      $('#gcCloseDesk').hidden = !/[?&]d=1(?:&|$)/.test(location.search);
+      // d=1: the venue sells cold cans at its desk that day. d=449 also names the desk price, in cents ($4.49), 100 to 999 only.
+      var dm = /[?&]d=(1|[1-9]\d\d)(?:&|$)/.exec(location.search), desk = $('#gcCloseDesk');
+      desk.hidden = !dm;
+      if (dm) desk.textContent = dm[1] === '1' ? 'Cold cans are on sale at the front desk today.' : 'Cold cans are on sale at the front desk today, $' + (dm[1] / 100).toFixed(2) + ' a can.';
+      // A venue card's code works on a one-time box only (Shopify discount "Event cards", and the code email says so);
+      // FIRSTBOX also covers a first subscription delivery, as the pop-up and footer say.
+      $('#gcCloseTerms').textContent = (code && code !== OFFER.code)
+        ? '$23.94 off one 12-pack, one per customer, on a one-time box. Ends January 31, 2027.'
+        : '$23.94 off one 12-pack, one per customer, on a one-time box or your first subscription delivery. Ends January 31, 2027.';
       $$('[data-close-code]', box).forEach(function(el){ el.textContent = code || OFFER.code; });
       $('#gcCloseBuy').hidden = !code; $('#gcCloseMail').hidden = !!code; $('#gcCloseDone').hidden = true;
       box.hidden = false; window.spryCloseShown = true; tally('close_seen');

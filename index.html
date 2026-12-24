@@ -1817,7 +1817,7 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
       <div>
         <svg class="ico" style="font-size:44px"><use href="#i-qr-code"/></svg>
         <h2 id="gh" style="margin-top:18px">Got a can in hand?</h2>
-        <p>Scan the code on the side. Three taps and you are done. Every answer shapes the next batch.</p>
+        <p>Scan the code on the side. Four taps and you are done. Every answer shapes the next batch.</p>
       </div>
       <form class="gc-form" id="gcForm" novalidate>
         <fieldset><legend>Which flavor?</legend>
@@ -1828,6 +1828,10 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
         </fieldset>
         <fieldset><legend>Would you buy it at $3.99 a can?</legend>
           <div class="seg" data-q="buy"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">Maybe</button><button type="button" aria-pressed="false">No</button></div>
+        </fieldset>
+        <!-- Age (24 Dec 2026, founder in chat): which ages like which flavor; optional, so a send never waits on it. -->
+        <fieldset><legend>Your age? (optional)</legend>
+          <div class="seg" data-q="age"><button type="button" aria-pressed="false">Under 30</button><button type="button" aria-pressed="false">30 to 44</button><button type="button" aria-pressed="false">45 to 59</button><button type="button" aria-pressed="false">60 or over</button></div>
         </fieldset>
         <!-- Tasting close (23 Dec 2026): what a guest who liked it can do next, shown after the first three taps. -->
         <div class="gc-close" id="gcClose" hidden tabindex="-1" role="status">
@@ -2830,7 +2834,7 @@ function initGotCan(){
   function pick(q){ var b = $('.gc-form .seg[data-q="'+q+'"] [aria-pressed="true"]'); return b ? b.textContent.trim() : ''; }
   function answers(){
     var f = $('#gcFlavor [aria-pressed="true"]');
-    return {rid:rid, step:step, flavor: f ? f.textContent.trim() : '', overall:pick('overall'), buy:pick('buy'), sweet:pick('sweet'), after:pick('after'), replace:pick('replace'), freq:pick('freq'), where:pick('where'), where_name:($('#gcWhere').value || '').trim(), email:($('#gcEmail').value || '').trim(), source:(location.search + location.hash).slice(0, 60), t:tag, code:closeCode()};
+    return {rid:rid, step:step, flavor: f ? f.textContent.trim() : '', overall:pick('overall'), buy:pick('buy'), age:pick('age'), sweet:pick('sweet'), after:pick('after'), replace:pick('replace'), freq:pick('freq'), where:pick('where'), where_name:($('#gcWhere').value || '').trim(), email:($('#gcEmail').value || '').trim(), source:(location.search + location.hash).slice(0, 60), t:tag, code:closeCode()};
   }
   $('#gcForm').addEventListener('submit', function(e){
     e.preventDefault();

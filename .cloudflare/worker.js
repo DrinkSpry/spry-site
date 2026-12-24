@@ -19,7 +19,7 @@ const ALLOWED = {
   "funnel": ["ev", "vid", "src", "med", "camp", "ref", "lp", "vw", "ab", "t"],
   "gym-sampling": ["gym", "email", "news"],
   // t (16 Dec 2026): the venue tag a tasting's table card carries (?t=sweat-yoga), so answers tie to a tasting.
-  "can-feedback": ["rid", "step", "flavor", "overall", "buy", "sweet", "after", "replace", "freq", "where", "where_name", "email", "source", "news", "t", "code"], // code (23 Dec 2026): the first-box code this browser held, so a can scan ties to a venue
+  "can-feedback": ["rid", "step", "flavor", "overall", "buy", "age", "sweet", "after", "replace", "freq", "where", "where_name", "email", "source", "news", "t", "code"], // code (23 Dec 2026): the first-box code this browser held, so a can scan ties to a venue; age (24 Dec 2026): a band, optional
   "store-order": ["store", "buyer", "email", "phone", "city", "state", "mango", "blood", "yuzu", "berry", "mixed", "day", "notes", "source"], // /stores: a store asks for cases; the team replies by email
 };
 // Meta pixel (17 Dec 2026, Meta ads test, HQ D-2026-430): the "Spry website" dataset in the Drink Spry business portfolio.

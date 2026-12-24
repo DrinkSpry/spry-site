@@ -322,7 +322,7 @@ document.querySelector('meta[name=theme-color]').setAttribute('content',a.band);
   // one-time purchases, once per customer, combines with product discounts. It rides with the half-price code in the checkout
   // link, so one first box ships free and the page says so. Empty: shipping is charged as before and the page shows the price
   // with shipping beside the button. Never name a code here that Shopify does not hold, or the page promises what checkout refuses.
-  var SHIPCODE='', SUBARM=document.documentElement.classList.contains('o-sub');
+  var SHIPCODE='SHIPSFREE', SUBARM=document.documentElement.classList.contains('o-sub');
   var VAR={mixed:'50834609700912',mango:'50834609569840',blood:'50834609635376',yuzu:'50834609438768',berry:'50834609504304'};
   var ORDER=['mixed','mango','blood','yuzu','berry'];
   var Q={mixed:1,mango:0,blood:0,yuzu:0,berry:0};

@@ -322,7 +322,7 @@ document.querySelector('meta[name=theme-color]').setAttribute('content',a.band);
   // one-time purchases, once per customer, combines with product discounts. It rides with the half-price code in the checkout
   // link, so one first box ships free and the page says so. Empty: shipping is charged as before and the page shows the price
   // with shipping beside the button. Never name a code here that Shopify does not hold, or the page promises what checkout refuses.
-  var SHIPCODE='SHIPSFREE', SUBARM=document.documentElement.classList.contains('o-sub');
+  var SHIPCODE='', SUBARM=document.documentElement.classList.contains('o-sub');
   var VAR={mixed:'50834609700912',mango:'50834609569840',blood:'50834609635376',yuzu:'50834609438768',berry:'50834609504304'};
   var ORDER=['mixed','mango','blood','yuzu','berry'];
   var Q={mixed:1,mango:0,blood:0,yuzu:0,berry:0};
@@ -356,14 +356,14 @@ document.querySelector('meta[name=theme-color]').setAttribute('content',a.band);
     var tot=$('sumTot'), tax=$('sumTax'), showTot=!SUBARM && t.ship>0;
     tot.hidden=!showTot; if(showTot) tot.innerHTML='<span>With shipping</span>'+money(t.pay+t.ship);
     tax.hidden=SUBARM||!t.n; if(!tax.hidden) tax.textContent=t.sc ? 'In California, sales tax is added at checkout.' : 'In California, sales tax and CRV (5\u00a2 a can) are added at checkout.';
-    $('sumBar').style.width = t.n>=2 ? '100%' : (t.n===1 ? '50%' : '0%');
+    $('sumBar').style.width = t.n>=2||t.sc ? '100%' : (t.n===1 ? '50%' : '0%');
     var b=$('buy'); b.disabled=!t.n; b.textContent=t.n?'Checkout':'Pick a box to continue';
     dock();
   }
   function dock(){
     var d=$('dock'), t=total(), btn=$('dockBtn'), l=$('dockL');
     d.classList.toggle('away', sumVisible || heroVis);
-    if(shopSeen && !inShop && t.n && touched){ l.innerHTML='<b>'+money(t.pay+(t.ship||0))+'</b> <s style="text-decoration:none">'+t.n+(t.n>1?' boxes':' box')+(t.ship?', with shipping':(t.sc?', ships free':''))+'</s>'; btn.textContent='Checkout'; btn.dataset.mode='buy'; }
+    if(shopSeen && !inShop && t.n && touched){ l.innerHTML='<b>'+money(t.pay+(t.ship||0))+'</b> <s style="text-decoration:none">'+(t.ship?'with shipping':(t.sc?'ships free':t.n+(t.n>1?' boxes':' box')))+'</s>'; btn.textContent='Checkout'; btn.dataset.mode='buy'; }
     else if(btn.dataset.mode==='buy' && !t.n){ btn.textContent='Choose flavors'; btn.dataset.mode='go'; }
     else if(btn.dataset.mode!=='buy'){ btn.textContent='Choose flavors'; btn.dataset.mode='go'; }
   }
@@ -375,7 +375,7 @@ document.querySelector('meta[name=theme-color]').setAttribute('content',a.band);
     tally('checkout');
     for(var k in t2) qs.push(encodeURIComponent('attributes['+k+']')+'='+encodeURIComponent(t2[k]));
     if(t.c) qs.push('discount='+encodeURIComponent(t.c)+(t.sc?','+encodeURIComponent(t.sc):''));
-    qs.push(encodeURIComponent('attributes[ship_offer]')+'='+(t.sc?'first-box-free':'price-with-shipping'));
+    qs.push(encodeURIComponent('attributes[ship_offer]')+'='+(SHIPCODE&&t.c?'first-box-free':'price-with-shipping'));
     if(q.get('fbclid')) qs.push('fbclid='+encodeURIComponent(q.get('fbclid')));
     var label=btn.textContent; btn.disabled=true; btn.textContent='Opening checkout'; setTimeout(function(){btn.disabled=false;btn.textContent=label;},6000);
     location.href=SHOP+'/cart/'+lines.join(',')+(qs.length?'?'+qs.join('&'):'');
@@ -386,7 +386,7 @@ document.querySelector('meta[name=theme-color]').setAttribute('content',a.band);
     setStd('.obar .deal','First box half off. Ships free.');
     setStd('#hcta .pl .deal','$23.94 <s>$47.88</s> &middot; 12 cans &middot; ships free');
     setStd('.shop .lede .deal','Half off one box, and it ships free.');
-    setStd('#dockL small.deal','First box half off, ships free');
+    setStd('#dockL small.deal','Half off, ships free');
     setStd('.final p .deal','$23.94 for 12 cans, shipping included. ');
     setStd('.pcard small','First box only.');
     Array.prototype.forEach.call(document.querySelectorAll('.faq details p'),function(p){ var was='$5.99 for one box, free for two or more.'; if(p.innerHTML.indexOf(was)>=0) p.innerHTML=p.innerHTML.replace(was,'Your first box ships free. After that, $5.99 for one box, free for two or more.'); });

@@ -2477,7 +2477,7 @@ function dealSync(){
       if (!el) return;
       el.hidden = !oc; el.textContent = '';
       if (!oc) return;
-      if (sub){ el.textContent = card ? 'Half price is for one-time boxes. For a subscription, type ' + card + ' at checkout for 10% off.' : 'Type ' + oc + ' at checkout for $23.94 off your first subscription delivery.'; return; }
+      if (sub){ el.textContent = card ? 'Half price is for one-time boxes. For a subscription, type ' + card + ' at checkout for 10% off.' : oc === OFFER.code ? 'Type ' + oc + ' at checkout for $23.94 off your first subscription delivery.' : oc + ' is for one-time boxes. For a subscription, type ' + OFFER.code + ' at checkout for $23.94 off your first delivery.'; return; }
       var b = document.createElement('b'), s = document.createElement('s');
       b.textContent = '$23.94'; s.textContent = '$47.88';
       el.appendChild(document.createTextNode('Your first box is half price: ')); el.appendChild(b);
@@ -2492,12 +2492,14 @@ function dealSync(){
     if (m) m.textContent = (oc && !cart.sub) ? '12 cans, $23.94 first box' : '12 cans, $47.88';
   } catch(e){}
 }
-window.spryDealSync = dealSync; // the sign-up script (its own scope) calls this after it stores the code
+function termsSync(){ var c = offerCode(), one = !!c && c !== OFFER.code; [].forEach.call(document.querySelectorAll('.su-terms'), function(e){ if (!e.hasAttribute('data-t')) e.setAttribute('data-t', e.textContent); var t = e.getAttribute('data-t'); e.textContent = one ? t.replace(' or your first subscription delivery', '') : t; }); }
+termsSync();
+window.spryDealSync = function(){ var r = dealSync.apply(this, arguments); termsSync(); return r; }; // the sign-up script (its own scope) calls this after it stores the code
 function offerLineSync(){
   dealSync();
   var ol = $('#offerLine'), oc = offerCode(), n = boxes(); if (!ol) return;
   ol.hidden = !(oc && n);
-  ol.textContent = !oc ? '' : cart.sub ? (Object.prototype.hasOwnProperty.call(SRC_CARD, oc) ? 'For a subscription, type ' + SRC_CARD[oc] + ' at checkout for 10% off.' : 'Type ' + oc + ' at checkout for $23.94 off your first subscription delivery.') : oc + ' goes on at checkout: half price on your first box ($23.94 off).';
+  ol.textContent = !oc ? '' : cart.sub ? (Object.prototype.hasOwnProperty.call(SRC_CARD, oc) ? 'For a subscription, type ' + SRC_CARD[oc] + ' at checkout for 10% off.' : oc === OFFER.code ? 'Type ' + oc + ' at checkout for $23.94 off your first subscription delivery.' : 'For a subscription, type ' + OFFER.code + ' at checkout for $23.94 off your first delivery.') : oc + ' goes on at checkout: half price on your first box ($23.94 off).';
 }
 function syncQuick(){
   var p = ($('#qProd [aria-pressed="true"]') || {}).getAttribute ? $('#qProd [aria-pressed="true"]').getAttribute('data-p') : 'mixed';

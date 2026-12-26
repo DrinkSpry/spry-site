@@ -173,6 +173,7 @@ h2{font-family:var(--display);font-weight:700;font-size:1.5rem;letter-spacing:-.
 .qty label:has(input:checked){border-color:var(--deep);background:#fff}
 .total{margin-top:14px;color:var(--muted)}
 .buy{margin-top:18px;width:100%;max-width:420px}
+.past{display:block;min-height:36px;margin-top:8px;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:14.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.past[hidden]{display:none}
 .note{margin-top:16px;font-size:14.5px;color:var(--muted);max-width:52ch}
 .panels{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:8px 0 56px}
 .panel{background:#FAF9F4;border:1px solid var(--line);border-radius:20px;padding:24px}
@@ -203,7 +204,7 @@ footer a{text-decoration:none}
       <div class="eyebrow">Box of 12 &middot; 12 fl oz cans</div>
       <h1 id="pname">Spry Mixed Box</h1>
       <p class="tag">Three cans each of Yuzu Lime, Mango Passionfruit, Blood Orange and Mixed Berry.</p>
-      <div class="price"><b>$47.88</b><span>12 cans, $3.99 a can</span></div>
+      <div class="price" id="price"><b>$23.94</b><span>First box of 12 cans, ships free. Regular price $47.88</span></div>
       <p class="stock">In stock. Ships within the US.</p>
       <fieldset class="qty">
         <legend>How many boxes?</legend>
@@ -213,8 +214,9 @@ footer a{text-decoration:none}
           <label><input type="radio" name="boxes" value="3"><span>3 boxes</span></label>
         </div>
       </fieldset>
-      <p class="total" id="total" aria-live="polite">1 box, 12 cans: $47.88 plus $5.99 shipping.</p>
+      <p class="total" id="total" aria-live="polite">1 box, 12 cans: $23.94, ships free.</p>
       <button class="btn buy" id="buy" type="button">Buy now</button>
+      <button class="past" id="past" type="button" hidden>Ordered before? See your regular price</button>
       <p class="note">If you do not love your first box, email us within 30 days of delivery and we refund what you paid for the box (shipping not included). You do not need to send it back. <a href="/legal.html#refund">Refund policy</a></p>
     </div>
   </section>
@@ -231,8 +233,8 @@ footer a{text-decoration:none}
     </div>
     <div class="panel">
       <h2>Shipping</h2>
-      <p>$5.99 on one box. Two or more boxes ship free.</p>
-      <p>We ship to 40 states and DC, but not yet to Alaska, Connecticut, Hawaii, Iowa, Maine, Massachusetts, Michigan, New York, Oregon or Vermont. California orders include the state&rsquo;s CRV of 5 cents a can, $0.60 a box.</p>
+      <p>Your first box ships free through January 31, 2027. After that, $5.99 on one box. Two or more boxes ship free.</p>
+      <p>We ship to 40 states and DC, but not yet to Alaska, Connecticut, Hawaii, Iowa, Maine, Massachusetts, Michigan, New York, Oregon or Vermont. California orders include the state&rsquo;s CRV of 5 cents a can, $0.60 a box. We cover it on a free first box.</p>
       <p><a href="/legal.html#shipping">Shipping policy</a></p>
     </div>
     <div class="panel">
@@ -267,8 +269,21 @@ footer a{text-decoration:none}
   var OFFER = { codes:['FIRSTBOX','MIGHTY50','RENEW50','RUN50','RUNWITHUS50','SWEAT50'], venue:/^[A-Z]{3,14}50$/, ends:Date.UTC(2027, 1, 1, 7, 59, 59) };
   var TAG_KEYS = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','click_id','landed'];
   function okCode(c){ return OFFER.codes.indexOf(c) >= 0 || OFFER.venue.test(c); }
-  function offerCode(){
-    if (Date.now() > OFFER.ends) return '';
+  // 26 Dec 2026 (founder's yes in chat): the first box is $23.94 and ships free for every first-time visitor, as on the home
+  // page. A past buyer (a reorder email link, or the button under Buy now) gets the regular price. If SHIPSFREE is ever off
+  // or used up in Shopify, set SHIP_CODE to '' the same hour.
+  var SHIP_CODE = 'SHIPSFREE', OFF = 23.94, pastOn = false;
+  function past(){
+    try {
+      var p = new URLSearchParams(location.search);
+      if (okCode((p.get('code') || '').toUpperCase())){ if (!pastOn) localStorage.removeItem('spry_past'); }
+      else if (p.get('utm_source') === 'loops' && /^box/.test(p.get('utm_campaign') || '')) setPast();
+      return pastOn || !!localStorage.getItem('spry_past');
+    } catch(e){ return pastOn; }
+  }
+  function setPast(){ pastOn = true; try { localStorage.setItem('spry_past', String(Date.now())); localStorage.removeItem('spry_offer'); } catch(e){} }
+  function offerCode(){ return Date.now() > OFFER.ends || past() ? '' : (heldCode() || 'FIRSTBOX'); }
+  function heldCode(){
     try {
       var q = (new URLSearchParams(location.search).get('code') || '').toUpperCase();
       if (q && okCode(q)) localStorage.setItem('spry_offer', JSON.stringify({c:q, t:Date.now()}));
@@ -290,7 +305,15 @@ footer a{text-decoration:none}
   offerCode(); tags();
   var total = document.getElementById('total');
   function boxes(){ var r = document.querySelector('input[name=boxes]:checked'); return r ? +r.value : 1; }
-  function sync(){ var n = boxes(), sub = PRICE * n; total.textContent = n + (n > 1 ? ' boxes, ' : ' box, ') + (n * 12) + ' cans: $' + sub.toFixed(2) + (n > 1 ? ', ships free.' : ' plus $5.99 shipping.'); }
+  var price = document.getElementById('price'), pastB = document.getElementById('past');
+  function sync(){
+    var n = boxes(), oc = offerCode(), sub = PRICE * n - (oc ? OFF : 0);
+    price.firstChild.textContent = oc ? '$23.94' : '$47.88';
+    price.lastChild.textContent = oc ? 'First box of 12 cans, ships free. Regular price $47.88' : '12 cans, $3.99 a can';
+    total.textContent = n + (n > 1 ? ' boxes, ' : ' box, ') + (n * 12) + ' cans: $' + sub.toFixed(2) + (oc && n > 1 ? ' with your first box half off' : '') + (n > 1 || (oc && SHIP_CODE) ? ', ships free.' : ' plus $5.99 shipping.');
+    pastB.hidden = !oc;
+  }
+  pastB.addEventListener('click', function(){ setPast(); sync(); });
   Array.prototype.forEach.call(document.querySelectorAll('input[name=boxes]'), function(r){ r.addEventListener('change', sync); });
   sync();
   document.getElementById('buy').addEventListener('click', function(){
@@ -298,7 +321,9 @@ footer a{text-decoration:none}
     try { if (typeof window.oaiq === 'function') window.oaiq('measure', 'items_added', {type:'contents', amount:4788 * n, currency:'USD', contents:[{id:VAR, name:NAME, content_type:'product', quantity:n, amount:4788, currency:'USD'}]}); } catch(e){}
     try { if (typeof window.fbq === 'function') window.fbq('track', 'AddToCart', {content_ids:[VAR], content_name:NAME, content_type:'product', value:PRICE * n, currency:'USD', num_items:n}, {eventID:'atc-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8)}); } catch(e){}
     for (var k in t) qs.push(encodeURIComponent('attributes[' + k + ']') + '=' + encodeURIComponent(t[k]));
-    if (oc) qs.push('discount=' + encodeURIComponent(oc));
+    var free = !!oc && n === 1 && !!SHIP_CODE;
+    if (oc) qs.push('discount=' + encodeURIComponent(oc) + (free ? ',' + SHIP_CODE : ''));
+    if (free) qs.push(encodeURIComponent('attributes[ship_offer]') + '=first-box-free-product');
     this.disabled = true; this.textContent = 'Opening checkout';
     location.href = SHOP + '/cart/' + VAR + ':' + n + (qs.length ? '?' + qs.join('&') : '');
   });

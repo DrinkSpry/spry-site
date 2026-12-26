@@ -208,6 +208,23 @@ footer p+p{margin-top:8px}
 .sum .tot span{font-family:var(--body);font-weight:600;font-size:15px;letter-spacing:0}
 .sum .tax{font-size:13px;margin-top:6px;opacity:.85;text-align:center}
 .sum .tot[hidden],.sum .tax[hidden],.o-sub .sum .tot,.o-sub .sum .tax{display:none}
+/* email step (26 Dec 2026): under the buy box, for people who are not buying today */
+.keep{padding:8px 0 16px;scroll-margin-top:24px}
+.kcard{background:#fff;border:2px solid var(--deep);border-radius:var(--r);padding:22px 20px}
+.kcard h2{font-size:28px}
+.kcard>div>p{margin-top:8px;font-size:16px}
+.kform{margin-top:16px;display:grid;gap:10px}
+.kform[hidden],.kdone[hidden]{display:none}
+.kform label{font-weight:800;font-size:14.5px}
+.kform input[type=email]{width:100%;height:54px;border:1.5px solid #6d8a8a;border-radius:14px;padding:0 16px;font:inherit;font-size:16px;color:var(--ink);background:var(--off)}
+.kform input[aria-invalid=true]{border-color:#B3261E}
+.kform .btn{width:100%}
+.kmsg{font-size:14.5px;font-weight:700;color:#B3261E}.kmsg:empty{display:none}
+.kfine{font-size:13px;line-height:1.45;color:#1c4546}
+.khp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.kdone{outline:0;margin-top:14px}.kdone b{display:block;font-family:var(--display);font-weight:800;font-size:22px}
+.kdone .kcode{display:inline-block;margin:10px 0;padding:8px 14px;border-radius:12px;border:1.5px dashed var(--deep);font-family:var(--mono);font-size:18px}
+@media(min-width:900px){.kcard{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;padding:32px}.kform{margin-top:0}.kdone{margin-top:0}}
 </style>
 </head>
 <body>
@@ -272,6 +289,28 @@ document.querySelector('meta[name=theme-color]').setAttribute('content',a.band);
     </div>
   </div>
 </div></section>
+<section class="keep deal" id="keep" aria-labelledby="keepH"><div class="wrap"><div class="kcard">
+  <div>
+    <h2 id="keepH">Not today? I'll email you the code.</h2>
+    <p id="keepP">Leave your email and the half-price code is on its way. It works until January 31.</p>
+  </div>
+  <div>
+    <form class="kform" id="keepF" novalidate>
+      <label for="keepE">Email</label>
+      <input type="email" id="keepE" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" required aria-describedby="keepM keepC">
+      <p class="kmsg" id="keepM" role="alert"></p>
+      <div class="khp" aria-hidden="true"><label for="keepB">Leave this empty</label><input type="text" id="keepB" name="bot-field" tabindex="-1" autocomplete="off"></div>
+      <button class="btn deep" type="submit">Email me my code</button>
+      <p class="kfine" id="keepC">By signing up you agree to get news and marketing emails from Spry. Unsubscribe any time. <a href="/legal.html#privacy" target="_blank" rel="noopener">Privacy policy</a></p>
+      <p class="kfine">$23.94 off one 12-pack, one per customer. Ends January 31, 2027.</p>
+    </form>
+    <div class="kdone" id="keepD" role="status" tabindex="-1" hidden>
+      <b>You're on the list.</b>
+      <span class="kcode" id="keepK">FIRSTBOX</span>
+      <p>Your code is on its way by email. On this page it goes on at checkout by itself.</p>
+    </div>
+  </div>
+</div></div></section>
 <section class="can"><div class="wrap">
   <h2 class="rv">The amount from the studies. In every can.</h2>
   <div class="cangrid">
@@ -418,6 +457,51 @@ document.querySelector('meta[name=theme-color]').setAttribute('content',a.band);
       if(window.matchMedia('(max-width:899px)').matches){ heroVis=true; new IntersectionObserver(function(en){ heroVis=en[0].isIntersecting; dock(); },{rootMargin:'0px 0px -55% 0px'}).observe($('hcta')); }
     } else { Array.prototype.forEach.call(document.querySelectorAll('.rv, #fan'),function(el){ el.classList.add('in'); }); }
   }catch(e){ Array.prototype.forEach.call(document.querySelectorAll('.rv, #fan'),function(el){ el.classList.add('in'); }); }
+})();
+</script>
+<script>
+/* Email step on the ads page (26 Dec 2026). Same request as the home page sign-up: POST /signup, which keeps a copy and passes it to Loops. */
+(function(){
+  'use strict';
+  var $=function(i){return document.getElementById(i);}, sec=$('keep'), form=$('keepF'); if(!sec||!form) return;
+  var input=$('keepE'), msg=$('keepM'), btn=form.querySelector('button'), t0=Date.now();
+  var KEYS=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','click_id'], FLAG='spry_co', placement='ads-page';
+  function clean(v){ return String(v==null?'':v).replace(/[\u0000-\u001f\u007f<>"'`]/g,'').trim().slice(0,200); }
+  function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function tags(){ var o={}; try{ var p=new URLSearchParams(location.search), n=0; KEYS.forEach(function(k){ var v=clean(p.get(k)); if(v){ o[k]=v; n++; } }); if(n) return o;
+      var s=JSON.parse(get('spry_src')||'null'); if(s&&s.v&&Date.now()-s.t<30*864e5) KEYS.concat('landed').forEach(function(k){ if(typeof s.v[k]==='string'&&s.v[k]) o[k]=clean(s.v[k]); }); }catch(e){} return o; }
+  function held(){ try{ var o=JSON.parse(get('spry_offer')||'null'); return o&&/^[A-Z]{3,14}50$/.test(o.c||'')?o.c:''; }catch(e){ return ''; } }
+  function done(focus){ $('keepK').textContent=held()||'FIRSTBOX'; form.hidden=true; $('keepD').hidden=false; if(focus) $('keepD').focus(); }
+  function fail(t){ msg.textContent=t; input.setAttribute('aria-invalid','true'); input.focus(); }
+  if(get('spry_su')) sec.hidden=true;   // signed up on this browser before: no second ask
+  input.addEventListener('input',function(){ if(msg.textContent){ msg.textContent=''; input.removeAttribute('aria-invalid'); } });
+  form.addEventListener('submit',function(e){
+    e.preventDefault(); if(btn.disabled) return;
+    var em=input.value.trim();
+    if(!em){ fail('Add your email first.'); return; }
+    if(em.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ fail('Check the email address and try again.'); return; }
+    btn.disabled=true; form.setAttribute('aria-busy','true'); msg.textContent=''; input.removeAttribute('aria-invalid');
+    var b=new URLSearchParams(), t=tags(), k, c=held();
+    b.append('email',em); b.append('bot-field',$('keepB').value||''); b.append('t',String(Date.now()-t0)); b.append('placement',placement);
+    b.append('page',location.pathname.slice(0,80)); b.append('consent','site-2026-11'); if(c) b.append('offer_code',c);
+    for(k in t) b.append(k,t[k]);
+    fetch('/signup',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:b.toString()})
+      .then(function(r){ if(r.status===422) throw new Error('invalid'); if(!r.ok) throw new Error('fail'); set('spry_su',String(Date.now())); if(!held()) set('spry_offer',JSON.stringify({c:'FIRSTBOX',t:Date.now()})); done(true); })
+      .catch(function(err){ fail(err&&err.message==='invalid'?'Check the email address and try again.':'That did not go through. Try again, or email alejandro@drinkspry.com.'); })
+      .then(function(){ btn.disabled=false; form.removeAttribute('aria-busy'); });
+  });
+  // Back from checkout without buying: change the words and bring the block into view, once per visit to checkout.
+  function mark(){ try{ sessionStorage.setItem(FLAG,String(Date.now())); }catch(e){} }
+  $('buy').addEventListener('click',mark);
+  $('dockBtn').addEventListener('click',function(){ if(this.dataset.mode==='buy') mark(); });
+  window.addEventListener('pageshow',function(){
+    var f=0; try{ f=+sessionStorage.getItem(FLAG)||0; }catch(e){}
+    if(!f||Date.now()-f>36e5||sec.hidden||!form.offsetParent) return;
+    try{ sessionStorage.removeItem(FLAG); }catch(e){}
+    placement='ads-page-back'; $('keepH').textContent='Want the code for later?'; $('keepP').textContent="Leave your email and I'll send you the half-price code. It works until January 31.";
+    setTimeout(function(){ sec.scrollIntoView({block:'center'}); },250);
+  });
 })();
 </script>
 </body>

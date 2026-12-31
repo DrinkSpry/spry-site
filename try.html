@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://drinkspry.com/og-image.jpg">
 <link rel="preload" href="/assets/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add('js');try{if(Date.now()>Date.UTC(2027,1,1,7,59,59))document.documentElement.classList.add('offer-over')}catch(e){}</script>
+<script>document.documentElement.classList.add('js');try{if(Date.now()>Date.UTC(2027,1,1,7,59,59)){document.documentElement.classList.add('offer-over');if(!localStorage.getItem('spry_past'))document.documentElement.classList.add('ship-on')}}catch(e){}</script>
 <style>
 @font-face{font-family:"Bricolage Grotesque";src:url("/assets/fonts/bricolage-var.woff2") format("woff2");font-weight:300 800;font-display:swap}
 @font-face{font-family:"Manrope";src:url("/assets/fonts/manrope-var.woff2") format("woff2");font-weight:200 800;font-display:swap}
@@ -38,6 +38,8 @@ h2{font-size:34px}
 .btn.deep{background:var(--deep);color:var(--off)}
 .nodeal{display:none}
 .offer-over .deal{display:none}.offer-over .nodeal{display:inline}
+/* From 1 Feb 2027 an email sign-up gets free shipping on a first box (FIRSTSHIP, HQ D-2026-549) */
+.offer-over.ship-on #keep.deal:not([hidden]){display:block}
 /* offer bar */
 .obar{height:32px;background:var(--deep);color:var(--off);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;letter-spacing:.01em}
 /* hero */
@@ -303,7 +305,7 @@ document.querySelector('meta[name=theme-color]').setAttribute('content',a.band);
       <div class="khp" aria-hidden="true"><label for="keepB">Leave this empty</label><input type="text" id="keepB" name="bot-field" tabindex="-1" autocomplete="off"></div>
       <button class="btn deep" id="keepS" type="submit">Send me the studies</button>
       <p class="kfine" id="keepC">By signing up you agree to get news and marketing emails from Spry. Unsubscribe any time. <a href="/legal.html#privacy" target="_blank" rel="noopener">Privacy policy</a></p>
-      <p class="kfine">$23.94 off one 12-pack, one per customer. Ends January 31, 2027.</p>
+      <p class="kfine" id="keepT">$23.94 off one 12-pack, one per customer. Ends January 31, 2027.</p>
     </form>
     <div class="kdone" id="keepD" role="status" tabindex="-1" hidden>
       <b>You're on the list.</b>
@@ -383,8 +385,12 @@ document.querySelector('meta[name=theme-color]').setAttribute('content',a.band);
       if(navigator.sendBeacon) navigator.sendBeacon('/',b); else fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:b.toString(),keepalive:true}).catch(function(){}); }catch(e){} }
   function meta(ev,d){ try{ if(typeof window.fbq==='function') window.fbq('track',ev,d,{eventID:ev.slice(0,3).toLowerCase()+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)}); }catch(e){} }
   function boxes(){ var n=0; ORDER.forEach(function(k){n+=Q[k];}); return n; }
+  // From 1 Feb 2027 a sign-up here, on the home page, or a link with ?code=FIRSTSHIP ships one first box free (LATER in index.html).
+  // Set LATER to '' if Shopify's code is ever off or used up.
+  var LATER='FIRSTSHIP';
+  function later(){ if(LIVE||!LATER)return ''; try{ if(localStorage.getItem('spry_past'))return ''; if((q.get('code')||'').toUpperCase()===LATER)localStorage.setItem('spry_ship1',String(Date.now())); return localStorage.getItem('spry_ship1')?LATER:''; }catch(e){ return ''; } }
   function money(x){ return '$'+x.toFixed(2); }
-  function total(){ var n=boxes(), c=code(); var sc=SHIPCODE&&c&&n===1?SHIPCODE:''; return {n:n, full:PRICE*n, pay:PRICE*n-(c&&n?OFF:0), c:c, sc:sc, ship:n===1&&!sc?SHIP:0}; }
+  function total(){ var n=boxes(), c=code(); var sc=n!==1?'':c?SHIPCODE:later(); return {n:n, full:PRICE*n, pay:PRICE*n-(c&&n?OFF:0), c:c, sc:sc, ship:n===1&&!sc?SHIP:0}; }
   var $=function(id){return document.getElementById(id);};
   var touched=false, shopSeen=false, sumVisible=false, inShop=false, heroVis=false;
   function render(){
@@ -416,7 +422,8 @@ document.querySelector('meta[name=theme-color]').setAttribute('content',a.band);
     tally('checkout');
     for(var k in t2) qs.push(encodeURIComponent('attributes['+k+']')+'='+encodeURIComponent(t2[k]));
     if(t.c) qs.push('discount='+encodeURIComponent(t.c)+(t.sc?','+encodeURIComponent(t.sc):''));
-    qs.push(encodeURIComponent('attributes[ship_offer]')+'='+(SHIPCODE&&t.c?'first-box-free':'price-with-shipping'));
+    else if(t.sc) qs.push('discount='+encodeURIComponent(t.sc));
+    qs.push(encodeURIComponent('attributes[ship_offer]')+'='+(SHIPCODE&&t.c?'first-box-free':t.sc?'signup-ships-free':'price-with-shipping'));
     if(q.get('fbclid')) qs.push('fbclid='+encodeURIComponent(q.get('fbclid')));
     var label=btn.textContent; btn.disabled=true; btn.textContent='Opening checkout'; setTimeout(function(){btn.disabled=false;btn.textContent=label;},6000);
     location.href=SHOP+'/cart/'+lines.join(',')+(qs.length?'?'+qs.join('&'):'');
@@ -450,6 +457,7 @@ document.querySelector('meta[name=theme-color]').setAttribute('content',a.band);
   // count-up
   function countUp(el){ var to=parseFloat(el.getAttribute('data-count')), suf=el.getAttribute('data-suf'), dec=(String(to).split('.')[1]||'').length, t0=null;
     if(reduce){ return; } function f(ts){ if(!t0)t0=ts; var p=Math.min(1,(ts-t0)/900), e=1-Math.pow(1-p,3); el.textContent=(to*e).toFixed(dec)+suf; if(p<1) requestAnimationFrame(f); } requestAnimationFrame(f); }
+  window.sprySum=render;   // the sign-up box below calls it once FIRSTSHIP is held
   render(); shipCopy(); tally('view'); tags();
   try{ if('IntersectionObserver' in window){
       var rv=new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('in'); rv.unobserve(x.target); } }); },{threshold:.5});
@@ -473,12 +481,14 @@ document.querySelector('meta[name=theme-color]').setAttribute('content',a.band);
   function set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
   function tags(){ var o={}; try{ var p=new URLSearchParams(location.search), n=0; KEYS.forEach(function(k){ var v=clean(p.get(k)); if(v){ o[k]=v; n++; } }); if(n) return o;
       var s=JSON.parse(get('spry_src')||'null'); if(s&&s.v&&Date.now()-s.t<30*864e5) KEYS.concat('landed').forEach(function(k){ if(typeof s.v[k]==='string'&&s.v[k]) o[k]=clean(s.v[k]); }); }catch(e){} return o; }
-  function held(){ try{ var o=JSON.parse(get('spry_offer')||'null'); return o&&/^[A-Z]{3,14}50$/.test(o.c||'')?o.c:''; }catch(e){ return ''; } }
-  function done(focus){ $('keepK').textContent=held()||'FIRSTBOX'; form.hidden=true; $('keepD').hidden=false; if(focus) $('keepD').focus(); }
+  var OVER=Date.now()>Date.UTC(2027,1,1,7,59,59);   // half price has ended: the sign-up gives free shipping on a first box
+  function held(){ if(OVER) return ''; try{ var o=JSON.parse(get('spry_offer')||'null'); return o&&/^[A-Z]{3,14}50$/.test(o.c||'')?o.c:''; }catch(e){ return ''; } }
+  function done(focus){ $('keepK').textContent=OVER?'FIRSTSHIP':held()||'FIRSTBOX'; form.hidden=true; $('keepD').hidden=false; if(focus) $('keepD').focus(); }
   function fail(t){ msg.textContent=t; input.setAttribute('aria-invalid','true'); input.focus(); }
   // A venue card's code comes in its own email, without the studies: those guests keep the code copy (30 Dec 2026).
   function codeCopy(h,p){ $('keepH').textContent=h; $('keepP').textContent=p; $('keepS').textContent='Email me my code'; }
   if(held()) codeCopy("Not today? I'll email you the code.",'Leave your email and the half-price code is on its way. It works until January 31.');
+  if(OVER){ $('keepP').textContent="Leave your email and I'll send you both studies on one page, with a code that ships your first box free."; $('keepT').textContent='Free shipping on one 12-pack with the code FIRSTSHIP. First order only, one-time boxes, one per customer.'; }
   if(get('spry_su')) sec.hidden=true;   // signed up on this browser before: no second ask
   input.addEventListener('input',function(){ if(msg.textContent){ msg.textContent=''; input.removeAttribute('aria-invalid'); } });
   form.addEventListener('submit',function(e){
@@ -492,7 +502,7 @@ document.querySelector('meta[name=theme-color]').setAttribute('content',a.band);
     b.append('page',location.pathname.slice(0,80)); b.append('consent','site-2026-11'); if(c) b.append('offer_code',c);
     for(k in t) b.append(k,t[k]);
     fetch('/signup',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:b.toString()})
-      .then(function(r){ if(r.status===422) throw new Error('invalid'); if(!r.ok) throw new Error('fail'); set('spry_su',String(Date.now())); if(!held()) set('spry_offer',JSON.stringify({c:'FIRSTBOX',t:Date.now()})); done(true); })
+      .then(function(r){ if(r.status===422) throw new Error('invalid'); if(!r.ok) throw new Error('fail'); set('spry_su',String(Date.now())); if(OVER){ set('spry_ship1',String(Date.now())); if(window.sprySum) window.sprySum(); } else if(!held()) set('spry_offer',JSON.stringify({c:'FIRSTBOX',t:Date.now()})); done(true); })
       .catch(function(err){ fail(err&&err.message==='invalid'?'Check the email address and try again.':'That did not go through. Try again, or email alejandro@drinkspry.com.'); })
       .then(function(){ btn.disabled=false; form.removeAttribute('aria-busy'); });
   });
@@ -504,7 +514,8 @@ document.querySelector('meta[name=theme-color]').setAttribute('content',a.band);
     var f=0; try{ f=+sessionStorage.getItem(FLAG)||0; }catch(e){}
     if(!f||Date.now()-f>36e5||sec.hidden||!form.offsetParent) return;
     try{ sessionStorage.removeItem(FLAG); }catch(e){}
-    placement='ads-page-back'; codeCopy('Want the code for later?',"Leave your email and I'll send you the half-price code. It works until January 31.");
+    placement='ads-page-back'; if(OVER) codeCopy('Want free shipping on your first box?',"Leave your email and I'll send you the code, with both studies on one page.");
+    else codeCopy('Want the code for later?',"Leave your email and I'll send you the half-price code. It works until January 31.");
     setTimeout(function(){ sec.scrollIntoView({block:'center'}); },250);
   });
 })();

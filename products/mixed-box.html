@@ -298,6 +298,16 @@ footer a{text-decoration:none}
       return o && okCode(o.c) ? o.c : '';
     } catch(e){ return ''; }
   }
+  // From 1 Feb 2027 (HQ D-2026-549): someone who signed up with an email holds FIRSTSHIP, free shipping on a first one-time box.
+  // Same rules as LATER in index.html; set LATER to '' if Shopify's code is ever off or used up.
+  var LATER = 'FIRSTSHIP';
+  function laterCode(){
+    if (!LATER || Date.now() <= OFFER.ends || past()) return '';
+    try {
+      if ((new URLSearchParams(location.search).get('code') || '').toUpperCase() === LATER) localStorage.setItem('spry_ship1', String(Date.now()));
+      return localStorage.getItem('spry_ship1') ? LATER : '';
+    } catch(e){ return ''; }
+  }
   function tags(){
     var out = {};
     try {
@@ -317,7 +327,7 @@ footer a{text-decoration:none}
     var n = boxes(), oc = offerCode(), sub = PRICE * n - (oc ? OFF : 0);
     price.firstChild.textContent = oc ? '$23.94' : '$47.88';
     price.lastChild.textContent = oc ? 'First box of 12 cans, ships free. Regular price $47.88' : '12 cans, $3.99 a can';
-    total.textContent = n + (n > 1 ? ' boxes, ' : ' box, ') + (n * 12) + ' cans: $' + sub.toFixed(2) + (oc && n > 1 ? ' with your first box half off' : '') + (n > 1 || (oc && SHIP_CODE) ? ', ships free.' : ' plus $5.99 shipping.');
+    total.textContent = n + (n > 1 ? ' boxes, ' : ' box, ') + (n * 12) + ' cans: $' + sub.toFixed(2) + (oc && n > 1 ? ' with your first box half off' : '') + (n > 1 || (oc && SHIP_CODE) ? ', ships free.' : !oc && laterCode() ? '. Your first box ships free.' : ' plus $5.99 shipping.');
     pastB.hidden = !oc;
   }
   pastB.addEventListener('click', function(){ setPast(); sync(); });
@@ -331,6 +341,7 @@ footer a{text-decoration:none}
     var free = !!oc && n === 1 && !!SHIP_CODE;
     if (oc) qs.push('discount=' + encodeURIComponent(oc) + (free ? ',' + SHIP_CODE : ''));
     if (free) qs.push(encodeURIComponent('attributes[ship_offer]') + '=first-box-free-product');
+    if (!oc && n === 1 && laterCode()) qs.push('discount=' + laterCode(), encodeURIComponent('attributes[ship_offer]') + '=signup-ships-free');
     this.disabled = true; this.textContent = 'Opening checkout';
     location.href = SHOP + '/cart/' + VAR + ':' + n + (qs.length ? '?' + qs.join('&') : '');
   });

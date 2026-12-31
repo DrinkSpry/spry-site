@@ -1388,6 +1388,12 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
 .offer-over [data-offer-only]{display:none!important}
 .offer-over [data-offer-after]{display:revert!important}
 .offer-over .su-done span[data-offer-after]{display:block!important}
+/* From 1 Feb 2027 an email sign-up gets free shipping on a first box (FIRSTSHIP, HQ D-2026-549): html.ship-on, for everyone but past buyers */
+[data-ship-only]{display:none!important}
+.ship-on [data-ship-only]{display:revert!important}
+.offer-over.ship-on [data-offer-after],.offer-over.ship-on .su-done span[data-offer-after]{display:none!important}
+.ship-on .su-done span[data-ship-only]:not(.su-code){display:block!important}
+.ship-on .su-done a.su-go[data-ship-only],.ship-on .su-done .su-code[data-ship-only]{display:inline-flex!important}
 /* sign-up pop-up (D-2026-306): a corner card on desktop, a bottom sheet on phones; fixed, so nothing on the page moves */
 .su-pop{position:fixed;z-index:65;left:24px;bottom:24px;width:min(400px,calc(100vw - 48px))}
 .su-pop[hidden]{display:none}
@@ -1432,7 +1438,7 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
   .su-btn:hover{transform:none}
 }
 </style>
-<script>/* First-box offer over (31 Jan 2027, Pacific) or a past buyer on this browser: show the regular price from the first paint. */try{if(Date.now()>Date.UTC(2027,1,1,7,59,59)||(localStorage.getItem('spry_past')&&!/[?&]code=/.test(location.search)))document.documentElement.classList.add('offer-over')}catch(e){}</script>
+<script>/* First-box offer over (31 Jan 2027, Pacific) or a past buyer on this browser: show the regular price from the first paint. From 1 Feb, ship-on: sign-ups get free shipping on a first box. */try{if(Date.now()>Date.UTC(2027,1,1,7,59,59)&&!localStorage.getItem('spry_past')&&!/utm_campaign=box/.test(location.search))document.documentElement.classList.add('ship-on');if(Date.now()>Date.UTC(2027,1,1,7,59,59)||(localStorage.getItem('spry_past')&&!/[?&]code=/.test(location.search)))document.documentElement.classList.add('offer-over')}catch(e){}</script>
 </head>
 <body>
 
@@ -1933,7 +1939,9 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
       <div>
         <h2 id="suH" data-su-h>Not ready? Read the studies first.</h2>
         <p class="su-lede" data-offer-only data-su-l>Leave your email and I'll send you both studies on one page, with your half-price code. The code works until January 31.</p>
+        <p class="su-lede" data-ship-only>Leave your email and I'll send you both studies on one page, with a code that ships your first box free.</p>
         <p class="su-lede" data-offer-after>Leave your email and I'll send you both studies on one page. After that I write when there is a new flavor or a restock.</p>
+        <p class="su-terms" data-ship-only>Free shipping on one 12-pack with the code FIRSTSHIP. First order only, one-time boxes, one per customer.</p>
         <p class="su-terms" data-offer-only>$23.94 off one 12-pack, one per customer, on a one-time box or your first subscription delivery. Ends January 31, 2027.</p>
         <!-- PERKS LINE, OFF. Switch on only when the Founding members section is live and says who counts:
         <p class="su-perks">On the list you get first call on the first boxes, a direct line to me and a flavor vote.</p>
@@ -1957,8 +1965,11 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
           <a class="su-go su-study" href="/assets/spry-two-studies.pdf" target="_blank" rel="noopener">Read both studies on one page</a>
           <span class="su-code" data-su-code data-offer-only>FIRSTBOX</span>
           <span data-offer-only>Check out on this browser and the code goes on by itself. On another device, type it at checkout.</span>
+          <span class="su-code" data-ship-only>FIRSTSHIP</span>
+          <span data-ship-only>Your first box ships free. Check out on this browser and the code goes on by itself. On another device, type it at checkout.</span>
           <span data-offer-after>The studies are on their way to your inbox too.</span>
           <a class="su-go" href="#shop" data-offer-only>Pick your box</a>
+          <a class="su-go" href="#shop" data-ship-only>Pick your box</a>
         </div>
       </div>
     </div>
@@ -1992,6 +2003,7 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
       <input type="email" id="suEmailF" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" required aria-describedby="suMsgF suConsentF">
       <button class="su-btn" type="submit"><span data-su-b>Send me the studies</span> <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></button>
     </div>
+    <p class="su-terms" data-ship-only>Both studies on one page, with a code for free shipping on one 12-pack. First order only, one-time boxes, one per customer.</p>
     <p class="su-terms" data-offer-only>Both studies on one page, with your half-price code. $23.94 off one 12-pack, one per customer, on a one-time box or your first subscription delivery. Ends January 31, 2027.</p>
     <div class="su-hp" aria-hidden="true"><label for="suHpF">Leave this empty</label><input type="text" id="suHpF" name="bot-field" tabindex="-1" autocomplete="off"></div>
     <p class="su-msg" id="suMsgF" role="alert"></p>
@@ -2002,8 +2014,11 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
     <a class="su-go su-study" href="/assets/spry-two-studies.pdf" target="_blank" rel="noopener">Read both studies on one page</a>
     <span class="su-code" data-su-code data-offer-only>FIRSTBOX</span>
     <span data-offer-only>Check out on this browser and the code goes on by itself. On another device, type it at checkout.</span>
+    <span class="su-code" data-ship-only>FIRSTSHIP</span>
+    <span data-ship-only>Your first box ships free. Check out on this browser and the code goes on by itself. On another device, type it at checkout.</span>
     <span data-offer-after>The studies are on their way to your inbox too.</span>
     <a class="su-go" href="#shop" data-offer-only>Pick your box</a>
+    <a class="su-go" href="#shop" data-ship-only>Pick your box</a>
   </div>
 </div>
 
@@ -2055,7 +2070,7 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
     <button class="su-pop-x" type="button" aria-label="Close" data-pop-close><svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg></button>
     <p class="su-hi" data-pop-ev data-ev-hi>Thanks for trying Spry.</p>
     <h2 id="suPopH"><span data-pop-gen>Not ready? Read the studies first.</span><span data-pop-ev>Keep your half-price code.</span></h2>
-    <p class="su-lede" id="suPopL"><span data-pop-gen>Leave your email and I'll send you both studies on one page, with your half-price code. The code works until January 31.</span><span data-pop-ev>Leave your email and I'll send it to you, so it's there when you want your first box.</span></p>
+    <p class="su-lede" id="suPopL"><span data-pop-gen><span data-offer-only>Leave your email and I'll send you both studies on one page, with your half-price code. The code works until January 31.</span><span data-ship-only>Leave your email and I'll send you both studies on one page, with a code that ships your first box free.</span></span><span data-pop-ev>Leave your email and I'll send it to you, so it's there when you want your first box.</span></p>
     <form class="su-form" data-su data-placement="popup" novalidate>
       <div>
         <label for="suEmailP">Email</label>
@@ -2064,7 +2079,8 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
       </div>
       <div class="su-hp" aria-hidden="true"><label for="suHpP">Leave this empty</label><input type="text" id="suHpP" name="bot-field" tabindex="-1" autocomplete="off"></div>
       <button class="su-btn" type="submit"><span data-pop-gen>Send me the studies</span><span data-pop-ev>Email me my code</span> <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></button>
-      <p class="su-terms">$23.94 off one 12-pack, one per customer, on a one-time box or your first subscription delivery. Ends January 31, 2027.</p>
+      <p class="su-terms" data-ship-only>Free shipping on one 12-pack with the code FIRSTSHIP. First order only, one-time boxes, one per customer.</p>
+      <p class="su-terms" data-offer-only>$23.94 off one 12-pack, one per customer, on a one-time box or your first subscription delivery. Ends January 31, 2027.</p>
       <p class="su-consent" id="suConsentP">By signing up you agree to get news and marketing emails from Spry. Unsubscribe any time. <a href="/legal.html#privacy" target="_blank" rel="noopener">Privacy policy</a></p>
       <a class="su-skip" href="#shop" data-pop-close data-pop-ev>Or shop now. Your code is already on.</a>
     </form>
@@ -2072,6 +2088,7 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
       <b><svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg>You are on the list.</b>
       <a class="su-go su-study" href="/assets/spry-two-studies.pdf" target="_blank" rel="noopener" data-pop-gen>Read both studies on one page</a>
       <span class="su-code" data-su-code>FIRSTBOX</span>
+      <span data-ship-only>Your first box ships free.</span>
       <span data-pop-gen>Check out on this browser and the code goes on by itself. On another device, type it at checkout.</span>
       <span data-pop-ev>It's on its way to your inbox too. Check out on this phone and it goes on by itself.</span>
       <a class="su-go" href="#shop" data-pop-close data-pop-gen>Pick your box</a>
@@ -2341,11 +2358,26 @@ function evScan(){ try { return (new URLSearchParams(location.search).get('utm_m
 // (one per customer, 300 uses, ends with FIRSTBOX): if it is ever off or used up, set WELCOME_SHIP to '' the same hour,
 // here and in the five product pages.
 var WELCOME_SHIP = 'SHIPSFREE';
+// From 1 Feb 2027, when half price has ended (founder's yes in chat 30 Dec 2026, HQ D-2026-549): someone who signs up with an
+// email gets free shipping on a first one-time box. FIRSTSHIP is held on this browser after a sign-up here or on /try, or from
+// a link with ?code=FIRSTSHIP (the welcome and follow-up emails), and goes on at checkout for exactly one one-time box.
+// Shopify holds the real terms: first order only, one per customer, 300 uses, from 1 Feb 2027 Pacific. If it is ever off or
+// used up, set LATER.code to '' the same hour, here, in try.html and in the five product pages. html.ship-on shows the words.
+var LATER = { code:'FIRSTSHIP', key:'spry_ship1' };
+function laterCode(){
+  if (!LATER.code || Date.now() <= OFFER.ends || pastBuyer()) return '';
+  try { if ((new URLSearchParams(location.search).get('code') || '').toUpperCase() === LATER.code){ laterCode.on = true; if (!localStorage.getItem(LATER.key)){ localStorage.setItem(LATER.key, String(Date.now())); laterCode.fresh = true; } } } catch(e){}
+  if (laterCode.on) return LATER.code;
+  try { return localStorage.getItem(LATER.key) ? LATER.code : ''; } catch(e){ return ''; }
+}
+function shipCode(){ return offerCode() ? (Date.now() <= OFFER.ends ? WELCOME_SHIP : '') : laterCode(); }   // the free shipping code this visitor's one box carries
+// If venue codes are ever let run past 31 Jan, a guest holding one keeps half price and is not shown the free shipping offer.
+if (Date.now() > OFFER.ends && offerCode()) document.documentElement.classList.remove('ship-on');
 // Same evening, his next yes: the first box is $23.94 and ships free for every first-time visitor on this page and the
 // product pages, with no sign-up. heldCode() is a code this browser really holds (a venue card, a creator, the welcome
 // email, a sign-up); offerCode() is that, or FIRSTBOX for a visitor who holds none. A past buyer (a reorder email link,
 // or the "Ordered before?" button in the cart) gets the regular price, because Shopify takes these codes once per customer.
-function shipFree(){ return !!(WELCOME_SHIP && offerCode()); }
+function shipFree(){ return !!shipCode(); }
 function fromWelcome(){
   try { var p = new URLSearchParams(location.search); if (p.get('utm_source') === 'loops' && p.get('utm_campaign') === 'list_welcome'){ fromWelcome.on = true; localStorage.setItem('spry_ship', String(Date.now())); } } catch(e){}
   if (fromWelcome.on) return true;
@@ -2362,7 +2394,7 @@ function pastBuyer(){
 }
 function setPast(){
   if (pastBuyer.on) return;
-  pastBuyer.on = true; document.documentElement.classList.add('offer-over');
+  pastBuyer.on = true; document.documentElement.classList.add('offer-over'); document.documentElement.classList.remove('ship-on');
   try { localStorage.setItem('spry_past', String(Date.now())); localStorage.removeItem(OFFER.key); } catch(e){}
 }
 function offerOff(){ return (offerCode() && !cart.sub) ? 23.94 : 0; }   // off the whole order, once
@@ -2560,7 +2592,7 @@ function dealSync(){
     if (plain){ if (hd) hd.hidden = true; } else put(hd, !!cart.sub);
     if (ho) ho.hidden = !plain;
     var hb = document.getElementById('heroBuy'), on = !!oc && !cart.sub; if (hb){ hb.firstChild.textContent = on ? 'My first box, half off ' : 'Buy the Mixed Box '; hb.querySelector('.cta-price').textContent = on ? '$23.94' : '$47.88'; }
-    var bt = document.getElementById('barTxt'); if (bt) bt.textContent = shipFree() ? 'First box half off, ships free' : 'Two boxes ship free';
+    var bt = document.getElementById('barTxt'); if (bt) bt.textContent = shipFree() ? (oc ? 'First box half off, ships free' : 'Your first box ships free') : 'Two boxes ship free';
     var ht = document.getElementById('heroTxt'); if (ht) ht.textContent = shipFree() ? 'The Mixed Box, three of each flavor.' : '12 cans, three of each flavor. Two boxes ship free.';
     if (m) m.textContent = (oc && !cart.sub) ? (shipFree() ? '12 cans, $23.94, ships free' : '12 cans, $23.94 first box') : '12 cans, $47.88';
   } catch(e){}
@@ -2571,6 +2603,7 @@ window.spryDealSync = function(){ var r = dealSync.apply(this, arguments); terms
 function offerLineSync(){
   dealSync();
   var ol = $('#offerLine'), oc = offerCode(), n = boxes(); if (!ol) return;
+  if (!oc && laterCode() && oneFree()){ ol.hidden = false; ol.textContent = LATER.code + ' goes on at checkout: free shipping on your first box.'; return; }
   ol.hidden = !(oc && n);
   ol.textContent = !oc ? '' : cart.sub ? (Object.prototype.hasOwnProperty.call(SRC_CARD, oc) ? 'For a subscription, type ' + SRC_CARD[oc] + ' at checkout for 10% off.' : oc === OFFER.code ? 'Type ' + oc + ' at checkout for $23.94 off your first subscription delivery.' : 'For a subscription, type ' + OFFER.code + ' at checkout for $23.94 off your first delivery.') : oc + ' goes on at checkout: half price on your first box ($23.94 off).';
 }
@@ -2652,12 +2685,15 @@ function initCart(){
     } else {
       var qs = [], oc = offerCode(); for (var u in tags) qs.push(encodeURIComponent('attributes[' + u + ']') + '=' + encodeURIComponent(tags[u]));
       if (oc) qs.push('discount=' + encodeURIComponent(oc) + (oneFree() ? ',' + WELCOME_SHIP : ''));
-      if (oneFree()) qs.push(encodeURIComponent('attributes[ship_offer]') + '=first-box-free-' + (fromWelcome() ? 'email' : 'home'));
+      else if (oneFree()) qs.push('discount=' + encodeURIComponent(laterCode()));
+      if (oneFree()) qs.push(encodeURIComponent('attributes[ship_offer]') + '=' + (oc ? 'first-box-free-' + (fromWelcome() ? 'email' : 'home') : 'signup-ships-free'));
       location.href = SHOP + '/cart/' + items.join(',') + (qs.length ? '?' + qs.join('&') : '');
     }
     setTimeout(function(){ b.disabled = false; b.firstChild.textContent = 'Checkout '; }, 5000);
   });
   renderCart(); syncOffer();
+  window.spryShipOn = function(){ renderCart(); syncOffer(); };   // the sign-up script calls this once FIRSTSHIP is held
+  if (laterCode.fresh) toast('Code ' + LATER.code + ' saved: your first box ships free.');
   if (offerCode.fresh && offerCode.fresh !== OFFER.code && !evScan()) toast(offerCode.hi ? offerCode.hi + ' Your first box is half price, taken off at checkout.' : 'Code ' + offerCode.fresh + ' saved: half price on your first box, taken off at checkout.');
   fromWelcome();
   tally('view'); tallyWhenSeen('#mixed', 'saw_buy_box'); tallyWhenSeen('#science', 'saw_science'); tallyWhenSeen('#faq', 'saw_faq');
@@ -3056,11 +3092,12 @@ window.addEventListener('load', function(){ if (hasGsap) ScrollTrigger.refresh()
   function markDone(){
     // A guest holding a venue card's code keeps it (Shopify then shows which tasting sold, and the Worker emails that
     // code); anyone else gets FIRSTBOX, as before. spry_su marks a sign-up on this browser for the pop-up script.
-    var oc = held();
-    if (!oc || oc === 'FIRSTBOX'){ oc = 'FIRSTBOX'; try { localStorage.setItem('spry_offer', JSON.stringify({c:'FIRSTBOX', t:Date.now()})); } catch(e){} }
+    var oc = held(), ship = !oc && document.documentElement.classList.contains('ship-on');
+    if (ship){ oc = 'FIRSTSHIP'; try { localStorage.setItem('spry_ship1', String(Date.now())); } catch(e){} }   // from 1 Feb 2027 (LATER, above)
+    else if (!oc || oc === 'FIRSTBOX'){ oc = 'FIRSTBOX'; try { localStorage.setItem('spry_offer', JSON.stringify({c:'FIRSTBOX', t:Date.now()})); } catch(e){} }
     try { localStorage.setItem('spry_su', String(Date.now())); } catch(e){}
     each(document.querySelectorAll('[data-su-code]'), function(el){ el.textContent = oc; });
-    try { if (typeof window.spryDealSync === 'function') window.spryDealSync(); } catch(e){}
+    try { if (typeof window.spryDealSync === 'function') window.spryDealSync(); if (ship && window.spryShipOn) window.spryShipOn(); } catch(e){}
     each(forms, function(f){ var d = f.parentNode.querySelector('.su-done'); f.hidden = true; if (d) d.hidden = false; });
   }
   function showDone(from){ markDone(); var mine = from.parentNode.querySelector('.su-done'); if (mine) mine.focus(); }
@@ -3138,7 +3175,8 @@ window.addEventListener('load', function(){ if (hasGsap) ScrollTrigger.refresh()
   try { if (window.spryEvent && window.spryEvent.scan()) EV = window.spryEvent.code() || ''; } catch(e){ EV = ''; }
   function blocked(){
     if (window.spryCloseShown) return true;   // the survey's close already made the offer on this page (23 Dec 2026)
-    if (Date.now() > Date.UTC(2027, 1, 1, 7, 59, 59)) return true;   // FIRSTBOX has ended (31 Jan 2027, end of day Pacific)
+    if (Date.now() > Date.UTC(2027, 1, 1, 7, 59, 59) && !document.documentElement.classList.contains('ship-on')) return true;   // FIRSTBOX has ended; from 1 Feb 2027 the pop-up offers free shipping on a first box, and not to a past buyer
+    if (read('spry_ship1')) return true;
     if (read('spry_su')) return true;
     var s = state();
     if (EV) return s.ev === EV || location.hash === '#signup';

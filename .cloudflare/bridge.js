@@ -12,7 +12,9 @@
 //
 // Who Loops hears about. Only a buyer who (1) ticked the marketing box on their latest paid order and (2) is not an advisor,
 // friend, family, team or trade contact. Everyone else is stored here only, and NOTHING about them is written to Loops:
-// no contact, no event, no field. So an unticked buyer who later signs up on the site is a new contact like anyone else.
+// no contact, no event, no field. One exception (30 Dec 2026, HQ D-2026-548): an unticked buyer who had already joined the
+// list on this site is moved from userGroup "List" to "Customer", and nothing else, so the "you haven't bought yet" emails
+// stop. Whether they joined is read from the site's own sign-ups first, so Loops never sees any other unticked address.
 // Not counted at all: test, cancelled, refunded or unpaid orders; orders with no product charge (comps that paid only
 // shipping); orders tagged venue-tasting, wholesale, trade, test, sample, staff or comp. A paid order
 // tagged gift counts as "ordered again" (it stops the reorder asks) but never starts the emails.
@@ -314,6 +316,7 @@ export async function sendRow(env, row, s) {
     if (!inLoops) {
       if (notHere) {                                     // nothing about this buyer is ever written to Loops
         if (cust && cust.exclude && cust.exclude !== FRIENDS_CODE) await forgetNames(db, row.email);
+        if (cust && !cust.exclude && row.kind !== "box_delivered" && (await joinedHere(db, row.email))) return await offTheList(env, row.email);
         return `dropped:${notHere}`;
       }
       if (row.kind !== "order_placed") {
@@ -353,6 +356,20 @@ export async function sendRow(env, row, s) {
   } catch (e) {
     return "fail:network";
   }
+}
+
+// An unticked buyer who joined the list on the site before buying. The status starts "moved:", never "sent", so nothing
+// later treats this person as someone whose numbers Loops may hold.
+async function joinedHere(db, email) {
+  return !!(await db.prepare("SELECT 1 AS ok FROM submissions WHERE json_extract(fields, '$.email') = ? AND json_extract(fields, '$._loops') LIKE 'ok:%' LIMIT 1").bind(email).first());
+}
+async function offTheList(env, email) {
+  const found = await loops(env, "GET", `/contacts/find?email=${encodeURIComponent(email)}`);
+  if (found.status !== 200 || !Array.isArray(found.data)) return `fail:${found.status}`;
+  const had = found.data[0];
+  if (!had || had.userGroup !== "List" || LOOPS_FLAGS.some((k) => had[k] === true)) return "dropped:marketing box unticked";
+  const v = verdict((await loops(env, "PUT", "/contacts/update", { email, userGroup: "Customer" })).status);
+  return v === "sent" ? "moved:off the list, marketing box unticked" : v;
 }
 
 async function deliver(env, row, s) {

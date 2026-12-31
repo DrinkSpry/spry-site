@@ -122,6 +122,13 @@ async function loops(env, method, path, body) {
   return { status: r.status, data };
 }
 
+// Has this address paid for an order (the Shopify link's own table)? Then a sign-up makes them a Customer, not List, so
+// they get the welcome email and never the "you haven't bought yet" ones (30 Dec 2026, HQ D-2026-548).
+async function hasBought(env, email) {
+  try { return !!(await env.FORMS.prepare("SELECT 1 AS ok FROM bridge_orders WHERE email = ? AND paid = 1 LIMIT 1").bind(email).first()); }
+  catch (e) { return false; }   // the table does not exist yet: nobody has bought
+}
+
 // Returns the status kept on the row: ok:new, ok:existing, skip:unsubscribed, rejected:<code>, fail:<code>, or pending (no key yet).
 export async function sendToLoops(env, form, country, f, at) {
   if (!env.LOOPS_API_KEY) return "pending";
@@ -130,6 +137,8 @@ export async function sendToLoops(env, form, country, f, at) {
     if (found.status !== 200 || !Array.isArray(found.data)) return `fail:${found.status}`;
     const had = found.data[0];
     const fresh = contactFor(form, country, f, at);
+    const bought = await hasBought(env, f.email);
+    if (bought) fresh.userGroup = "Customer";
     if (!had) {
       const made = await loops(env, "POST", "/contacts/create", fresh);
       if (made.status === 200) return "ok:new";
@@ -141,7 +150,7 @@ export async function sendToLoops(env, form, country, f, at) {
     if (had.subscribed === false) return "skip:unsubscribed";
     const patch = { email: f.email };
     if (!had.signupAt) { const { email, source, userGroup, ...rest } = fresh; Object.assign(patch, rest); }
-    if (!had.userGroup) patch.userGroup = "List";
+    if (!had.userGroup || (bought && had.userGroup === "List")) patch.userGroup = fresh.userGroup;
     if (Object.keys(patch).length === 1) return "ok:existing";
     const put = await loops(env, "PUT", "/contacts/update", patch);
     if (put.status === 200) return "ok:existing";

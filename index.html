@@ -1381,6 +1381,8 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
 .su-done .su-code{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:10px 16px;border-radius:14px;background:var(--su-paper);box-shadow:inset 0 0 0 1.5px var(--su-line);font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:20px;letter-spacing:.06em;color:var(--su-ink);user-select:all}
 .su-foot .su-done .su-code{background:var(--su-f-field);box-shadow:inset 0 0 0 1px var(--su-f-edge);color:var(--su-f-text);font-size:20px;margin-top:14px}
 .su-done .su-go{display:inline-flex;margin-top:16px;font-weight:800;font-size:16px;text-underline-offset:4px}
+.su-done .su-study{display:flex;width:fit-content}
+.su-pop .su-done{margin-top:14px}
 /* FIRSTBOX ends 31 Jan 2027 end of day Pacific: from then the script before the band sets html.offer-over */
 [data-offer-after]{display:none!important}
 .offer-over [data-offer-only]{display:none!important}
@@ -1929,9 +1931,9 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
   <div class="su-wrap">
     <div class="su-card">
       <div>
-        <h2 id="suH"><span data-offer-only>Not today? I'll email you the code.</span><span data-offer-after>New flavors, in your inbox.</span></h2>
-        <p class="su-lede" data-offer-only>Leave your email and the half-price code is on its way. It works until January 31. After that I write when there is a new flavor or a restock, and now and then a short note on how the drink is made.</p>
-        <p class="su-lede" data-offer-after>Leave your email and I will write when there is a new flavor or a restock. Now and then I also send a short note on how the drink is made.</p>
+        <h2 id="suH" data-su-h>Not ready? Read the studies first.</h2>
+        <p class="su-lede" data-offer-only data-su-l>Leave your email and I'll send you both studies on one page, with your half-price code. The code works until January 31.</p>
+        <p class="su-lede" data-offer-after>Leave your email and I'll send you both studies on one page. After that I write when there is a new flavor or a restock.</p>
         <p class="su-terms" data-offer-only>$23.94 off one 12-pack, one per customer, on a one-time box or your first subscription delivery. Ends January 31, 2027.</p>
         <!-- PERKS LINE, OFF. Switch on only when the Founding members section is live and says who counts:
         <p class="su-perks">On the list you get first call on the first boxes, a direct line to me and a flavor vote.</p>
@@ -1946,15 +1948,16 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
             <p class="su-msg" id="suMsg" role="alert"></p>
           </div>
           <div class="su-hp" aria-hidden="true"><label for="suHp">Leave this empty</label><input type="text" id="suHp" name="bot-field" tabindex="-1" autocomplete="off"></div>
-          <button class="su-btn" type="submit"><span data-offer-only>Email me my code</span><span data-offer-after>Keep me posted</span> <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></button>
+          <button class="su-btn" type="submit"><span data-su-b>Send me the studies</span> <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></button>
           <p class="su-consent" id="suConsent">By signing up you agree to get news and marketing emails from Spry. Unsubscribe any time. <a href="/legal.html#privacy" target="_blank" rel="noopener">Privacy policy</a></p>
           <noscript><p class="su-consent">This form needs JavaScript. You can also email alejandro@drinkspry.com and ask to be added.</p></noscript>
         </form>
         <div class="su-done" role="status" tabindex="-1" hidden>
           <b><svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg>You are on the list.</b>
+          <a class="su-go su-study" href="/assets/spry-two-studies.pdf" target="_blank" rel="noopener">Read both studies on one page</a>
           <span class="su-code" data-su-code data-offer-only>FIRSTBOX</span>
           <span data-offer-only>Check out on this browser and the code goes on by itself. On another device, type it at checkout.</span>
-          <span data-offer-after>I will write when there is news.</span>
+          <span data-offer-after>The studies are on their way to your inbox too.</span>
           <a class="su-go" href="#shop" data-offer-only>Pick your box</a>
         </div>
       </div>
@@ -1984,21 +1987,22 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
     <span class="foot-mark" role="img" aria-label="Spry"></span>
 <div class="su su-foot">
   <form class="su-form" data-su data-placement="footer" novalidate>
-    <label for="suEmailF"><span data-offer-only>Half price on your first box</span><span data-offer-after>New flavors, in your inbox</span></label>
+    <label for="suEmailF"><span data-su-h>Not ready? Read the studies first.</span></label>
     <div class="su-row">
       <input type="email" id="suEmailF" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" required aria-describedby="suMsgF suConsentF">
-      <button class="su-btn" type="submit"><span data-offer-only>Email me my code</span><span data-offer-after>Keep me posted</span> <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></button>
+      <button class="su-btn" type="submit"><span data-su-b>Send me the studies</span> <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></button>
     </div>
-    <p class="su-terms" data-offer-only>Join the list for the code. $23.94 off one 12-pack, one per customer, on a one-time box or your first subscription delivery. Ends January 31, 2027.</p>
+    <p class="su-terms" data-offer-only>Both studies on one page, with your half-price code. $23.94 off one 12-pack, one per customer, on a one-time box or your first subscription delivery. Ends January 31, 2027.</p>
     <div class="su-hp" aria-hidden="true"><label for="suHpF">Leave this empty</label><input type="text" id="suHpF" name="bot-field" tabindex="-1" autocomplete="off"></div>
     <p class="su-msg" id="suMsgF" role="alert"></p>
     <p class="su-consent" id="suConsentF">By signing up you agree to get news and marketing emails from Spry. Unsubscribe any time. <a href="/legal.html#privacy" target="_blank" rel="noopener">Privacy policy</a></p>
   </form>
   <div class="su-done" role="status" tabindex="-1" hidden>
     <b><svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg>You are on the list.</b>
+    <a class="su-go su-study" href="/assets/spry-two-studies.pdf" target="_blank" rel="noopener">Read both studies on one page</a>
     <span class="su-code" data-su-code data-offer-only>FIRSTBOX</span>
     <span data-offer-only>Check out on this browser and the code goes on by itself. On another device, type it at checkout.</span>
-    <span data-offer-after>I will write when there is news.</span>
+    <span data-offer-after>The studies are on their way to your inbox too.</span>
     <a class="su-go" href="#shop" data-offer-only>Pick your box</a>
   </div>
 </div>
@@ -2050,8 +2054,8 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
   <div class="su-pop-card">
     <button class="su-pop-x" type="button" aria-label="Close" data-pop-close><svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg></button>
     <p class="su-hi" data-pop-ev data-ev-hi>Thanks for trying Spry.</p>
-    <h2 id="suPopH"><span data-pop-gen>Not today? I'll email you the code.</span><span data-pop-ev>Keep your half-price code.</span></h2>
-    <p class="su-lede" id="suPopL"><span data-pop-gen>Leave your email and the half-price code is on its way. It works until January 31.</span><span data-pop-ev>Leave your email and I'll send it to you, so it's there when you want your first box.</span></p>
+    <h2 id="suPopH"><span data-pop-gen>Not ready? Read the studies first.</span><span data-pop-ev>Keep your half-price code.</span></h2>
+    <p class="su-lede" id="suPopL"><span data-pop-gen>Leave your email and I'll send you both studies on one page, with your half-price code. The code works until January 31.</span><span data-pop-ev>Leave your email and I'll send it to you, so it's there when you want your first box.</span></p>
     <form class="su-form" data-su data-placement="popup" novalidate>
       <div>
         <label for="suEmailP">Email</label>
@@ -2059,13 +2063,14 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
         <p class="su-msg" id="suMsgP" role="alert"></p>
       </div>
       <div class="su-hp" aria-hidden="true"><label for="suHpP">Leave this empty</label><input type="text" id="suHpP" name="bot-field" tabindex="-1" autocomplete="off"></div>
-      <button class="su-btn" type="submit"><span data-pop-gen>Email me my code</span><span data-pop-ev>Email me my code</span> <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></button>
+      <button class="su-btn" type="submit"><span data-pop-gen>Send me the studies</span><span data-pop-ev>Email me my code</span> <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></button>
       <p class="su-terms">$23.94 off one 12-pack, one per customer, on a one-time box or your first subscription delivery. Ends January 31, 2027.</p>
       <p class="su-consent" id="suConsentP">By signing up you agree to get news and marketing emails from Spry. Unsubscribe any time. <a href="/legal.html#privacy" target="_blank" rel="noopener">Privacy policy</a></p>
       <a class="su-skip" href="#shop" data-pop-close data-pop-ev>Or shop now. Your code is already on.</a>
     </form>
     <div class="su-done" role="status" tabindex="-1" hidden>
       <b><svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg>You are on the list.</b>
+      <a class="su-go su-study" href="/assets/spry-two-studies.pdf" target="_blank" rel="noopener" data-pop-gen>Read both studies on one page</a>
       <span class="su-code" data-su-code>FIRSTBOX</span>
       <span data-pop-gen>Check out on this browser and the code goes on by itself. On another device, type it at checkout.</span>
       <span data-pop-ev>It's on its way to your inbox too. Check out on this phone and it goes on by itself.</span>
@@ -3041,6 +3046,13 @@ window.addEventListener('load', function(){ if (hasGsap) ScrollTrigger.refresh()
   function each(list, fn){ Array.prototype.forEach.call(list, fn); }
   // The first-box code this browser holds: a venue card's code (MIGHTY50, RENEW50, KLPM50 ...) or FIRSTBOX, or ''.
   function held(){ try { return typeof window.spryOfferCode === 'function' ? (window.spryOfferCode() || '') : ''; } catch(e){ return ''; } }
+  // Someone holding a venue card's code gets the code email, not the welcome email with the studies (worker.js,
+  // "event-card"), so the forms on this page offer them the code (30 Dec 2026).
+  if (/^[A-Z]{3,14}50$/.test(held())){
+    each(document.querySelectorAll('[data-su-h]'), function(el){ el.textContent = 'Keep your half-price code.'; });
+    each(document.querySelectorAll('[data-su-l]'), function(el){ el.textContent = "Leave your email and I'll send it to you, so it's there when you want your first box."; });
+    each(document.querySelectorAll('[data-su-b]'), function(el){ el.textContent = 'Email me my code'; });
+  }
   function markDone(){
     // A guest holding a venue card's code keeps it (Shopify then shows which tasting sold, and the Worker emails that
     // code); anyone else gets FIRSTBOX, as before. spry_su marks a sign-up on this browser for the pop-up script.

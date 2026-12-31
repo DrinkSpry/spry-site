@@ -274,10 +274,13 @@ footer a{text-decoration:none}
   // page. A past buyer (a reorder email link, or the button under Buy now) gets the regular price. If SHIPSFREE is ever off
   // or used up in Shopify, set SHIP_CODE to '' the same hour.
   var SHIP_CODE = 'SHIPSFREE', OFF = 23.94, pastOn = false;
+  var SECOND = 'BOXTWO';   // a past buyer's single box ships free, buyers only, one use, to 31 Jan (D-2026-503); set to '' if the code is off
+  function twoFree(n){ return !!SECOND && n === 1 && past() && Date.now() <= OFFER.ends; }
   function past(){
     try {
       var p = new URLSearchParams(location.search);
-      if (okCode((p.get('code') || '').toUpperCase())){ if (!pastOn) localStorage.removeItem('spry_past'); }
+      if ((p.get('code') || '').toUpperCase() === SECOND) setPast();
+      else if (okCode((p.get('code') || '').toUpperCase())){ if (!pastOn) localStorage.removeItem('spry_past'); }
       else if (p.get('utm_source') === 'loops' && /^box/.test(p.get('utm_campaign') || '')) setPast();
       return pastOn || !!localStorage.getItem('spry_past');
     } catch(e){ return pastOn; }
@@ -321,7 +324,7 @@ footer a{text-decoration:none}
     var n = boxes(), oc = offerCode(), sub = PRICE * n - (oc ? OFF : 0);
     price.firstChild.textContent = oc ? '$23.94' : '$47.88';
     price.lastChild.textContent = oc ? 'First box of 12 cans, ships free. Regular price $47.88' : '12 cans, $3.99 a can';
-    total.textContent = n + (n > 1 ? ' boxes, ' : ' box, ') + (n * 12) + ' cans: $' + sub.toFixed(2) + (oc && n > 1 ? ' with your first box half off' : '') + (n > 1 || (oc && SHIP_CODE) ? ', ships free.' : !oc && laterCode() ? '. Your first box ships free.' : ' plus $5.99 shipping.');
+    total.textContent = n + (n > 1 ? ' boxes, ' : ' box, ') + (n * 12) + ' cans: $' + sub.toFixed(2) + (oc && n > 1 ? ' with your first box half off' : '') + (n > 1 || (oc && SHIP_CODE) || twoFree(n) ? ', ships free.' : !oc && laterCode() ? '. Your first box ships free.' : ' plus $5.99 shipping.');
     pastB.hidden = !oc;
   }
   pastB.addEventListener('click', function(){ setPast(); sync(); });
@@ -333,6 +336,7 @@ footer a{text-decoration:none}
     try { if (typeof window.fbq === 'function') window.fbq('track', 'AddToCart', {content_ids:[VAR], content_name:NAME, content_type:'product', value:PRICE * n, currency:'USD', num_items:n}, {eventID:'atc-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8)}); } catch(e){}
     for (var k in t) qs.push(encodeURIComponent('attributes[' + k + ']') + '=' + encodeURIComponent(t[k]));
     var free = !!oc && n === 1 && !!SHIP_CODE;
+    if (twoFree(n)) qs.push('discount=' + SECOND, encodeURIComponent('attributes[ship_offer]') + '=second-box-free');
     if (oc) qs.push('discount=' + encodeURIComponent(oc) + (free ? ',' + SHIP_CODE : ''));
     if (free) qs.push(encodeURIComponent('attributes[ship_offer]') + '=first-box-free-product');
     if (!oc && n === 1 && laterCode()) qs.push('discount=' + laterCode(), encodeURIComponent('attributes[ship_offer]') + '=signup-ships-free');

@@ -1438,7 +1438,7 @@ footer{background:var(--ink);color:var(--paper);padding-block:clamp(60px,8vw,110
   .su-btn:hover{transform:none}
 }
 </style>
-<script>/* First-box offer over (31 Jan 2027, Pacific) or a past buyer on this browser: show the regular price from the first paint. From 1 Feb, ship-on: sign-ups get free shipping on a first box. */try{if(Date.now()>Date.UTC(2027,1,1,7,59,59)&&!localStorage.getItem('spry_past')&&!/utm_campaign=box/.test(location.search))document.documentElement.classList.add('ship-on');if(Date.now()>Date.UTC(2027,1,1,7,59,59)||(localStorage.getItem('spry_past')&&!/[?&]code=/.test(location.search)))document.documentElement.classList.add('offer-over')}catch(e){}</script>
+<script>/* First-box offer over (31 Jan 2027, Pacific) or a past buyer on this browser: show the regular price from the first paint. From 1 Feb, ship-on: sign-ups get free shipping on a first box. */try{if(Date.now()>Date.UTC(2027,1,1,7,59,59)&&!localStorage.getItem('spry_past')&&!/utm_campaign=box/.test(location.search))document.documentElement.classList.add('ship-on');if(Date.now()>Date.UTC(2027,1,1,7,59,59)||/[?&]code=boxtwo/i.test(location.search)||(localStorage.getItem('spry_past')&&!/[?&]code=/.test(location.search)))document.documentElement.classList.add('offer-over')}catch(e){}</script>
 </head>
 <body>
 
@@ -2386,7 +2386,8 @@ function fromWelcome(){
 function pastBuyer(){
   try {
     var p = new URLSearchParams(location.search);
-    if (okCode((p.get('code') || '').toUpperCase())){ if (!pastBuyer.on) localStorage.removeItem('spry_past'); }
+    if ((p.get('code') || '').toUpperCase() === 'BOXTWO') setPast();
+    else if (okCode((p.get('code') || '').toUpperCase())){ if (!pastBuyer.on) localStorage.removeItem('spry_past'); }
     else if (p.get('utm_source') === 'loops' && /^box/.test(p.get('utm_campaign') || '')) setPast();
   } catch(e){}
   if (pastBuyer.on) return true;
@@ -2398,6 +2399,9 @@ function setPast(){
   try { localStorage.setItem('spry_past', String(Date.now())); localStorage.removeItem(OFFER.key); } catch(e){}
 }
 function offerOff(){ return (offerCode() && !cart.sub) ? 23.94 : 0; }   // off the whole order, once
+// A past buyer's single one-time box ships free with BOXTWO, buyers only, one use, to 31 Jan (D-2026-503). Set SECOND to '' if the code is off or used up.
+var SECOND = 'BOXTWO';
+function twoFree(n){ return !!SECOND && !cart.sub && (n == null ? boxes() : n) === 1 && pastBuyer() && Date.now() <= OFFER.ends; }
 function oneFree(){ return !cart.sub && boxes() === 1 && shipFree(); }
 window.spryOfferCode = function(){ return offerCode(); };
 window.spryEvent = {
@@ -2542,15 +2546,15 @@ function toast(msg){ var t = $('#toast'); t.textContent = msg; t.classList.add('
 function renderCart(){
   var n = boxes(), each = cart.sub ? PLANS[cart.sub].each : PRICE, sub = n*each;
   $('#cartN').textContent = n;
-  var one = oneFree(), free = cart.sub || n >= 2;
-  $('#freeTxt').textContent = one || (n === 0 && shipFree()) ? 'Your first box ships free.' : n === 0 ? 'Two boxes ship free.' : free ? 'Free shipping unlocked.' : 'Add a second box and shipping is free.';
+  var two = twoFree(), one = oneFree() || two, free = cart.sub || n >= 2;
+  $('#freeTxt').textContent = two ? 'Your second box ships free.' : one || (n === 0 && shipFree()) ? 'Your first box ships free.' : n === 0 ? 'Two boxes ship free.' : free ? 'Free shipping unlocked.' : 'Add a second box and shipping is free.';
   $('#freeMeter').style.width = (free || one ? 100 : n*50) + '%';
   var disc = offerOff(), cut = disc && n;
   $('#totLbl').textContent = cut ? 'Total before tax' : 'Subtotal';
   $('#subtotal').innerHTML = cut ? '<s>' + fmt(sub) + '</s> ' + fmt(sub - disc) : fmt(sub);
   $('#pastBtn').hidden = !cut;
   // audit fix 02: the total before tax, with FIRSTBOX taken off when it will apply
-  $('#shipLine').textContent = one ? 'Your first box ships free.' : n === 0 ? (shipFree() ? 'Your first box ships free. Two or more ship free too.' : 'Shipping $5.99 on one box. Two or more ship free.') : free ? 'Shipping is free on this order. Total before tax: ' + fmt(sub - disc) + ', plus $0.60 CRV a box in California.' : 'Shipping $5.99. Total before tax: ' + fmt(sub - disc + SHIP) + ', plus $0.60 CRV a box in California. Add one more box and shipping is free.';
+  $('#shipLine').textContent = two ? 'Your second box ships free with ' + SECOND + '. It goes on at checkout.' : one ? 'Your first box ships free.' : n === 0 ? (shipFree() ? 'Your first box ships free. Two or more ship free too.' : 'Shipping $5.99 on one box. Two or more ship free.') : free ? 'Shipping is free on this order. Total before tax: ' + fmt(sub - disc) + ', plus $0.60 CRV a box in California.' : 'Shipping $5.99. Total before tax: ' + fmt(sub - disc + SHIP) + ', plus $0.60 CRV a box in California. Add one more box and shipping is free.';
   var pre = $('#preLine');
   if (pre){
     if (renderCart.pre == null) renderCart.pre = pre.textContent;
@@ -2651,15 +2655,15 @@ function initCart(){
       : 'Starts December 3 with the first run. Pick how often. Skip or cancel any time before your next delivery ships.';
     var off = offerCode() ? 23.94 : 0;
     $('#addAmt').textContent = fmt(on ? plan.boxes * plan.each : n * each - off);
-    $('#amt1').innerHTML = (off ? '<s>' + fmt(each) + '</s> ' : '') + fmt(each - off) + (shipFree() ? '<small>First box, ships free</small>' : '<small>+ $5.99 shipping</small>');
+    $('#amt1').innerHTML = (off ? '<s>' + fmt(each) + '</s> ' : '') + fmt(each - off) + (twoFree(1) ? '<small>Second box, ships free</small>' : shipFree() ? '<small>First box, ships free</small>' : '<small>+ $5.99 shipping</small>');
     $('#amt2').innerHTML = (off ? '<s>' + fmt(2*each) + '</s> ' : '') + fmt(2*each - off) + '<small>Ships free</small>';
     $('#per1').textContent = off ? '12 cans, under $2 a can' : '12 cans, $3.99 a can'; $('#per2').textContent = off ? '24 cans, under $3 a can' : '24 cans, $3.99 a can';
-    $('#shipTxt').textContent = subT.checked ? 'Subscriptions ship free.' : n >= 2 ? 'Two boxes ship free.' : shipFree() ? 'Your first box ships free.' : 'Add a second box and shipping is free.';
+    $('#shipTxt').textContent = subT.checked ? 'Subscriptions ship free.' : n >= 2 ? 'Two boxes ship free.' : twoFree(1) ? 'Your second box ships free.' : shipFree() ? 'Your first box ships free.' : 'Add a second box and shipping is free.';
     dealSync();
   }
   $$('input[name=boxes]').forEach(function(r){ r.addEventListener('change', syncOffer); });
   subT.addEventListener('change', syncOffer);
-  $('#pastBtn').addEventListener('click', function(){ setPast(); renderCart(); syncOffer(); toast('Regular price is on. Two boxes ship free.'); });
+  $('#pastBtn').addEventListener('click', function(){ setPast(); renderCart(); syncOffer(); toast(twoFree(1) ? 'Regular price is on. Your second box ships free.' : 'Regular price is on. Two boxes ship free.'); });
   $$('input[name=plan]').forEach(function(r){ r.addEventListener('change', syncOffer); });
   $('#addMixed').addEventListener('click', function(){
     var k = $('input[name=plan]:checked').value, n = subT.checked ? PLANS[k].boxes : +$('input[name=boxes]:checked').value;
@@ -2684,7 +2688,8 @@ function initCart(){
       put('return_to', '/checkout'); document.body.appendChild(f); f.submit();
     } else {
       var qs = [], oc = offerCode(); for (var u in tags) qs.push(encodeURIComponent('attributes[' + u + ']') + '=' + encodeURIComponent(tags[u]));
-      if (oc) qs.push('discount=' + encodeURIComponent(oc) + (oneFree() ? ',' + WELCOME_SHIP : ''));
+      if (twoFree()) qs.push('discount=' + SECOND, encodeURIComponent('attributes[ship_offer]') + '=second-box-free');
+      else if (oc) qs.push('discount=' + encodeURIComponent(oc) + (oneFree() ? ',' + WELCOME_SHIP : ''));
       else if (oneFree()) qs.push('discount=' + encodeURIComponent(laterCode()));
       if (oneFree()) qs.push(encodeURIComponent('attributes[ship_offer]') + '=' + (oc ? 'first-box-free-' + (fromWelcome() ? 'email' : 'home') : 'signup-ships-free'));
       location.href = SHOP + '/cart/' + items.join(',') + (qs.length ? '?' + qs.join('&') : '');
@@ -2737,13 +2742,13 @@ function initShop(){
     });
     var n = boxes();
     $('.stage-ghost', stage).style.opacity = n ? 0 : ''; $('#stageEmpty').style.opacity = n ? 0 : 1;
-    var one = oneFree(); $('#freeTag').classList.toggle('on', n >= 2 || one);
+    var one = oneFree() || twoFree(); $('#freeTag').classList.toggle('on', n >= 2 || one);
     if (n > MAX){ if (!more){ more = document.createElement('span'); more.className = 'more-tag'; stage.appendChild(more); } more.textContent = '+' + (n - MAX) + ' more'; } else if (more){ more.remove(); more = null; }
     $('#shipCount').textContent = n + (n === 1 ? ' box' : ' boxes');
     $('#shipCans').textContent = (n * 12) + ' cans';
     $('#shipSub').textContent = fmt(n * PRICE - (n ? offerOff() : 0));
     $('#shipMeter').style.width = (one ? 100 : Math.min(100, n * 50)) + '%';
-    $('#shipMsg').textContent = one || (n === 0 && shipFree()) ? 'Your first box ships free.' : n === 0 ? 'Two boxes ship free.' : n === 1 ? 'Add one more box and shipping is free.' : 'Free shipping unlocked.';
+    $('#shipMsg').textContent = twoFree() ? 'Your second box ships free.' : one || (n === 0 && shipFree()) ? 'Your first box ships free.' : n === 0 ? 'Two boxes ship free.' : n === 1 ? 'Add one more box and shipping is free.' : 'Free shipping unlocked.';
     $$('.sku').forEach(function(li){ var k = li.getAttribute('data-k'), q = cart.lines[k] || 0; $('output', li).textContent = q; li.classList.toggle('on', q > 0); $('[data-d="-1"]', li).disabled = !q; });
     layout();
   }
